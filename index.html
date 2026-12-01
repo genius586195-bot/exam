@@ -1747,17 +1747,54 @@ function upd(){
   if(cnt)cnt.textContent=`تمت الإجابة على ${n} من ${N}`;if(bar)bar.style.width=pct+'%';if(pctEl)pctEl.textContent=pct+'%';if(side)side.textContent=n+' / '+N;if(remaining)remaining.textContent='متبقي '+(N-n)+' سؤال';if(submit)submit.classList.toggle('rdy',n===N);
   exam.qs.forEach((q,i)=>{const b=$('#navq-'+i);if(b){b.classList.toggle('answered',st.ans[i]!=null);b.classList.toggle('current',st.order[st.currentIndex]===i)}});
 }
+function updatePickedAnswerUI(qi){
+  const q=exam.qs[qi],card=$('#q'+qi);
+  if(!q||!card)return;
+  const selected=st.ans[qi],instant=st.gradingMode==='instant'&&selected!=null;
+  card.querySelectorAll('.opt').forEach(el=>{
+    const j=Number(el.getAttribute('data-j'));
+    el.classList.remove('s','instant-correct','instant-wrong','answer-locked');
+    const oldMark=el.querySelector('.answer-mark');if(oldMark)oldMark.remove();
+    if(instant){
+      el.classList.add('answer-locked');
+      let markText='';
+      if(j===q.ans){el.classList.add('instant-correct');markText='✓';}
+      else if(j===selected){el.classList.add('instant-wrong');markText='×';}
+      if(markText){const mark=document.createElement('span');mark.className='answer-mark';mark.textContent=markText;el.appendChild(mark);}
+      el.setAttribute('aria-disabled','true');
+    }else{
+      if(j===selected)el.classList.add('s');
+      el.setAttribute('aria-disabled','false');
+    }
+  });
+  const content=card.querySelector('.exam-question-content');
+  const oldFeedback=card.querySelector('.instant-feedback');if(oldFeedback)oldFeedback.remove();
+  if(instant&&content){
+    const correct=selected===q.ans,feedback=document.createElement('div');
+    feedback.className='instant-feedback '+(correct?'correct':'wrong');
+    const heading=document.createElement('b');
+    heading.textContent=correct?'إجابة صحيحة — أحسنت!':'إجابة غير صحيحة';
+    const detail=document.createElement('span');
+    if(correct){detail.textContent='تم تسجيل إجابتك بنجاح.';}
+    else{
+      detail.appendChild(document.createTextNode('الإجابة الصحيحة: '));
+      const answer=document.createElement('strong');
+      answer.textContent=String(opts(q)[q.ans]??'');
+      detail.appendChild(answer);
+    }
+    feedback.append(heading,detail);content.appendChild(feedback);
+  }
+}
+
 function pick(qi,j){
   if(st.done)return;
   if(st.gradingMode==='instant'&&st.ans[qi]!=null){toast('تم تصحيح هذا السؤال بالفعل ولا يمكن تغيير إجابته.');return;}
   if(!st.ans)st.ans=[];
-  const questionPosition=(st.order||[]).indexOf(qi);if(questionPosition>=0)st.currentIndex=questionPosition;
   st.ans[qi]=j;
   const isCorrect=exam.qs[qi].ans===j;
-  const y=window.scrollY,activeQuestion=st.order[st.currentIndex];
-  persist();student();
-  window.scrollTo(0,y);
-  if(activeQuestion!==undefined){const current=$('#q'+activeQuestion);if(current&&Math.abs(current.getBoundingClientRect().top)>150)current.scrollIntoView({block:'start'});}
+  // Update only this question. Do not rebuild the exam page or change scroll position/current question.
+  persist();
+  updatePickedAnswerUI(qi);
   upd();
   cheer(isCorrect);
 }
