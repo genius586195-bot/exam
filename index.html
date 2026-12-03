@@ -543,6 +543,11 @@ table.rt th{color:var(--tx);font-weight:700}
 .rt-wrap{-webkit-overflow-scrolling:touch}
 @media(max-width:600px){table.rt td,table.rt th{padding:5px 7px;min-width:34px;font-size:.92em}.rt-wrap{border-radius:6px}}
 </style>
+<style id="paste-normalize-style">
+.rt-ed p,.rt-ed div{margin:0}
+.exam-question-text p{margin:0 0 .35em}
+.exam-question-text p:last-child{margin-bottom:0}
+</style>
 </head>
 <body>
 <header class="top"><div id="hd">منصة الامتحانات الإلكترونية</div><button id="theme-toggle" class="theme-toggle" type="button" onclick="cycleTheme()" aria-label="تغيير مظهر الموقع">المظهر: تلقائي</button></header>
@@ -651,9 +656,22 @@ function rtSanStyle(st){
   });
   return out.join(';');
 }
+const RT_BLOCK_TAGS={div:1,p:1,ul:1,ol:1,li:1,table:1,thead:1,tbody:1,tfoot:1,tr:1,blockquote:1,pre:1,h1:1,h2:1,h3:1,h4:1,h5:1,h6:1,section:1,article:1};
 function rtSanNode(src,dst,doc){
-  src.childNodes.forEach(n=>{
-    if(n.nodeType===3){dst.appendChild(doc.createTextNode(n.nodeValue));return;}
+  const children=Array.from(src.childNodes);
+  const hasBlockChild=children.some(n=>n.nodeType===1&&RT_BLOCK_TAGS[n.tagName.toLowerCase()]);
+  children.forEach(n=>{
+    if(n.nodeType===3){
+      let value=String(n.nodeValue||'').replace(/\u00a0/g,' ');
+      // Clipboard HTML often contains indentation/newline text between block tags.
+      // With white-space:pre-wrap those formatting characters become visible blank rows.
+      if(!value.trim()){if(hasBlockChild)return;if(/[\r\n]/.test(value))value=' ';}
+      if(!(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('pre'))){
+        value=value.replace(/\r\n?/g,'\n').replace(/[ \t]*\n[ \t]*/g,' ').replace(/[ \t]{2,}/g,' ');
+      }
+      if(value)dst.appendChild(doc.createTextNode(value));
+      return;
+    }
     if(n.nodeType!==1)return;
     const tag=n.tagName.toLowerCase();
     if(RT_DROP[tag])return;
@@ -664,6 +682,8 @@ function rtSanNode(src,dst,doc){
     if(n.hasAttribute('style')){const s=rtSanStyle(n.getAttribute('style'));if(s)e.setAttribute('style',s);}
     if(tag==='td'||tag==='th'){['colspan','rowspan'].forEach(a=>{const v=parseInt(n.getAttribute(a),10);if(v>1&&v<=20)e.setAttribute(a,String(v));});}
     rtSanNode(n,e,doc);
+    // Empty paragraphs/divs copied from chat editors create large blank gaps.
+    if((tag==='p'||tag==='div'||tag==='li')&&!e.querySelector('table.rt,.mx-m')&&!String(e.textContent||'').replace(/[\s\u00a0\u200b\uFEFF]/g,''))return;
     dst.appendChild(e);
   });
 }
@@ -761,18 +781,96 @@ function rtInput(el){
   else if(f==='opt')q.opts[Number(el.getAttribute('data-oj'))]=v;
   save();
 }
+function rtNormalizePlainPaste(value){
+  return String(value==null?'':value)
+    .replace(/\u00a0/g,' ')
+    .replace(/[\u200b\uFEFF]/g,'')
+    .replace(/\r\n?/g,'\n')
+    .replace(/[ \t]+\n/g,'\n')
+    .replace(/\n[ \t]+/g,'\n')
+    .replace(/\n{2,}/g,'\n')
+    .replace(/^\n+|\n+$/g,'')
+    .replace(/[ \t]{2,}/g,' ');
+}
+function rtClipboardHtml(html){
+  const doc=new DOMParser().parseFromString(String(html||''),'text/html');
+  const body=doc.body;
+  // Recover TeX from common ChatGPT/KaTeX/MathJax clipboard markup before sanitizing.
+  const mathNodes=Array.from(body.querySelectorAll('.katex,mjx-container,.MathJax,math,[data-tex],[data-latex]'));
+  mathNodes.forEach(node=>{
+    if(!body.contains(node))return;
+    const parent=node.parentElement&&node.parentElement.closest('.katex,mjx-container,.MathJax,math,[data-tex],[data-latex]');
+    if(parent)return;
+    const ann=node.querySelector('annotation[encoding="application/x-tex"],annotation[encoding*="tex"],annotation');
+    const tex=(ann&&ann.textContent||node.getAttribute('data-tex')||node.getAttribute('data-latex')||'').trim();
+    const fallback=(node.getAttribute('aria-label')||node.textContent||'').replace(/\s+/g,' ').trim();
+    if(tex)node.replaceWith(doc.createTextNode('\\('+tex+'\\)'));
+    else if(fallback)node.replaceWith(doc.createTextNode(fallback));
+    else node.remove();
+  });
+  body.querySelectorAll('script,style,iframe,object,embed,svg,noscript,template,link,meta,form,input,button,textarea,select,audio,video,canvas').forEach(n=>n.remove());
+  body.querySelectorAll('[hidden],[aria-hidden="true"]').forEach(n=>n.remove());
+  Array.from(body.querySelectorAll('[style]')).forEach(n=>{
+    const st=(n.getAttribute('style')||'').toLowerCase().replace(/\s/g,'');
+    if(/display:none|visibility:hidden|opacity:0(?:;|$)/.test(st))n.remove();
+  });
+  // Turn semantic page wrappers/headings into neutral blocks while retaining their content.
+  Array.from(body.querySelectorAll('h1,h2,h3,h4,h5,h6,blockquote,section,article,header,footer,main,aside')).forEach(n=>{
+    if(!body.contains(n))return;
+    const d=doc.createElement('div');
+    if(/^h[1-6]$/.test(n.tagName.toLowerCase()))d.setAttribute('style','font-weight:700');
+    while(n.firstChild)d.appendChild(n.firstChild);
+    n.replaceWith(d);
+  });
+  // Remove empty paragraphs and wrappers, including <p><br></p> and NBSP-only blocks.
+  Array.from(body.querySelectorAll('p,div,li')).reverse().forEach(n=>{
+    if(n.querySelector('table,.mx-m'))return;
+    const content=String(n.textContent||'').replace(/[\s\u00a0\u200b\uFEFF]/g,'');
+    if(!content)n.remove();
+  });
+  // Collapse excessive consecutive line breaks but retain a single intentional blank line.
+  Array.from(body.querySelectorAll('*')).forEach(parent=>{
+    let run=0;
+    const hasBlock=Array.from(parent.children||[]).some(el=>RT_BLOCK_TAGS[el.tagName.toLowerCase()]);
+    Array.from(parent.childNodes).forEach(child=>{
+      if(child.nodeType===1&&child.tagName==='BR'){
+        run++;
+        if(run>2)child.remove();
+      }else if(child.nodeType===3&&!String(child.nodeValue||'').trim()&&/[\r\n]/.test(child.nodeValue||'')){
+        if(hasBlock)child.remove();else child.nodeValue=' ';
+        run=0;
+      }else run=0;
+    });
+  });
+  return body.innerHTML;
+}
+function rtClipboardHasContent(html){
+  const d=new DOMParser().parseFromString('<!doctype html><body>'+String(html||''),'text/html');
+  return !!(String(d.body.textContent||'').replace(/[\s\u200b\uFEFF]/g,'')||d.querySelector('table.rt,.mx-m'));
+}
 function rtPaste(e){
   e.preventDefault();
   const cd=e.clipboardData||window.clipboardData;if(!cd)return;
   const html=cd.getData('text/html'),text=cd.getData('text/plain');
-  let ins;
-  const rich=html&&!/katex|<math|mjx-|MathJax/i.test(html)&&(/<(table|b|strong|i|em|u|ul|ol|li|sup|sub)[\s>]/i.test(html)||/style\s*=\s*["'][^"']*(color|font-size|font-weight|text-align|background)/i.test(html));
-  if(rich){ins=rtSanHtml(html.replace(/<!--[\s\S]*?-->/g,''),false);}
-  else ins=rtPlainToHtml(text).replace(/\r?\n/g,'<br>');
+  let ins='';
+  // Prefer clipboard HTML even when it contains only <p>/<div>: ChatGPT commonly
+  // exports paragraph-only HTML while its plain-text flavor contains excess blank lines.
+  if(html&&html.trim()){
+    const cleaned=rtClipboardHtml(html);
+    ins=rtSanHtml(cleaned,false);
+    if(!rtClipboardHasContent(ins))ins='';
+  }
+  if(!ins){
+    const plain=rtNormalizePlainPaste(text);
+    ins=rtPlainToHtml(plain).replace(/\n/g,'<br>');
+  }
+  if(!ins)return;
   rtActive=e.currentTarget||rtActive;
+  if(!rtActive)return;
   rtPutHtml(ins);
   rtInput(rtActive);
 }
+
 function rtFocusActive(){
   if(!rtActive||!document.body.contains(rtActive)){toast('اضغط داخل نص السؤال أو الاختيار أولًا.','err');return false;}
   rtActive.focus();
@@ -2306,7 +2404,7 @@ function student(){
     <div class="exam-progress-card"><div class="exam-progress-label"><span id="cnt">تمت الإجابة على ${n} من ${N}</span><b><span id="answer-percent">${N?Math.round(n/N*100):0}%</span> مكتمل</b></div><div class="exam-progress-track"><i id="pgi" style="width:${N?n/N*100:0}%"></i></div></div>
     <div class="exam-layout full-page-layout"><aside class="exam-sidebar"><section class="exam-side-card"><h3>ملخص المحاولة</h3><div class="exam-fact"><span>عدد الأسئلة</span><b>${N}</b></div><div class="exam-fact"><span>الدرجة الكلية</span><b>${total()}</b></div><div class="exam-fact"><span>الاسم المسجل</span><b>${esc(st.name)}</b></div><div class="exam-fact"><span>الأسئلة المجابة</span><b id="side-answered">${n} / ${N}</b></div></section>
       <section class="exam-side-card"><h3>التنقل بين الأسئلة</h3><div class="question-grid">${st.order.map((qIndex,k)=>`<button class="question-jump ${st.ans[qIndex]!=null?'answered':''} ${st.order[st.currentIndex]===qIndex?'current':''}" id="navq-${qIndex}" onclick="go(${qIndex})" title="السؤال ${k+1}">${k+1}</button>`).join('')}</div><div class="question-legend"><span><i class="legend-dot current"></i> السؤال المحدد</span><span><i class="legend-dot answered"></i> تمت الإجابة</span><span><i class="legend-dot empty"></i> لم تتم الإجابة</span></div><div class="exam-side-note">اضغط على رقم السؤال للانتقال إليه مباشرة.</div></section></aside>
-      <main class="exam-question-main full-question-list">${st.order.map((qi,k)=>{const q=exam.qs[qi],selected=st.ans[qi],instant=st.gradingMode==='instant'&&selected!=null,correct=instant&&selected===q.ans;return `<article class="exam-question-card full-question-card" id="q${qi}"><div class="exam-question-card-head"><div class="question-label"><span class="q-num">${k+1}</span> السؤال ${k+1} من ${N}</div><span class="question-type">${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="question-points">${per()} درجة</span></div><div class="exam-question-content"><p class="exam-question-text">${rich(q.text)}</p>${q.img?`<img class="exam-question-image" src="${q.img}" draggable="false" alt="صورة السؤال ${k+1}">`:''}<div class="answer-list">${st.perm[qi].map((j,p)=>{const state=instant?(j===q.ans?' instant-correct':selected===j?' instant-wrong':''):(selected===j?' s':'');return `<div class="opt${state}${instant?' answer-locked':''}" data-j="${j}" role="button" tabindex="0" aria-disabled="${instant?'true':'false'}" onclick="pick(${qi},${j})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${qi},${j})}"><span class="l">${LT[p]}</span><span>${rich(opts(q)[j])}</span>${instant&&j===q.ans?'<span class="answer-mark">✓</span>':instant&&selected===j?'<span class="answer-mark">×</span>':''}</div>`}).join('')}</div>${instant?`<div class="instant-feedback ${correct?'correct':'wrong'}"><b>${correct?'إجابة صحيحة — أحسنت!':'إجابة غير صحيحة'}</b>${correct?'<span>تم تسجيل إجابتك بنجاح.</span>':`<span>الإجابة الصحيحة: <strong>${rich(opts(q)[q.ans])}</strong></span>${rtFixHtml(q)}`}</div>`:''}</div></article>`}).join('')}
+      <main class="exam-question-main full-question-list">${st.order.map((qi,k)=>{const q=exam.qs[qi],selected=st.ans[qi],instant=st.gradingMode==='instant'&&selected!=null,correct=instant&&selected===q.ans;return `<article class="exam-question-card full-question-card" id="q${qi}"><div class="exam-question-card-head"><div class="question-label"><span class="q-num">${k+1}</span> السؤال ${k+1} من ${N}</div><span class="question-type">${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="question-points">${per()} درجة</span></div><div class="exam-question-content"><div class="exam-question-text">${rich(q.text)}</div>${q.img?`<img class="exam-question-image" src="${q.img}" draggable="false" alt="صورة السؤال ${k+1}">`:''}<div class="answer-list">${st.perm[qi].map((j,p)=>{const state=instant?(j===q.ans?' instant-correct':selected===j?' instant-wrong':''):(selected===j?' s':'');return `<div class="opt${state}${instant?' answer-locked':''}" data-j="${j}" role="button" tabindex="0" aria-disabled="${instant?'true':'false'}" onclick="pick(${qi},${j})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${qi},${j})}"><span class="l">${LT[p]}</span><span>${rich(opts(q)[j])}</span>${instant&&j===q.ans?'<span class="answer-mark">✓</span>':instant&&selected===j?'<span class="answer-mark">×</span>':''}</div>`}).join('')}</div>${instant?`<div class="instant-feedback ${correct?'correct':'wrong'}"><b>${correct?'إجابة صحيحة — أحسنت!':'إجابة غير صحيحة'}</b>${correct?'<span>تم تسجيل إجابتك بنجاح.</span>':`<span>الإجابة الصحيحة: <strong>${rich(opts(q)[q.ans])}</strong></span>${rtFixHtml(q)}`}</div>`:''}</div></article>`}).join('')}
         <section class="exam-final-submit"><div><span class="eyebrow">FINAL REVIEW</span><h2>انتهيت من الإجابة؟</h2><p>راجع حالة الأسئلة من القائمة الجانبية، ثم سلّم الاختبار عند التأكد من إجاباتك.</p><b id="remaining-count">متبقي ${N-n} سؤال</b></div><button class="exam-submit-btn" id="sb" onclick="submitX()">مراجعة وتسليم الاختبار</button></section>
       </main>
     </div>
@@ -2566,8 +2664,8 @@ function result(){
   ${st.challenge?'<div class="c" style="margin:0"><p class="mu">تم إرسال نتيجتك إلى غرفة التحدي. سيظهر ترتيب المشاركين أدناه.</p></div>':''}
   ${!st.challenge&&!st.reviewMode?`<div class="result-actions"><button class="g" onclick="openStudentProfile(getStudentProfileToken(st.name,st.sid))">ملفي الدراسي</button>${canRetake?'<button onclick="retry()">إعادة الاختبار الأصلي</button>':'<span class="mu">استهلكت جميع المحاولات المسموح بها لهذا الاختبار.</span>'}${scoreVisible&&answersVisible&&wrongCount?`<button class="g" onclick="startMistakesReview()">تدرب على الأسئلة التي أخطأت فيها (${wrongCount})</button>`:''}</div>`:''}
   ${answersVisible?`<div class="review-heading"><h2>مراجعة الإجابات</h2><span class="mu">${exam.qs.length} سؤال</span></div>
-  ${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi],correct=chosen===q.ans;return `<section class="review-card"><div class="review-card-head"><span class="q-num" style="display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#2857bd">${k+1}</span><span>${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="review-state ${chosen==null?'blank':correct?'':'bad'}">${chosen==null?'بدون إجابة':correct?'إجابة صحيحة':'إجابة خاطئة'}</span></div><p class="exam-question-text" style="font-size:.98rem;margin-bottom:10px">${rich(q.text)}</p>${q.img?`<img class="exam-question-image" src="${q.img}" alt="صورة السؤال">`:''}${opts(q).map((o,j)=>`<div class="review-answer ${j===q.ans?'correct':chosen===j?'selected-wrong':''}">${j===q.ans?'✓ الإجابة الصحيحة: ':chosen===j?'إجابتك: ':''}${rich(o)}</div>`).join('')}</section>`}).join('')}`:
-  `<div class="c"><h3>مراجعة إجاباتك</h3><p class="mu">${esc(answersText)}</p>${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi];return `<section class="review-card"><div class="review-card-head"><span class="q-num">${k+1}</span><span>السؤال ${k+1}</span></div><p class="exam-question-text">${rich(q.text)}</p><div class="review-answer selected-wrong">${chosen==null?'لم يتم اختيار إجابة.':'إجابتك: '+rich(opts(q)[chosen])}</div></section>`}).join('')}</div>`}
+  ${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi],correct=chosen===q.ans;return `<section class="review-card"><div class="review-card-head"><span class="q-num" style="display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#2857bd">${k+1}</span><span>${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="review-state ${chosen==null?'blank':correct?'':'bad'}">${chosen==null?'بدون إجابة':correct?'إجابة صحيحة':'إجابة خاطئة'}</span></div><div class="exam-question-text" style="font-size:.98rem;margin-bottom:10px">${rich(q.text)}</div>${q.img?`<img class="exam-question-image" src="${q.img}" alt="صورة السؤال">`:''}${opts(q).map((o,j)=>`<div class="review-answer ${j===q.ans?'correct':chosen===j?'selected-wrong':''}">${j===q.ans?'✓ الإجابة الصحيحة: ':chosen===j?'إجابتك: ':''}${rich(o)}</div>`).join('')}</section>`}).join('')}`:
+  `<div class="c"><h3>مراجعة إجاباتك</h3><p class="mu">${esc(answersText)}</p>${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi];return `<section class="review-card"><div class="review-card-head"><span class="q-num">${k+1}</span><span>السؤال ${k+1}</span></div><div class="exam-question-text">${rich(q.text)}</div><div class="review-answer selected-wrong">${chosen==null?'لم يتم اختيار إجابة.':'إجابتك: '+rich(opts(q)[chosen])}</div></section>`}).join('')}</div>`}
   ${st.challenge?'<div id="challenge-board"></div><div class="result-actions challenge-exit-actions"><button onclick="leaveChallengeToExam()">العودة إلى بيانات الاختبار</button><button class="g" onclick="returnToPortalCatalogue()">العودة إلى قائمة الاختبارات</button></div>':''}</div>`;
   if(!st.preview&&!st.reviewMode&&exam.hook)ss(0);if(st.challenge)startChallengeResultPolling();scheduleResultRefresh();
 }
