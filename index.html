@@ -439,6 +439,76 @@ body[data-theme="dark"] .legend-dot.empty{background:#283a54!important;border-co
 body[data-theme="dark"] .profile-account-badge{background:#1a2940;border-color:#405778;color:#eff5ff}
 @media(max-width:520px){.profile-auth-form .grid{grid-template-columns:1fr}.profile-auth-tabs{width:100%}}
 
+/* ===== Announcements v21: styles ===== */
+.platform-announcement{--pa-accent:var(--pr);--pa-fs:1;--pa-rad:18px;overflow:hidden;font-size:calc(1rem*var(--pa-fs))}
+.pa-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--pa-accent) 14%,transparent);font-size:1.45rem;line-height:1}
+.pa-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;background:var(--pa-accent);color:#fff;font-size:.7rem;font-weight:900;margin-inline-end:6px;margin-bottom:5px;letter-spacing:.2px}
+.pa-count{display:inline-flex;gap:6px;direction:ltr;margin-top:9px;font-variant-numeric:tabular-nums}
+.pa-count span{min-width:40px;text-align:center;padding:4px 7px;border-radius:9px;background:rgba(0,0,0,.09);font-weight:900;font-size:.82rem;line-height:1.2}
+.pa-count small{display:block;font-size:.58rem;font-weight:700;opacity:.75}
+.pa-count-label{display:block;font-size:.72rem;font-weight:800;margin-top:9px;opacity:.85}
+.platform-announcement.pa-r-sharp{--pa-rad:6px}.platform-announcement.pa-r-round{--pa-rad:18px}.platform-announcement.pa-r-pill{--pa-rad:30px}
+.platform-announcement.pa{border-radius:var(--pa-rad)}
+.pa-sz-sm{--pa-fs:.9}.pa-sz-lg{--pa-fs:1.15}
+.pa-sz-sm.platform-announcement{padding:12px 15px}.pa-sz-lg.platform-announcement{padding:24px 26px}
+.pa-al-center .platform-announcement-copy{text-align:center}.pa-al-center .pa-count{justify-content:center;display:flex}.pa-al-center .platform-announcement-action{margin-inline:auto}.pa-al-center .platform-announcement-copy{display:flex;flex-direction:column;align-items:center}
+.pa-sh-none{box-shadow:none!important}.pa-sh-strong{box-shadow:0 18px 44px rgba(15,30,70,.26)!important}
+.platform-announcement.pa-solid{background:linear-gradient(135deg,var(--pa-accent),color-mix(in srgb,var(--pa-accent) 58%,#000));border-color:transparent;color:#fff}
+.pa-solid .platform-announcement-title,.pa-solid p{color:#fff!important}.pa-solid p{opacity:.92}
+.pa-solid .pa-ico{background:rgba(255,255,255,.2)}.pa-solid .pa-badge{background:rgba(255,255,255,.95);color:var(--pa-accent)}
+.pa-solid .platform-announcement-topic{background:rgba(255,255,255,.2)!important;color:#fff!important}
+.pa-solid .platform-announcement-action{background:#fff;color:var(--pa-accent)!important}
+.pa-solid .platform-announcement-close{color:rgba(255,255,255,.85)!important}
+.pa-solid .pa-count span{background:rgba(255,255,255,.2)}
+.platform-announcement.pa-soft{background:color-mix(in srgb,var(--pa-accent) 9%,#fff);border-color:color-mix(in srgb,var(--pa-accent) 28%,#fff)}
+.pa-soft .platform-announcement-title{color:color-mix(in srgb,var(--pa-accent) 70%,#000)}
+body[data-theme="dark"] .platform-announcement.pa-soft,.ad-stage.dark .platform-announcement.pa-soft{background:color-mix(in srgb,var(--pa-accent) 16%,#141d2f)!important;border-color:color-mix(in srgb,var(--pa-accent) 40%,#141d2f)!important}
+body[data-theme="dark"] .pa-soft .platform-announcement-title,.ad-stage.dark .pa-soft .platform-announcement-title{color:#fff!important}
+.ad-stage.dark .platform-announcement.pa-auto{background:linear-gradient(115deg,#17243a,#1a2b46)!important;border-color:#344763!important}.ad-stage.dark .pa-auto .platform-announcement-title{color:#eef4ff!important}.ad-stage.dark .pa-auto p{color:#b0bfd4!important}
+.pa-btn-outline .platform-announcement-action{background:transparent!important;border:2px solid currentColor;color:var(--pa-accent)!important}.pa-solid.pa-btn-outline .platform-announcement-action{color:#fff!important}
+.pa-btn-pill .platform-announcement-action{border-radius:30px;padding-inline:18px}
+.pa-btn-pulse .platform-announcement-action{animation:paBtnPulse 1.8s ease-in-out infinite}
+.platform-announcement-action{transition:transform .18s,filter .18s}.platform-announcement-action:hover{transform:translateY(-2px);filter:brightness(1.07)}
+/* image layouts */
+.pa-img-top{flex-direction:column;align-items:stretch;padding:0!important}.pa-img-top .platform-announcement-image{order:-1;width:100%;height:150px;border-radius:0}.pa-img-top .platform-announcement-copy{padding:16px 20px 18px}.pa-img-top .pa-ico{display:none}
+.pa-img-cover{min-height:150px;background-size:cover!important;background-position:center!important;color:#fff;position:relative}.pa-img-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.28));z-index:0}.pa-img-cover>*{position:relative;z-index:1}.pa-img-cover .platform-announcement-title,.pa-img-cover p{color:#fff!important}.pa-img-cover .platform-announcement-action{background:#fff;color:#111!important}.pa-img-cover .platform-announcement-close{color:#fff!important}
+.pa-img-cover .pa-ico{background:rgba(255,255,255,.2)}
+/* modes */
+.pa-banner.platform-announcement{padding-block:11px}
+.pa-compact.platform-announcement{padding:9px 14px;gap:10px;border-radius:calc(var(--pa-rad)*.7)}.pa-compact .pa-ico{width:32px;height:32px;font-size:1.05rem;border-radius:10px}.pa-compact p{display:none}.pa-compact .platform-announcement-title{font-size:.9rem}.pa-compact .platform-announcement-action{margin-top:0;padding:5px 11px;margin-inline-start:auto}.pa-compact .platform-announcement-copy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pa-compact .platform-announcement-image,.pa-compact .pa-count{display:none}
+.pa-hero.platform-announcement{flex-direction:column;text-align:center;padding:30px 24px;gap:12px}.pa-hero .platform-announcement-copy{display:flex;flex-direction:column;align-items:center}.pa-hero .platform-announcement-title{font-size:1.45rem}.pa-hero p{font-size:.95rem;max-width:560px}.pa-hero .pa-ico{width:64px;height:64px;font-size:2rem;border-radius:20px}.pa-hero .platform-announcement-image{width:100%;max-width:520px;height:190px}.pa-hero .platform-announcement-action{padding:10px 22px;font-size:.9rem}
+.pa-hero.pa-img-top .platform-announcement-image{max-width:none}
+.pa-overlay{position:fixed;inset:0;z-index:9990;display:flex;padding:18px;background:rgba(8,14,30,.58);backdrop-filter:blur(3px);animation:paOverlay .3s both;animation-delay:var(--pa-delay,0s)}
+.pa-overlay.pa-pos-center{align-items:center;justify-content:center}.pa-overlay.pa-pos-bottom{align-items:flex-end;justify-content:center}.pa-overlay.pa-pos-top{align-items:flex-start;justify-content:center}
+.pa-overlay.pa-nodim{background:transparent;backdrop-filter:none;pointer-events:none}.pa-overlay.pa-nodim .platform-announcement{pointer-events:auto}
+.pa-popup.platform-announcement{width:min(480px,100%);max-height:calc(100% - 10px);overflow:auto;flex-direction:column;align-items:stretch;text-align:center;padding:26px 24px 22px;box-shadow:0 26px 70px rgba(0,0,0,.4)}
+.pa-popup .pa-ico{margin:0 auto;width:62px;height:62px;font-size:1.9rem;border-radius:20px}.pa-popup .platform-announcement-copy{display:flex;flex-direction:column;align-items:center}.pa-popup .platform-announcement-title{font-size:1.25rem}.pa-popup .platform-announcement-image{width:100%;height:170px}.pa-popup.pa-img-top{padding:0!important}.pa-popup.pa-img-top .platform-announcement-copy{padding:18px 22px 22px}.pa-popup .platform-announcement-action{padding:10px 22px;font-size:.9rem}
+.pa-popup.pa-al-start{text-align:start}.pa-popup.pa-al-start .platform-announcement-copy{align-items:flex-start}.pa-popup.pa-al-start .pa-ico{margin-inline:0}
+.pa-overlay[data-hide]{animation:paOverlay .3s both,paAutoHide .35s forwards;animation-delay:var(--pa-delay,0s),calc(var(--pa-delay,0s) + var(--pa-hide,0s))}
+@keyframes paOverlay{0%{visibility:hidden;opacity:0}1%{visibility:visible;opacity:0}100%{visibility:visible;opacity:1}}
+@keyframes paAutoHide{to{visibility:hidden;opacity:0}}
+/* entrance animations */
+.pa-an-fade{animation:paFade .6s both;animation-delay:var(--pa-delay,0s)}.pa-an-slide{animation:paSlide .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--pa-delay,0s)}.pa-an-zoom{animation:paZoom .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--pa-delay,0s)}.pa-an-bounce{animation:paBounce .9s both;animation-delay:var(--pa-delay,0s)}.pa-an-flip{animation:paFlip .7s both;animation-delay:var(--pa-delay,0s)}
+.pa-an-none{animation:none}
+@keyframes paFade{from{opacity:0}to{opacity:1}}@keyframes paSlide{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}@keyframes paZoom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes paBounce{0%{opacity:0;transform:translateY(-40px)}55%{opacity:1;transform:translateY(8px)}75%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes paFlip{from{opacity:0;transform:perspective(700px) rotateX(-60deg)}to{opacity:1;transform:none}}
+/* looping effects */
+.pa-fx-glow{position:relative}.pa-fx-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:paGlow 2.4s ease-in-out infinite}
+.pa-fx-shimmer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);animation:paShimmer 3.2s ease-in-out infinite}
+.pa-fx-float .pa-ico{animation:paFloat 2.6s ease-in-out infinite}
+.pa-fx-pulse .pa-ico{animation:paPulse 1.6s ease-in-out infinite}
+.pa-fx-border{border-color:transparent!important;background-origin:border-box}.pa-fx-border::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--pa-ang,0deg),var(--pa-accent),transparent 30%,var(--pa-accent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:paSpin 3.5s linear infinite}
+@property --pa-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes paSpin{to{--pa-ang:360deg}}
+@keyframes paGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pa-accent) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--pa-accent) 32%,transparent),0 0 26px color-mix(in srgb,var(--pa-accent) 45%,transparent)}}
+@keyframes paShimmer{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+@keyframes paFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes paPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes paBtnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--pa-accent) 30%,transparent)}}
+@media(prefers-reduced-motion:reduce){.platform-announcement,.pa-overlay,.pa-fx-glow::after,.pa-fx-shimmer::after,.pa-fx-border::after,.pa-fx-float .pa-ico,.pa-fx-pulse .pa-ico,.platform-announcement-action{animation:none!important}.pa-overlay{visibility:visible;opacity:1}}
+@media(max-width:480px){.pa-img-side .platform-announcement-image{display:none}.pa-popup.platform-announcement{padding:22px 18px 18px}.pa-sz-lg.platform-announcement{padding:18px}.pa-hero.platform-announcement{padding:24px 16px}.pa-hero .platform-announcement-title{font-size:1.2rem}.pa-compact .platform-announcement-action{margin-inline-start:0}.pa-count span{min-width:34px}.pa-ico{width:40px;height:40px}.pa-img-top .platform-announcement-image{height:120px}}
+
+input.locked-field{background:#f1f5f9;color:#475569;cursor:not-allowed}
 </style>
 <style id="v21-style">
 /* ===== V21: معادلات، جداول، تصحيح، تقييم، تنبيهات ===== */
@@ -543,34 +613,10 @@ table.rt th{color:var(--tx);font-weight:700}
 .rt-wrap{-webkit-overflow-scrolling:touch}
 @media(max-width:600px){table.rt td,table.rt th{padding:5px 7px;min-width:34px;font-size:.92em}.rt-wrap{border-radius:6px}}
 </style>
-<style id="v20-1-responsive-fix">
-
-/* ===== V20.1: responsive answer correction + end-of-exam review ===== */
-.review-card,
-.review-answer,
-.instant-feedback,
-.fix-box,
-.fix-content{min-width:0;max-width:100%;box-sizing:border-box}
-.review-card{overflow:hidden}
-.review-answer{overflow-wrap:anywhere;word-break:normal}
-.instant-feedback{width:100%;overflow:hidden;align-items:flex-start}
-.instant-feedback .fix-box{flex:0 0 100%;width:100%;min-width:0;max-width:100%;margin:12px 0 0;}
-.fix-box{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;word-break:normal}
-.fix-box>b{display:block}
-.fix-content{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.85}
-.fix-content p,.fix-content div{max-width:100%;min-width:0}
-.fix-content .rt-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
-.fix-content table.rt{max-width:none;width:max-content}
-.fix-content .mx-m{display:block;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;white-space:nowrap;direction:ltr;text-align:center;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
-.fix-content .mx-m.mx-blk{width:100%;max-width:100%;margin:8px 0}
-.review-answer .mx-m{display:inline-block;max-width:100%;overflow-x:auto;white-space:nowrap;vertical-align:middle}
-@media(max-width:600px){
-  .fix-box{padding:11px 12px;font-size:.88rem;line-height:1.8;border-radius:10px}
-  .fix-content{font-size:.96em}
-  .fix-content .mx-m{font-size:1em;text-align:center}
-  .instant-feedback{padding:10px;gap:7px}
-}
-
+<style id="paste-normalize-style">
+.rt-ed p,.rt-ed div{margin:0}
+.exam-question-text p{margin:0 0 .35em}
+.exam-question-text p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -680,9 +726,22 @@ function rtSanStyle(st){
   });
   return out.join(';');
 }
+const RT_BLOCK_TAGS={div:1,p:1,ul:1,ol:1,li:1,table:1,thead:1,tbody:1,tfoot:1,tr:1,blockquote:1,pre:1,h1:1,h2:1,h3:1,h4:1,h5:1,h6:1,section:1,article:1};
 function rtSanNode(src,dst,doc){
-  src.childNodes.forEach(n=>{
-    if(n.nodeType===3){dst.appendChild(doc.createTextNode(n.nodeValue));return;}
+  const children=Array.from(src.childNodes);
+  const hasBlockChild=children.some(n=>n.nodeType===1&&RT_BLOCK_TAGS[n.tagName.toLowerCase()]);
+  children.forEach(n=>{
+    if(n.nodeType===3){
+      let value=String(n.nodeValue||'').replace(/\u00a0/g,' ');
+      // Clipboard HTML often contains indentation/newline text between block tags.
+      // With white-space:pre-wrap those formatting characters become visible blank rows.
+      if(!value.trim()){if(hasBlockChild)return;if(/[\r\n]/.test(value))value=' ';}
+      if(!(n.parentElement&&n.parentElement.closest&&n.parentElement.closest('pre'))){
+        value=value.replace(/\r\n?/g,'\n').replace(/[ \t]*\n[ \t]*/g,' ').replace(/[ \t]{2,}/g,' ');
+      }
+      if(value)dst.appendChild(doc.createTextNode(value));
+      return;
+    }
     if(n.nodeType!==1)return;
     const tag=n.tagName.toLowerCase();
     if(RT_DROP[tag])return;
@@ -693,6 +752,8 @@ function rtSanNode(src,dst,doc){
     if(n.hasAttribute('style')){const s=rtSanStyle(n.getAttribute('style'));if(s)e.setAttribute('style',s);}
     if(tag==='td'||tag==='th'){['colspan','rowspan'].forEach(a=>{const v=parseInt(n.getAttribute(a),10);if(v>1&&v<=20)e.setAttribute(a,String(v));});}
     rtSanNode(n,e,doc);
+    // Empty paragraphs/divs copied from chat editors create large blank gaps.
+    if((tag==='p'||tag==='div'||tag==='li')&&!e.querySelector('table.rt,.mx-m')&&!String(e.textContent||'').replace(/[\s\u00a0\u200b\uFEFF]/g,''))return;
     dst.appendChild(e);
   });
 }
@@ -737,7 +798,7 @@ function rtHas(v){
   if(v.startsWith(RT_MARK))return /<table/i.test(v)||rtPlain(v).replace(/\s/g,'')!==''||/mx-m/.test(v);
   return v.trim()!=='';
 }
-function rtFixHtml(q){return q&&rtHas(q.fix)?'<div class="fix-box"><b>التصحيح</b><div class="fix-content">'+rich(q.fix)+'</div></div>':'';}
+function rtFixHtml(q){return q&&rtHas(q.fix)?'<div class="fix-box"><b>التصحيح</b><div>'+rich(q.fix)+'</div></div>':'';}
 function rtLevel(pc){
   pc=Number(pc)||0;const L=rtLvCfg();
   if(pc>=L.ex)return {t:'ممتاز',c:'level-excellent'};
@@ -790,18 +851,96 @@ function rtInput(el){
   else if(f==='opt')q.opts[Number(el.getAttribute('data-oj'))]=v;
   save();
 }
+function rtNormalizePlainPaste(value){
+  return String(value==null?'':value)
+    .replace(/\u00a0/g,' ')
+    .replace(/[\u200b\uFEFF]/g,'')
+    .replace(/\r\n?/g,'\n')
+    .replace(/[ \t]+\n/g,'\n')
+    .replace(/\n[ \t]+/g,'\n')
+    .replace(/\n{2,}/g,'\n')
+    .replace(/^\n+|\n+$/g,'')
+    .replace(/[ \t]{2,}/g,' ');
+}
+function rtClipboardHtml(html){
+  const doc=new DOMParser().parseFromString(String(html||''),'text/html');
+  const body=doc.body;
+  // Recover TeX from common ChatGPT/KaTeX/MathJax clipboard markup before sanitizing.
+  const mathNodes=Array.from(body.querySelectorAll('.katex,mjx-container,.MathJax,math,[data-tex],[data-latex]'));
+  mathNodes.forEach(node=>{
+    if(!body.contains(node))return;
+    const parent=node.parentElement&&node.parentElement.closest('.katex,mjx-container,.MathJax,math,[data-tex],[data-latex]');
+    if(parent)return;
+    const ann=node.querySelector('annotation[encoding="application/x-tex"],annotation[encoding*="tex"],annotation');
+    const tex=(ann&&ann.textContent||node.getAttribute('data-tex')||node.getAttribute('data-latex')||'').trim();
+    const fallback=(node.getAttribute('aria-label')||node.textContent||'').replace(/\s+/g,' ').trim();
+    if(tex)node.replaceWith(doc.createTextNode('\\('+tex+'\\)'));
+    else if(fallback)node.replaceWith(doc.createTextNode(fallback));
+    else node.remove();
+  });
+  body.querySelectorAll('script,style,iframe,object,embed,svg,noscript,template,link,meta,form,input,button,textarea,select,audio,video,canvas').forEach(n=>n.remove());
+  body.querySelectorAll('[hidden],[aria-hidden="true"]').forEach(n=>n.remove());
+  Array.from(body.querySelectorAll('[style]')).forEach(n=>{
+    const st=(n.getAttribute('style')||'').toLowerCase().replace(/\s/g,'');
+    if(/display:none|visibility:hidden|opacity:0(?:;|$)/.test(st))n.remove();
+  });
+  // Turn semantic page wrappers/headings into neutral blocks while retaining their content.
+  Array.from(body.querySelectorAll('h1,h2,h3,h4,h5,h6,blockquote,section,article,header,footer,main,aside')).forEach(n=>{
+    if(!body.contains(n))return;
+    const d=doc.createElement('div');
+    if(/^h[1-6]$/.test(n.tagName.toLowerCase()))d.setAttribute('style','font-weight:700');
+    while(n.firstChild)d.appendChild(n.firstChild);
+    n.replaceWith(d);
+  });
+  // Remove empty paragraphs and wrappers, including <p><br></p> and NBSP-only blocks.
+  Array.from(body.querySelectorAll('p,div,li')).reverse().forEach(n=>{
+    if(n.querySelector('table,.mx-m'))return;
+    const content=String(n.textContent||'').replace(/[\s\u00a0\u200b\uFEFF]/g,'');
+    if(!content)n.remove();
+  });
+  // Collapse excessive consecutive line breaks but retain a single intentional blank line.
+  Array.from(body.querySelectorAll('*')).forEach(parent=>{
+    let run=0;
+    const hasBlock=Array.from(parent.children||[]).some(el=>RT_BLOCK_TAGS[el.tagName.toLowerCase()]);
+    Array.from(parent.childNodes).forEach(child=>{
+      if(child.nodeType===1&&child.tagName==='BR'){
+        run++;
+        if(run>2)child.remove();
+      }else if(child.nodeType===3&&!String(child.nodeValue||'').trim()&&/[\r\n]/.test(child.nodeValue||'')){
+        if(hasBlock)child.remove();else child.nodeValue=' ';
+        run=0;
+      }else run=0;
+    });
+  });
+  return body.innerHTML;
+}
+function rtClipboardHasContent(html){
+  const d=new DOMParser().parseFromString('<!doctype html><body>'+String(html||''),'text/html');
+  return !!(String(d.body.textContent||'').replace(/[\s\u200b\uFEFF]/g,'')||d.querySelector('table.rt,.mx-m'));
+}
 function rtPaste(e){
   e.preventDefault();
   const cd=e.clipboardData||window.clipboardData;if(!cd)return;
   const html=cd.getData('text/html'),text=cd.getData('text/plain');
-  let ins;
-  const rich=html&&!/katex|<math|mjx-|MathJax/i.test(html)&&(/<(table|b|strong|i|em|u|ul|ol|li|sup|sub)[\s>]/i.test(html)||/style\s*=\s*["'][^"']*(color|font-size|font-weight|text-align|background)/i.test(html));
-  if(rich){ins=rtSanHtml(html.replace(/<!--[\s\S]*?-->/g,''),false);}
-  else ins=rtPlainToHtml(text).replace(/\r?\n/g,'<br>');
+  let ins='';
+  // Prefer clipboard HTML even when it contains only <p>/<div>: ChatGPT commonly
+  // exports paragraph-only HTML while its plain-text flavor contains excess blank lines.
+  if(html&&html.trim()){
+    const cleaned=rtClipboardHtml(html);
+    ins=rtSanHtml(cleaned,false);
+    if(!rtClipboardHasContent(ins))ins='';
+  }
+  if(!ins){
+    const plain=rtNormalizePlainPaste(text);
+    ins=rtPlainToHtml(plain).replace(/\n/g,'<br>');
+  }
+  if(!ins)return;
   rtActive=e.currentTarget||rtActive;
+  if(!rtActive)return;
   rtPutHtml(ins);
   rtInput(rtActive);
 }
+
 function rtFocusActive(){
   if(!rtActive||!document.body.contains(rtActive)){toast('اضغط داخل نص السؤال أو الاختيار أولًا.','err');return false;}
   rtActive.focus();
@@ -1235,6 +1374,48 @@ async function loadPublicPlatformData(force=false){
   return platformDataPromise;
 }
 function cairoDayKey(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}}
+/* ===== Announcements v21: display engine ===== */
+const PA_PRESETS={auto:{n:'تلقائي (يتبع المظهر)',c:'#2457d6'},soft:{n:'هادئ فاتح',c:'#2457d6'},ocean:{n:'أزرق',c:'#2457d6'},emerald:{n:'أخضر',c:'#0f9d6e'},violet:{n:'بنفسجي',c:'#7c3aed'},sunset:{n:'برتقالي',c:'#ea580c'},crimson:{n:'أحمر',c:'#dc2626'},gold:{n:'ذهبي',c:'#b7791f'},midnight:{n:'ليلي',c:'#1e293b'},custom:{n:'لون مخصص',c:'#2457d6'}};
+const PA_DEFAULT_STYLE={preset:'auto',accent:'#2457d6',icon:'',badge:'',anim:'fade',effect:'none',size:'md',align:'start',radius:'round',shadow:'soft',imageLayout:'side',delay:0,autoHide:0,countdown:false,btnStyle:'solid',popupPos:'center',dim:true};
+const PA_OPT={preset:Object.keys(PA_PRESETS),anim:['none','fade','slide','zoom','bounce','flip'],effect:['none','glow','shimmer','float','pulse','border'],size:['sm','md','lg'],align:['start','center'],radius:['sharp','round','pill'],shadow:['none','soft','strong'],imageLayout:['side','top','cover'],btnStyle:['solid','outline','pill'],popupPos:['center','bottom','top']};
+function adStyleOf(ad){
+  const raw=ad&&typeof ad.style==='object'&&ad.style?ad.style:{},o=Object.assign({},PA_DEFAULT_STYLE);
+  Object.keys(PA_OPT).forEach(k=>{if(PA_OPT[k].includes(String(raw[k])))o[k]=String(raw[k]);});
+  o.accent=/^#[0-9a-f]{6}$/i.test(String(raw.accent||''))?String(raw.accent):PA_DEFAULT_STYLE.accent;
+  o.icon=String(raw.icon||'').slice(0,8);o.badge=String(raw.badge||'').slice(0,24);
+  o.delay=Math.max(0,Math.min(30,Number(raw.delay)||0));o.autoHide=Math.max(0,Math.min(120,Number(raw.autoHide)||0));
+  o.countdown=raw.countdown===true||raw.countdown==='true';o.dim=raw.dim!==false&&raw.dim!=='false';
+  return o;
+}
+function adAccent(st){return st.preset==='soft'||st.preset==='custom'?st.accent:st.preset==='auto'?'':PA_PRESETS[st.preset].c;}
+function adCountdownText(end){
+  const ms=Math.max(0,Number(end)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+  return [[d,'يوم'],[h,'ساعة'],[m,'دقيقة'],[s,'ثانية']].map(x=>`<span>${String(x[0]).padStart(2,'0')}<small>${x[1]}</small></span>`).join('');
+}
+function adCardHtml(ad,opts){
+  opts=opts||{};
+  const st=adStyleOf(ad),mode=['card','banner','popup','hero','compact'].includes(ad.displayMode)?ad.displayMode:'card',popup=mode==='popup'&&!opts.noPopup;
+  const eff=popup||mode!=='popup'?mode:'card',img=safeUiUrl(ad.imageUrl),url=safeUiUrl(ad.buttonUrl),acc=adAccent(st);
+  const solid=!['auto','soft'].includes(st.preset),layout=img&&st.imageLayout!=='side'?st.imageLayout:'side';
+  const closable=popup?true:ad.closable!==false&&ad.closable!=='false'&&ad.closable!==0;
+  const cls=['platform-announcement','pa','pa-'+(popup?'popup':eff),eff==='banner'&&st.preset==='auto'?'is-banner':'','pa-'+(solid?'solid':st.preset==='soft'?'soft':'auto'),'pa-sz-'+st.size,'pa-al-'+st.align,'pa-r-'+st.radius,'pa-sh-'+st.shadow,'pa-img-'+(img?layout:'none'),'pa-an-'+st.anim,st.effect!=='none'?'pa-fx-'+st.effect:'',st.btnStyle==='outline'?'pa-btn-outline':st.btnStyle==='pill'?'pa-btn-pill':'',st.effect==='pulse'||st.effect==='glow'?'pa-btn-pulse':''].filter(Boolean).join(' ');
+  const vars=(acc?`--pa-accent:${acc};`:'')+`--pa-delay:${st.delay}s;`;
+  const showImg=img&&layout!=='cover';
+  const hasCount=st.countdown&&Number(ad.endAtMs)>Date.now()&&eff!=='compact';
+  const inner=`${st.icon?`<div class="pa-ico" aria-hidden="true">${esc(st.icon)}</div>`:''}<div class="platform-announcement-copy">${st.badge||ad.subject?`<div>${st.badge?`<span class="pa-badge">${esc(st.badge)}</span>`:''}${ad.subject?`<span class="platform-announcement-topic">${esc(ad.subject)}</span>`:''}</div>`:''}<div class="platform-announcement-title">${esc(ad.title||'عنوان الإعلان')}</div><p>${esc(ad.body||'')}</p>${hasCount?`<span class="pa-count-label">ينتهي خلال</span><div class="pa-count" data-ad-end="${Number(ad.endAtMs)}">${adCountdownText(ad.endAtMs)}</div>`:''}${ad.buttonText&&url?`<a class="platform-announcement-action" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(ad.buttonText)}</a>`:''}</div>${showImg?`<img class="platform-announcement-image" src="${esc(img)}" alt="" loading="lazy">`:''}`;
+  const style=vars+(layout==='cover'&&img?`background-image:url('${esc(img)}');`:'');
+  const close=closable?`<button class="platform-announcement-close" type="button" aria-label="إغلاق الإعلان" ${opts.preview?'':`onclick="dismissAnnouncement('${esc(ad.id)}','${esc(ad.frequency||'daily')}')"`}>×</button>`:'';
+  if(popup){
+    const hide=st.autoHide>0?` data-hide="1"`:'';
+    return `<div class="pa-overlay pa-pos-${st.popupPos}${st.dim?'':' pa-nodim'}" data-ad-id="${esc(ad.id)}" style="${vars}--pa-hide:${st.autoHide}s"${hide} ${closable&&!opts.preview?`onclick="if(event.target===this)dismissAnnouncement('${esc(ad.id)}','${esc(ad.frequency||'daily')}')"`:''}><article class="${cls}" style="${style}" role="dialog" aria-label="${esc(ad.title||'إعلان')}">${inner}${close}</article></div>`;
+  }
+  return `<article class="${cls}" ${opts.preview?'':`data-ad-id="${esc(ad.id)}"`} style="${style}">${inner}${close}</article>`;
+}
+let paDismissed=new Set(),paTicker=0;
+function paStartTicker(){
+  if(paTicker)return;
+  paTicker=window.setInterval(()=>{document.querySelectorAll('[data-ad-end]').forEach(n=>{const e=Number(n.getAttribute('data-ad-end'));if(e>Date.now())n.innerHTML=adCountdownText(e);});},1000);
+}
 function announcementSeenState(ad){
   const id=String(ad.id||'');if(!id)return false;
   const key='announcement-v17:'+id;
@@ -1248,17 +1429,15 @@ function markAnnouncementSeen(ad){
 function renderAnnouncementCards(placement,subject=''){
   const now=Date.now(),wanted=placement==='home'?['home','both']:['beforeExam','both'];
   const existingIds=new Set(Array.from(document.querySelectorAll('[data-ad-id]')).map(node=>String(node.getAttribute('data-ad-id')||'')));
-  const items=(platformAnnouncements||[]).filter(ad=>wanted.includes(String(ad.placement||'home'))&&(!announcementSeenState(ad)||existingIds.has(String(ad.id||''))))
+  const items=(platformAnnouncements||[]).filter(ad=>!paDismissed.has(String(ad.id||''))&&wanted.includes(String(ad.placement||'home'))&&(!announcementSeenState(ad)||existingIds.has(String(ad.id||''))))
     .filter(ad=>(!Number(ad.startAtMs)||Number(ad.startAtMs)<=now)&&(!Number(ad.endAtMs)||Number(ad.endAtMs)>now))
     .filter(ad=>ad.audience!=='subject'||!ad.subject||!!subject&&String(ad.subject).trim()===String(subject||'').trim());
   if(!items.length)return '';
   items.forEach(markAnnouncementSeen);
-  return `<div class="platform-announcements" aria-label="إعلانات المنصة">${items.map(ad=>{
-    const img=safeUiUrl(ad.imageUrl),url=safeUiUrl(ad.buttonUrl);
-    return `<article class="platform-announcement ${ad.displayMode==='banner'?'is-banner':''}" data-ad-id="${esc(ad.id)}"><div class="platform-announcement-copy">${ad.subject?`<span class="platform-announcement-topic">${esc(ad.subject)}</span>`:''}<div class="platform-announcement-title">${esc(ad.title)}</div><p>${esc(ad.body)}</p>${ad.buttonText&&url?`<a class="platform-announcement-action" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(ad.buttonText)}</a>`:''}</div>${img?`<img class="platform-announcement-image" src="${esc(img)}" alt="" loading="lazy">`:''}${ad.closable?`<button class="platform-announcement-close" type="button" aria-label="إغلاق الإعلان" onclick="dismissAnnouncement('${esc(ad.id)}','${esc(ad.frequency||'daily')}')">×</button>`:''}</article>`;
-  }).join('')}</div>`;
+  let popupUsed=false;paStartTicker();
+  return `<div class="platform-announcements" aria-label="إعلانات المنصة">${items.map(ad=>{const p=ad.displayMode==='popup';const noPopup=p&&popupUsed;if(p)popupUsed=true;return adCardHtml(ad,{noPopup});}).join('')}</div>`;
 }
-function dismissAnnouncement(id,frequency){const key='announcement-v17:'+String(id||'');if(frequency==='once')ls.set(key,'1');else if(frequency==='daily')ls.set(key,cairoDayKey());else{try{sessionStorage.setItem(key,'1')}catch(e){}}updateAnnouncementSlots();}
+function dismissAnnouncement(id,frequency){paDismissed.add(String(id||''));const key='announcement-v17:'+String(id||'');if(frequency==='once')ls.set(key,'1');else if(frequency==='daily')ls.set(key,cairoDayKey());else{try{sessionStorage.setItem(key,'1')}catch(e){}}updateAnnouncementSlots();}
 function updateAnnouncementSlots(){
   const home=$('#platform-announcements-home');if(home){home.innerHTML=renderAnnouncementCards('home');home.style.display=home.innerHTML?'block':'none';}
   const before=$('#platform-announcements-before-exam');if(before){before.innerHTML=renderAnnouncementCards('beforeExam',exam.subject);before.style.display=before.innerHTML?'block':'none';}
@@ -1277,11 +1456,12 @@ function scheduleAnnouncementBoundary(){
     updateAnnouncementSlots();scheduleAnnouncementBoundary();
   },Math.min(2147483000,Math.max(50,next-now+100)));
 }
+function normStudentId(value){return String(value==null?'':value).normalize('NFC').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[\u06F0-\u06F9]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/[\s\u00A0\u2000-\u200A\u202F\u205F\u3000]/g,'').replace(/^0+(?=\d)/,'');}
 function profileIdentityStorageKey(name,sid){const cleanSid=String(sid||'').normalize('NFC').replace(/\s+/g,'').toLowerCase();const cleanName=normalizeExamTitle(name).toLowerCase();return 'student-profile-token-v17:'+hash(cleanSid?'sid:'+cleanSid:'name:'+cleanName);}
 function getStudentProfileToken(name,sid){
   if(activeStudentProfileToken&&activeStudentProfileAccount){
     if(normalizeExamTitle(name)!==normalizeExamTitle(activeStudentProfileAccount.name))return '';
-    if(activeStudentProfileAccount.studentId&&sid&&String(activeStudentProfileAccount.studentId).replace(/\s+/g,'')!==String(sid).replace(/\s+/g,''))return '';
+    const accSid=normStudentId(activeStudentProfileAccount.studentId),typedSid=normStudentId(sid);if(accSid&&typedSid&&accSid!==typedSid)return '';
     return activeStudentProfileToken;
   }
   // Keep existing V17 local-only profile tokens working on the same browser.
@@ -2312,7 +2492,7 @@ function student(){
       <aside class="student-intro-side"><h3>ملخص الاختبار</h3><div class="exam-fact"><span>عدد الأسئلة</span><b>${exam.qs.length} سؤال</b></div><div class="exam-fact"><span>الدرجة الكلية</span><b>${total()} درجة</b></div><div class="exam-fact"><span>الوقت المحدد</span><b>${exam.time>0?exam.time+' دقيقة':'بدون مؤقت'}</b></div><div class="exam-fact"><span>درجة النجاح</span><b>${Number(exam.passScore??50)}%</b></div><div class="exam-fact"><span>عدد المحاولات</span><b>${Number(exam.maxAttempts)>0?exam.maxAttempts:'غير محدود'}</b></div><div class="exam-fact"><span>نوع الأسئلة</span><b>${exam.qs.some(q=>q.t==='mcq')&&exam.qs.some(q=>q.t==='tf')?'اختيار وصح/غلط':exam.qs.some(q=>q.t==='mcq')?'اختيار من متعدد':'صح أو غلط'}</b></div></aside></section>
       <div id="platform-announcements-before-exam">${renderAnnouncementCards('beforeExam',exam.subject)}</div>
       <section class="student-form-card"><div class="form-section-title"><div><span class="eyebrow">CANDIDATE DETAILS</span><h2>بيانات المتقدم للاختبار</h2></div><span class="student-pill">خطوة 1 من 2</span></div>
-        <div class="student-form-grid"><div><label>الاسم بالكامل</label><input type="text" id="nm" value="${esc(st.name||activeStudentProfileAccount?.name||'')}" autocomplete="name" placeholder="اكتب اسمك بالكامل"></div>${exam.askId?`<div><label>الرقم الجامعي</label><input type="text" id="sid" value="${esc(st.sid||activeStudentProfileAccount?.studentId||'')}" placeholder="أدخل الرقم الجامعي">`:''}</div></div>
+        <div class="student-form-grid"><div><label>الاسم بالكامل</label><input type="text" id="nm" value="${esc(activeStudentProfileAccount?String(activeStudentProfileAccount.name||''):(st.name||''))}" autocomplete="name" placeholder="اكتب اسمك بالكامل"${activeStudentProfileAccount?' readonly aria-readonly="true" class="locked-field"':''}></div>${exam.askId?`<div><label>الرقم الجامعي</label><input type="text" id="sid" value="${esc(activeStudentProfileAccount?String(activeStudentProfileAccount.studentId||''):(st.sid||''))}" placeholder="${activeStudentProfileAccount?(String(activeStudentProfileAccount.studentId||'').trim()?'':'لا يوجد رقم مسجل في حسابك'):'أدخل الرقم الجامعي'}"${activeStudentProfileAccount?' readonly aria-readonly="true" class="locked-field"':''}>`:''}</div></div>
         <div class="grading-picker"><div><span class="eyebrow">FEEDBACK SETTINGS</span><h3>اختر طريقة التصحيح</h3><p>يمكنك تغيير هذا الاختيار قبل بدء المحاولة.</p></div>
           <label class="grading-choice ${st.gradingMode==='instant'?'selected':''}"><input type="radio" name="grading-mode" value="instant" ${st.gradingMode==='instant'?'checked':''}><span class="grading-choice-icon">✓</span><span><b>تصحيح فوري مثل الكويز</b><small>تظهر صحة الإجابة بعد اختيارها مباشرة، ولا يمكن تغيير إجابة السؤال بعد ظهور التصحيح.</small></span></label>
           <label class="grading-choice ${st.gradingMode!=='instant'?'selected':''}"><input type="radio" name="grading-mode" value="end" ${st.gradingMode!=='instant'?'checked':''}><span class="grading-choice-icon">▤</span><span><b>التصحيح في نهاية الاختبار</b><small>لن تظهر الإجابات الصحيحة أو الخاطئة إلا بعد الضغط على تسليم الاختبار.</small></span></label>
@@ -2335,7 +2515,7 @@ function student(){
     <div class="exam-progress-card"><div class="exam-progress-label"><span id="cnt">تمت الإجابة على ${n} من ${N}</span><b><span id="answer-percent">${N?Math.round(n/N*100):0}%</span> مكتمل</b></div><div class="exam-progress-track"><i id="pgi" style="width:${N?n/N*100:0}%"></i></div></div>
     <div class="exam-layout full-page-layout"><aside class="exam-sidebar"><section class="exam-side-card"><h3>ملخص المحاولة</h3><div class="exam-fact"><span>عدد الأسئلة</span><b>${N}</b></div><div class="exam-fact"><span>الدرجة الكلية</span><b>${total()}</b></div><div class="exam-fact"><span>الاسم المسجل</span><b>${esc(st.name)}</b></div><div class="exam-fact"><span>الأسئلة المجابة</span><b id="side-answered">${n} / ${N}</b></div></section>
       <section class="exam-side-card"><h3>التنقل بين الأسئلة</h3><div class="question-grid">${st.order.map((qIndex,k)=>`<button class="question-jump ${st.ans[qIndex]!=null?'answered':''} ${st.order[st.currentIndex]===qIndex?'current':''}" id="navq-${qIndex}" onclick="go(${qIndex})" title="السؤال ${k+1}">${k+1}</button>`).join('')}</div><div class="question-legend"><span><i class="legend-dot current"></i> السؤال المحدد</span><span><i class="legend-dot answered"></i> تمت الإجابة</span><span><i class="legend-dot empty"></i> لم تتم الإجابة</span></div><div class="exam-side-note">اضغط على رقم السؤال للانتقال إليه مباشرة.</div></section></aside>
-      <main class="exam-question-main full-question-list">${st.order.map((qi,k)=>{const q=exam.qs[qi],selected=st.ans[qi],instant=st.gradingMode==='instant'&&selected!=null,correct=instant&&selected===q.ans;return `<article class="exam-question-card full-question-card" id="q${qi}"><div class="exam-question-card-head"><div class="question-label"><span class="q-num">${k+1}</span> السؤال ${k+1} من ${N}</div><span class="question-type">${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="question-points">${per()} درجة</span></div><div class="exam-question-content"><p class="exam-question-text">${rich(q.text)}</p>${q.img?`<img class="exam-question-image" src="${q.img}" draggable="false" alt="صورة السؤال ${k+1}">`:''}<div class="answer-list">${st.perm[qi].map((j,p)=>{const state=instant?(j===q.ans?' instant-correct':selected===j?' instant-wrong':''):(selected===j?' s':'');return `<div class="opt${state}${instant?' answer-locked':''}" data-j="${j}" role="button" tabindex="0" aria-disabled="${instant?'true':'false'}" onclick="pick(${qi},${j})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${qi},${j})}"><span class="l">${LT[p]}</span><span>${rich(opts(q)[j])}</span>${instant&&j===q.ans?'<span class="answer-mark">✓</span>':instant&&selected===j?'<span class="answer-mark">×</span>':''}</div>`}).join('')}</div>${instant?`<div class="instant-feedback ${correct?'correct':'wrong'}"><b>${correct?'إجابة صحيحة — أحسنت!':'إجابة غير صحيحة'}</b>${correct?'<span>تم تسجيل إجابتك بنجاح.</span>':`<span>الإجابة الصحيحة: <strong>${rich(opts(q)[q.ans])}</strong></span>${rtFixHtml(q)}`}</div>`:''}</div></article>`}).join('')}
+      <main class="exam-question-main full-question-list">${st.order.map((qi,k)=>{const q=exam.qs[qi],selected=st.ans[qi],instant=st.gradingMode==='instant'&&selected!=null,correct=instant&&selected===q.ans;return `<article class="exam-question-card full-question-card" id="q${qi}"><div class="exam-question-card-head"><div class="question-label"><span class="q-num">${k+1}</span> السؤال ${k+1} من ${N}</div><span class="question-type">${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="question-points">${per()} درجة</span></div><div class="exam-question-content"><div class="exam-question-text">${rich(q.text)}</div>${q.img?`<img class="exam-question-image" src="${q.img}" draggable="false" alt="صورة السؤال ${k+1}">`:''}<div class="answer-list">${st.perm[qi].map((j,p)=>{const state=instant?(j===q.ans?' instant-correct':selected===j?' instant-wrong':''):(selected===j?' s':'');return `<div class="opt${state}${instant?' answer-locked':''}" data-j="${j}" role="button" tabindex="0" aria-disabled="${instant?'true':'false'}" onclick="pick(${qi},${j})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${qi},${j})}"><span class="l">${LT[p]}</span><span>${rich(opts(q)[j])}</span>${instant&&j===q.ans?'<span class="answer-mark">✓</span>':instant&&selected===j?'<span class="answer-mark">×</span>':''}</div>`}).join('')}</div>${instant?`<div class="instant-feedback ${correct?'correct':'wrong'}"><b>${correct?'إجابة صحيحة — أحسنت!':'إجابة غير صحيحة'}</b>${correct?'<span>تم تسجيل إجابتك بنجاح.</span>':`<span>الإجابة الصحيحة: <strong>${rich(opts(q)[q.ans])}</strong></span>${rtFixHtml(q)}`}</div>`:''}</div></article>`}).join('')}
         <section class="exam-final-submit"><div><span class="eyebrow">FINAL REVIEW</span><h2>انتهيت من الإجابة؟</h2><p>راجع حالة الأسئلة من القائمة الجانبية، ثم سلّم الاختبار عند التأكد من إجاباتك.</p><b id="remaining-count">متبقي ${N-n} سؤال</b></div><button class="exam-submit-btn" id="sb" onclick="submitX()">مراجعة وتسليم الاختبار</button></section>
       </main>
     </div>
@@ -2369,8 +2549,8 @@ async function startX(){
   if(startInFlight||st.started||st.done)return;
   if(PORTAL_MODE&&!exam._portalVerified){toast('تعذر التحقق من كود الاختبار. أعد إدخال الكود أو تحقق من الاتصال.','err');return;}
   let v=$('#nm')?.value.trim()||'',s=exam.askId?($('#sid')?.value.trim()||''):String(activeStudentProfileAccount?.studentId||'');
-  if(activeStudentProfileAccount){if(!v)v=String(activeStudentProfileAccount.name||'');if(normalizeExamTitle(v)!==normalizeExamTitle(activeStudentProfileAccount.name||''))return dlg('الاسم المدخل لا يطابق اسم حساب الملف الدراسي. سجّل الدخول بالحساب الصحيح أو استخدم اسمه المسجل.');if(activeStudentProfileAccount.studentId&&s&&String(activeStudentProfileAccount.studentId).replace(/\s+/g,'')!==String(s).replace(/\s+/g,''))return dlg('الرقم الجامعي لا يطابق حسابك الدراسي.');}
-  if(!v)return dlg('اكتب اسمك أولًا.');if(exam.askId&&!s)return dlg('اكتب الرقم الجامعي أولًا.');
+  if(activeStudentProfileAccount){v=String(activeStudentProfileAccount.name||'').trim()||v;s=String(activeStudentProfileAccount.studentId||'').trim()||s;if(!v)return dlg('حسابك الدراسي مفيهوش اسم. تواصل مع مسؤول المنصة.');}
+  if(!v)return dlg('اكتب اسمك أولًا.');if(exam.askId&&!s&&!activeStudentProfileAccount)return dlg('اكتب الرقم الجامعي أولًا.');
   // Lock synchronously before the first await so rapid clicks cannot dispatch parallel requests.
   startInFlight=true;setStartProgress('جارٍ تجهيز الاختبار، من فضلك لا تغلق الصفحة');
   st.name=v;st.sid=s;st.gradingMode=document.querySelector('input[name=\"grading-mode\"]:checked')?.value==='instant'?'instant':'end';
@@ -2595,8 +2775,8 @@ function result(){
   ${st.challenge?'<div class="c" style="margin:0"><p class="mu">تم إرسال نتيجتك إلى غرفة التحدي. سيظهر ترتيب المشاركين أدناه.</p></div>':''}
   ${!st.challenge&&!st.reviewMode?`<div class="result-actions"><button class="g" onclick="openStudentProfile(getStudentProfileToken(st.name,st.sid))">ملفي الدراسي</button>${canRetake?'<button onclick="retry()">إعادة الاختبار الأصلي</button>':'<span class="mu">استهلكت جميع المحاولات المسموح بها لهذا الاختبار.</span>'}${scoreVisible&&answersVisible&&wrongCount?`<button class="g" onclick="startMistakesReview()">تدرب على الأسئلة التي أخطأت فيها (${wrongCount})</button>`:''}</div>`:''}
   ${answersVisible?`<div class="review-heading"><h2>مراجعة الإجابات</h2><span class="mu">${exam.qs.length} سؤال</span></div>
-  ${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi],correct=chosen===q.ans;return `<section class="review-card"><div class="review-card-head"><span class="q-num" style="display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#2857bd">${k+1}</span><span>${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="review-state ${chosen==null?'blank':correct?'':'bad'}">${chosen==null?'بدون إجابة':correct?'إجابة صحيحة':'إجابة خاطئة'}</span></div><p class="exam-question-text" style="font-size:.98rem;margin-bottom:10px">${rich(q.text)}</p>${q.img?`<img class="exam-question-image" src="${q.img}" alt="صورة السؤال">`:''}${opts(q).map((o,j)=>`<div class="review-answer ${j===q.ans?'correct':chosen===j?'selected-wrong':''}">${j===q.ans?'✓ الإجابة الصحيحة: ':chosen===j?'إجابتك: ':''}${rich(o)}</div>`).join('')}${st.gradingMode==='end'&&chosen!=null&&!correct?rtFixHtml(q):''}</section>`}).join('')}`:
-  `<div class="c"><h3>مراجعة إجاباتك</h3><p class="mu">${esc(answersText)}</p>${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi];return `<section class="review-card"><div class="review-card-head"><span class="q-num">${k+1}</span><span>السؤال ${k+1}</span></div><p class="exam-question-text">${rich(q.text)}</p><div class="review-answer selected-wrong">${chosen==null?'لم يتم اختيار إجابة.':'إجابتك: '+rich(opts(q)[chosen])}</div></section>`}).join('')}</div>`}
+  ${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi],correct=chosen===q.ans;return `<section class="review-card"><div class="review-card-head"><span class="q-num" style="display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#2857bd">${k+1}</span><span>${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="review-state ${chosen==null?'blank':correct?'':'bad'}">${chosen==null?'بدون إجابة':correct?'إجابة صحيحة':'إجابة خاطئة'}</span></div><div class="exam-question-text" style="font-size:.98rem;margin-bottom:10px">${rich(q.text)}</div>${q.img?`<img class="exam-question-image" src="${q.img}" alt="صورة السؤال">`:''}${opts(q).map((o,j)=>`<div class="review-answer ${j===q.ans?'correct':chosen===j?'selected-wrong':''}">${j===q.ans?'✓ الإجابة الصحيحة: ':chosen===j?'إجابتك: ':''}${rich(o)}</div>`).join('')}</section>`}).join('')}`:
+  `<div class="c"><h3>مراجعة إجاباتك</h3><p class="mu">${esc(answersText)}</p>${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi];return `<section class="review-card"><div class="review-card-head"><span class="q-num">${k+1}</span><span>السؤال ${k+1}</span></div><div class="exam-question-text">${rich(q.text)}</div><div class="review-answer selected-wrong">${chosen==null?'لم يتم اختيار إجابة.':'إجابتك: '+rich(opts(q)[chosen])}</div></section>`}).join('')}</div>`}
   ${st.challenge?'<div id="challenge-board"></div><div class="result-actions challenge-exit-actions"><button onclick="leaveChallengeToExam()">العودة إلى بيانات الاختبار</button><button class="g" onclick="returnToPortalCatalogue()">العودة إلى قائمة الاختبارات</button></div>':''}</div>`;
   if(!st.preview&&!st.reviewMode&&exam.hook)ss(0);if(st.challenge)startChallengeResultPolling();scheduleResultRefresh();
 }
