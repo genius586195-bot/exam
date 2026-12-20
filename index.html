@@ -371,13 +371,14 @@ body.student-screen #wm{display:none!important}
 .portal-catalog-wrap{margin:20px 0 8px;padding:17px;border:1px solid #e0e8f0;background:#f8fafc;border-radius:16px}.portal-catalog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.portal-catalog-head b{display:block;color:#2c4560}.portal-catalog-head small{display:block;color:#7b8b9d;margin-top:3px}.portal-live-pill,.portal-exam-tag{border-radius:30px;padding:5px 9px;font-size:.7rem;font-weight:800;background:#eaf5f1;color:#28765b;white-space:nowrap}.portal-catalog-list{display:grid;gap:13px}.portal-subject-group h3{font-size:.88rem;margin:4px 0 8px;color:#46627b}.portal-exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.portal-exam-item{display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #e1e9ef;border-radius:12px;background:#fff}.portal-exam-item b{color:#2e4762;font-size:.9rem}.portal-exam-item>small{color:#7b8999;font-size:.74rem}.portal-exam-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.portal-exam-top small{color:#7b8999;font-size:.68rem}.portal-exam-item button{margin-top:3px;padding:8px 12px;font-size:.82rem}.portal-code-divider{display:flex;align-items:center;gap:10px;margin:18px 0 0;color:#8592a1;font-size:.75rem}.portal-code-divider:before,.portal-code-divider:after{content:'';height:1px;background:#e5ebf1;flex:1}
 @media(max-width:620px){.room-invite-link{flex-direction:column;align-items:stretch}.room-invite-link button{width:100%}.portal-catalog-head{align-items:flex-start}.portal-exam-grid{grid-template-columns:1fr}}
 
+.challenge-exit-actions{justify-content:flex-start;margin:14px 0}.challenge-exit-actions button{min-width:190px}.challenge-exit-actions .g{box-shadow:none}@media(max-width:720px){.challenge-exit-actions{align-items:stretch;flex-direction:column}.challenge-exit-actions button{width:100%;min-width:0}}
 
 /* V16: accessible manual/system theme control */
 header.top{position:relative;padding-inline-end:160px}
 .theme-toggle{position:absolute;left:22px;top:50%;transform:translateY(-50%);padding:7px 12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.10);color:#fff;border-radius:11px;box-shadow:none;font-size:.78rem;font-weight:800;white-space:nowrap}
 .theme-toggle:hover{background:rgba(255,255,255,.18)}
 body[data-theme="light"]{--bg:#f3f6fc;--card:#fff;--tx:#111b33;--mu:#64748b;--pr:#2457d6;--pr2:#17a7a0;--ink:#101a33;--ok:#16845b;--no:#c33b4a;--wn:#b7791f;--bd:#dce4f0;--soft:#f7f9fd;--sh:0 12px 34px rgba(19,39,79,.075);color-scheme:light}
-body[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#e6ebf5;--mu:#9aa9bf;--pr:#4b84ed;--pr2:#35b9b0;--ink:#dce7fb;--ok:#36b987;--no:#f07c83;--wn:#e8b65e;--bd:#2a3954;--soft:#101a2b;--sh:0 12px 34px rgba(0,0,0,.24);color-scheme:dark}
+body[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--tx:#e6ebf5;--mu:#9aa9bf;--pr:#4b84ed;--pr2:#35b9b0;--ink:#1b2740;--ok:#36b987;--no:#f07c83;--wn:#e8b65e;--bd:#2a3954;--soft:#101a2b;--sh:0 12px 34px rgba(0,0,0,.24);color-scheme:dark}
 body[data-theme="dark"]{background:radial-gradient(circle at 8% 0%,rgba(67,105,175,.12),transparent 26rem),radial-gradient(circle at 96% 12%,rgba(23,167,160,.08),transparent 25rem),var(--bg);color:var(--tx)}
 body[data-theme="dark"] .c,body[data-theme="dark"] .test-card,body[data-theme="dark"] .editor-title-card,body[data-theme="dark"] .student-intro-side,body[data-theme="dark"] .student-form-card,body[data-theme="dark"] .exam-frame-head,body[data-theme="dark"] .exam-progress-card,body[data-theme="dark"] .exam-side-card,body[data-theme="dark"] .exam-question-card,body[data-theme="dark"] .review-card,body[data-theme="dark"] .challenge-panel,body[data-theme="dark"] .challenge-settings,body[data-theme="dark"] .v9-room-admin,body[data-theme="dark"] .portal-card,body[data-theme="dark"] .result-actions,body[data-theme="dark"] .result-stat{background:#131c2e!important;color:#e6ebf5!important;border-color:#2a3954!important;box-shadow:0 10px 28px rgba(0,0,0,.18)}
 body[data-theme="dark"] .exam-question-card-head,body[data-theme="dark"] .exam-question-footer,body[data-theme="dark"] .exam-submit-wide,body[data-theme="dark"] .exam-final-submit,body[data-theme="dark"] .exam-availability,body[data-theme="dark"] .exam-side-note,body[data-theme="dark"] .exam-fact,body[data-theme="dark"] .test-card-meta div,body[data-theme="dark"] .player-chip,body[data-theme="dark"] .team-card,body[data-theme="dark"] .v9-password-panel,body[data-theme="dark"] .v9-policy-summary,body[data-theme="dark"] .challenge-entry,body[data-theme="dark"] .room-policy-explain,body[data-theme="dark"] .settings-note,body[data-theme="dark"] .grading-picker,body[data-theme="dark"] .grading-note{background:#18243a!important;color:#cbd7ea!important;border-color:#344563!important}
@@ -444,8 +445,6 @@ body[data-theme="dark"] .legend-dot.empty{background:#283a54!important;border-co
 .profile-auth-form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .profile-auth-form label{font-weight:800}
 .profile-auth-form input{margin-top:5px}
-.profile-auth-hint{padding:10px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--soft);color:var(--mu);font-size:.78rem;line-height:1.7}
-body[data-theme="dark"] .profile-auth-hint{background:#1a2940;border-color:#3c5272;color:#d2deef}
 .profile-account-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:20px;background:var(--soft);border:1px solid var(--bd);color:var(--tx);font-size:.78rem;font-weight:800}
 body[data-theme="dark"] .profile-account-badge{background:#1a2940;border-color:#405778;color:#eff5ff}
 @media(max-width:520px){.profile-auth-form .grid{grid-template-columns:1fr}.profile-auth-tabs{width:100%}}
@@ -518,30 +517,6 @@ body[data-theme="dark"] .pa-soft .platform-announcement-title,.ad-stage.dark .pa
 @keyframes paBtnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--pa-accent) 30%,transparent)}}
 @media(prefers-reduced-motion:reduce){.platform-announcement,.pa-overlay,.pa-fx-glow::after,.pa-fx-shimmer::after,.pa-fx-border::after,.pa-fx-float .pa-ico,.pa-fx-pulse .pa-ico,.platform-announcement-action{animation:none!important}.pa-overlay{visibility:visible;opacity:1}}
 @media(max-width:480px){.pa-img-side .platform-announcement-image{display:none}.pa-popup.platform-announcement{padding:22px 18px 18px}.pa-sz-lg.platform-announcement{padding:18px}.pa-hero.platform-announcement{padding:24px 16px}.pa-hero .platform-announcement-title{font-size:1.2rem}.pa-compact .platform-announcement-action{margin-inline-start:0}.pa-count span{min-width:34px}.pa-ico{width:40px;height:40px}.pa-img-top .platform-announcement-image{height:120px}}
-
-/* ===== Announcements v21: admin studio ===== */
-.ad-editor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px;align-items:start}
-.ad-side{position:sticky;top:10px;align-self:start;order:2}.ad-form{order:1;min-width:0}
-.ad-side-card{border:1px solid var(--bd);border-radius:18px;padding:14px;background:var(--card);box-shadow:var(--sh)}
-.ad-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.ad-seg{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:var(--soft);border:1px solid var(--bd)}.ad-seg button{padding:5px 10px!important;font-size:.76rem!important;background:transparent!important;color:var(--mu)!important;box-shadow:none!important;border-radius:8px!important}.ad-seg button.active{background:var(--pr)!important;color:#fff!important}
-.ad-stage{position:relative;transform:translateZ(0);overflow:hidden;border:1px dashed var(--bd);border-radius:14px;background:repeating-linear-gradient(45deg,var(--soft),var(--soft) 12px,transparent 12px,transparent 24px);min-height:300px;padding:14px;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.ad-stage.dark{background:#0d1526;border-color:#344763}.ad-stage-inner{width:100%;min-width:0}.ad-stage.phone{width:min(100%,360px);margin-inline:auto}
-.ad-stage.phone{background:linear-gradient(#e8eef9,#e8eef9)}.ad-stage.phone.dark{background:#0d1526}
-.ad-stage .pa-overlay{position:absolute;z-index:3;border-radius:12px}.ad-stage .platform-announcements{margin:0}
-.ad-stage.phone .platform-announcement-image{display:none}.ad-stage.phone .pa-img-top .platform-announcement-image,.ad-stage.phone .pa-hero .platform-announcement-image,.ad-stage.phone .pa-popup .platform-announcement-image{display:block}
-.ad-stage.phone .pa-img-side .platform-announcement-image{display:none}
-.ad-stage.phone .pa-hero.platform-announcement{padding:24px 16px}.ad-stage.phone .pa-hero .platform-announcement-title{font-size:1.2rem}
-.ad-stage.phone .pa-count span{min-width:34px}
-.ad-sec{margin:20px 0 10px;font-size:.95rem;padding-bottom:7px;border-bottom:1px solid var(--bd);color:var(--pr)}.ad-sec:first-of-type{margin-top:6px}
-.ad-tpl{padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--soft);margin-bottom:10px}.ad-tpl-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.ad-warn{margin-top:9px;color:#b45309;font-size:.78rem;line-height:1.7}.ad-note{display:block;margin-top:9px;color:var(--mu);font-size:.74rem;line-height:1.6}
-.ad-full{position:fixed;inset:0;z-index:10000;background:#eef2fa;overflow:auto}.ad-full.dark{background:#0b1322;color:#e6edf8}
-.ad-full-bar{position:sticky;top:0;z-index:10002;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#0f172a;color:#fff;flex-wrap:wrap}.ad-full-bar b{flex:1;font-size:.85rem}
-.ad-full-page{max-width:860px;margin:20px auto;padding:0 14px}.ad-full-fake{background:#fff;border-radius:18px;padding:22px;border:1px solid #dce6f5}.ad-full.dark .ad-full-fake{background:#131c2e;border-color:#344763}.ad-fake-line{height:14px;border-radius:7px;background:#e4eaf5;margin:12px 0}.ad-fake-line.s{width:55%}.ad-full.dark .ad-fake-line{background:#24324b}
-.ad-full .platform-announcement.pa-auto{}.ad-full.dark .platform-announcement.pa-auto{background:linear-gradient(115deg,#17243a,#1a2b46)!important;border-color:#344763!important}.ad-full.dark .pa-auto .platform-announcement-title{color:#eef4ff!important}.ad-full.dark .pa-auto p{color:#b0bfd4!important}.ad-full.dark .platform-announcement.pa-soft{background:color-mix(in srgb,var(--pa-accent) 16%,#141d2f)!important}.ad-full.dark .pa-soft .platform-announcement-title{color:#fff!important}
-@media(max-width:980px){.ad-editor{grid-template-columns:1fr}.ad-side{position:static;order:-1}}
-@media(max-width:480px){.ad-seg button{padding:5px 8px!important}.ad-stage{padding:10px;min-height:240px}}
 
 input.locked-field{background:#f1f5f9;color:#475569;cursor:not-allowed}
 
@@ -1290,111 +1265,6 @@ body[data-theme="dark"] .bar-track{background:rgba(255,255,255,.08)}
 /* انعكاس خفيف تحت البوديوم */
 .bd-podium:after{content:"";position:absolute;left:6%;right:6%;bottom:-14px;height:26px;pointer-events:none;
   background:radial-gradient(50% 100% at 50% 0%,rgba(240,194,87,.20),transparent 72%);filter:blur(6px)}
-/* ==== V22 — admin polish: one palette, both themes ==== */
-/* dashboard shell */
-.dash-wrap{gap:20px}
-.dash-section-head{align-items:flex-end}
-.dash-section-head h2{color:var(--tx);font-size:1.16rem;font-weight:800;letter-spacing:-.2px;margin:0}
-.dash-section-head p{color:var(--mu);font-size:.85rem;margin:4px 0 0}
-.dash-section-head>button{border-radius:11px;padding:10px 16px;font-weight:700}
-
-/* search + filter */
-.dash-tools{gap:10px;margin-bottom:14px}
-.dash-search input,.dash-filter{height:46px;background:var(--card);border:1px solid var(--bd);border-radius:12px;color:var(--tx);box-shadow:var(--sh);padding-top:0;padding-bottom:0;font-size:.9rem}
-.dash-search input{padding-inline-start:44px}
-.dash-search:before{color:var(--mu);font-size:1.35rem;opacity:.75}
-.dash-filter{min-width:160px;padding-inline:12px}
-
-/* exam cards */
-.test-library{gap:16px}
-.test-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);transition:transform .16s,border-color .16s,box-shadow .16s}
-.test-card:hover{transform:translateY(-2px);border-color:var(--pr2);box-shadow:0 14px 30px rgba(15,23,42,.10)}
-body[data-theme="dark"] .test-card:hover{box-shadow:0 14px 30px rgba(0,0,0,.34)}
-.test-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tc-when{color:var(--mu);font-size:.72rem;white-space:nowrap;font-weight:600}
-
-/* status pills — tinted from the palette, readable in both themes */
-.test-status{border:1px solid rgba(49,92,168,.18);background:rgba(49,92,168,.11);color:var(--pr);font-weight:800;font-size:.72rem;padding:5px 10px}
-.test-status.ready{border-color:rgba(21,128,61,.2);background:rgba(21,128,61,.12);color:var(--ok)}
-.test-status.draft{border-color:rgba(180,83,9,.24);background:rgba(180,83,9,.13);color:var(--wn)}
-.test-status.archived{border-color:rgba(100,116,139,.24);background:rgba(100,116,139,.14);color:var(--mu)}
-body[data-theme="dark"] .test-status{border-color:rgba(75,132,237,.3);background:rgba(75,132,237,.16);color:#9dc0ff}
-body[data-theme="dark"] .test-status.ready{border-color:rgba(54,185,135,.32);background:rgba(54,185,135,.15);color:#5fd6a6}
-body[data-theme="dark"] .test-status.draft{border-color:rgba(232,182,94,.32);background:rgba(232,182,94,.15);color:#f0c274}
-body[data-theme="dark"] .test-status.archived{border-color:rgba(154,169,191,.28);background:rgba(154,169,191,.14);color:#b3c0d3}
-
-.test-card h3{color:var(--tx);margin:12px 0 4px;font-size:1.02rem;font-weight:800;line-height:1.5}
-.test-card-desc{color:var(--mu);font-size:.81rem;line-height:1.62;min-height:40px;margin:0}
-.test-card-meta{gap:8px;margin:13px 0 0}
-.test-card-meta div{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:9px 6px;color:var(--mu);font-size:.67rem;font-weight:700;line-height:1.5}
-.test-card-meta b{display:block;color:var(--tx);font-size:1.02rem;font-weight:800;margin-bottom:2px;font-variant-numeric:tabular-nums}
-
-/* per-exam visibility switch */
-.tc-vis{display:flex;align-items:center;gap:9px;margin:12px 0 0;padding:9px 11px;border:1px dashed var(--bd);border-radius:12px;cursor:pointer;background:transparent;transition:border-color .15s,background .15s}
-.tc-vis input{width:17px;height:17px;margin:0;flex:none}
-.tc-vis-tx{font-size:.76rem;font-weight:700;color:var(--mu);line-height:1.4}
-.tc-vis.on{border-style:solid;border-color:rgba(21,128,61,.32);background:rgba(21,128,61,.07)}
-.tc-vis.on .tc-vis-tx{color:var(--ok)}
-body[data-theme="dark"] .tc-vis.on{border-color:rgba(54,185,135,.38);background:rgba(54,185,135,.1)}
-.tc-vis.busy{opacity:.6;pointer-events:none}
-
-/* card actions */
-.test-card-footer{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--bd);padding-top:12px;margin-top:12px}
-.test-card-footer button{flex:1;min-width:60px;padding:8px 9px;font-size:.77rem;font-weight:700;border-radius:10px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
-.test-card-footer button:hover{border-color:var(--pr2);color:var(--pr)}
-.test-card-footer .open-test{flex:1.3;background:var(--pr);color:#fff;border-color:transparent}
-.test-card-footer .open-test:hover{color:#fff;filter:brightness(1.08)}
-.test-card-footer button.r{color:var(--no);border-color:rgba(185,28,28,.28);background:var(--card)}
-.test-card-footer button.r:hover{border-color:var(--no);background:rgba(185,28,28,.07)}
-body[data-theme="dark"] .test-card-footer .open-test{background:#2f66d6;color:#fff}
-body[data-theme="dark"] .test-card-footer .open-test:hover{background:#3a72e4}
-
-/* empty state + footnote */
-.empty-library{background:var(--card);border:1px dashed var(--bd);border-radius:18px;color:var(--mu);padding:40px 20px}
-.empty-library h3{color:var(--tx)}
-.empty-library .empty-mark{background:var(--soft);border:1px solid var(--bd);color:var(--pr)}
-.dash-footnote{background:var(--soft);border:1px solid var(--bd);border-radius:14px;color:var(--mu);font-size:.79rem}
-
-/* shared surfaces: keep every admin card on the same radius + border */
-.platform-admin-card,.platform-admin-page .c{border-radius:16px;border:1px solid var(--bd);box-shadow:var(--sh)}
-.platform-admin-nav{gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:5px;box-shadow:var(--sh)}
-.platform-admin-nav button{border-radius:10px;font-weight:700}
-.tabs{border-radius:12px;padding:5px;border:1px solid var(--bd)}
-.tb{border-radius:9px;font-weight:700}
-.profile-page-head h1{letter-spacing:-.3px}
-
-/* mobile rhythm */
-@media(max-width:720px){
-  .dash-hero{padding:22px 18px}
-  .dash-hero h1{font-size:1.42rem;margin:6px 0 8px}
-  .dash-hero p{font-size:.87rem;line-height:1.65}
-  .dash-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-  .dash-hero-actions .primary{grid-column:1/-1}
-  .dash-hero-actions button{min-width:0;padding:10px 8px;font-size:.83rem}
-  .dash-section-head{gap:10px}
-  .dash-section-head>button{align-self:stretch;width:100%}
-  .dash-search input,.dash-filter{height:44px}
-  .test-card{padding:15px}
-  .test-card-meta div{font-size:.66rem}
-}
-@media(max-width:420px){
-  .test-card-footer button{min-width:0;padding:8px 6px;font-size:.74rem}
-}
-
-/* ==== V22 — إدارة لوحة المتصدرين ==== */
-.lb-admin-list{margin-top:14px}
-.lb-admin-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:14px}
-.lb-admin-table{display:flex;flex-direction:column;gap:8px}
-.lb-admin-row{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.lb-admin-main b{display:block;font-size:15px}
-.lb-admin-main small,.lb-admin-score small,.lb-admin-when small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.lb-admin-score{text-align:center}
-.lb-admin-score b{font-size:16px}
-.lb-admin-del{padding:7px 14px!important;font-size:13px!important;min-height:0!important}
-@media(max-width:640px){
-  .lb-admin-row{grid-template-columns:1fr auto;grid-template-areas:'main score' 'when del';row-gap:8px}
-  .lb-admin-main{grid-area:main}.lb-admin-score{grid-area:score;text-align:left}.lb-admin-when{grid-area:when}.lb-admin-del{grid-area:del;justify-self:end}
-}
 </style>
 <style id="v21-style">
 /* ===== V21: معادلات، جداول، تصحيح، تقييم، تنبيهات ===== */
@@ -2134,12 +2004,12 @@ function rtLvHtml(){
 </script>
 <script>
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-const PORTAL_MODE=false;
+const PORTAL_MODE=true;
 const PORTAL_BOOTSTRAP=window.PORTAL_BOOTSTRAP||{};
 let DATA=JSON.parse(document.getElementById('d').textContent);
 let PORTAL_ACCESS_CODE='';
 let AUTO_JOIN_ROOM_CODE='';
-if(PORTAL_MODE&&!DATA){try{const params=new URLSearchParams(location.search);PORTAL_ACCESS_CODE=String(PORTAL_BOOTSTRAP.code||params.get('code')||'').trim().toUpperCase()||String(localStorage.getItem('portal-pending-code')||localStorage.getItem('portal-last-code')||'').trim().toUpperCase();AUTO_JOIN_ROOM_CODE=String(PORTAL_BOOTSTRAP.room||params.get('room')||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');}catch(e){PORTAL_ACCESS_CODE='';AUTO_JOIN_ROOM_CODE='';}}
+if(PORTAL_MODE&&!DATA){try{const params=new URLSearchParams(location.search);PORTAL_ACCESS_CODE=String(PORTAL_BOOTSTRAP.code||params.get('code')||'').trim().toUpperCase();AUTO_JOIN_ROOM_CODE=String(PORTAL_BOOTSTRAP.room||params.get('room')||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');}catch(e){PORTAL_ACCESS_CODE='';AUTO_JOIN_ROOM_CODE='';}}
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LT=['أ','ب','ج','د','هـ','و','ز','ح'];
@@ -3236,170 +3106,6 @@ function boardCelebrateClose(openBoard){
   setTimeout(function(){if(wrap.parentNode)wrap.parentNode.removeChild(wrap);},260);
   if(openBoard){setTimeout(function(){try{openBoardPage();}catch(e){}},180);}
 }
-function examVisHook(d){return String((d&&d.hook)||EXISTING_HOOK||'');}
-function examVisKey(d){return String((d&&d.key)||EXISTING_KEY||'');}
-function examVisPaint(card,on){
-  if(!card)return;
-  card.classList.toggle('on',!!on);
-  const t=card.querySelector('.tc-vis-tx');
-  if(t)t.textContent=on?'يظهر في صفحة الدخول':'مخفي من صفحة الدخول';
-}
-async function toggleExamVisible(id,input){
-  const card=input?input.closest('.tc-vis'):null;
-  const data=jget(dataKey(id))||{};
-  const meta=library.find(x=>x.id===id);
-  const want=!!(input&&input.checked);
-  const apply=v=>{
-    data.showInCatalog=v;ls.set(dataKey(id),JSON.stringify(data));
-    if(meta){meta.showInCatalog=v;ls.set(LIBRARY_KEY,JSON.stringify(library));}
-    if(id===activeExamId)exam.showInCatalog=v;
-  };
-  const published=!!(meta&&meta.publishedAt)||!!data._accessCode;
-  apply(want);examVisPaint(card,want);
-  if(!published){toast(want?'هيظهر في صفحة الدخول أول ما تنشر الاختبار.':'مخفي — مش هيظهر في صفحة الدخول.');return;}
-  const hook=examVisHook(data),key=examVisKey(data);
-  if(!hook||!key){apply(!want);if(input)input.checked=!want;examVisPaint(card,!want);toast('رابط Apps Script أو مفتاح الإدارة مش مظبوط.','err');return;}
-  const examId=String(data.challengeId||data.libraryId||id);
-  if(card)card.classList.add('busy');
-  try{
-    await fetch(hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'setExamVisibility',adminKey:key,examId:examId,visible:want})});
-    let ok=false;
-    for(let i=0;i<10;i++){
-      await new Promise(r=>setTimeout(r,700));
-      try{const info=await gasGet(hook+'?action=publishedExamInfo&examId='+encodeURIComponent(examId)+'&key='+encodeURIComponent(key)+'&t='+Date.now());if(info&&info.ok&&(!!info.visible)===want){ok=true;break;}}catch(e){}
-    }
-    if(!ok)throw new Error('الخادم مأكدش التغيير. راجع إنك ناشر نسخة V22 من Apps Script وجرب تاني.');
-    toast(want?'الاختبار بقى ظاهر في صفحة الدخول.':'الاختبار اتخفى من صفحة الدخول.');
-  }catch(e){
-    apply(!want);if(input)input.checked=!want;examVisPaint(card,!want);
-    toast(e.message||'تعذر تحديث ظهور الاختبار.','err');
-  }finally{if(card)card.classList.remove('busy');}
-}
-/* ==== V22 — إدارة لوحة المتصدرين من لوحة الإدارة ==== */
-let lbAdminItems=[];
-let lbAdminBusy=false;
-function lbAdminPreviewItems(){
-  return [
-    {name:'محمد ياسر',pct:100,score:20,total:20,secs:742,exam:'امتحان التأمين — نموذج أول',attemptId:'p1'},
-    {name:'سارة أحمد',pct:95,score:19,total:20,secs:1108,exam:'امتحان التأمين — نموذج أول',attemptId:'p2'},
-    {name:'كريم عادل',pct:85,score:17,total:20,secs:905,exam:'امتحان التأمين — نموذج تاني',attemptId:'p3'}
-  ];
-}
-function lbAdminStylePreview(id){
-  const old=boardStyleForce;
-  boardStyleForce=id;
-  let html='';
-  try{html=boardRowsHtml(lbAdminPreviewItems(),3);}catch(e){html='';}
-  boardStyleForce=old;
-  return html;
-}
-function renderLeaderboardStyleCard(){
-  const cur=boardStyle();
-  const opts=BOARD_STYLES.map(function(st){
-    return '<label class="lb-style-opt'+(cur===st.id?' on':'')+'">'
-      +'<input type="radio" name="lb-style" value="'+st.id+'" '+(cur===st.id?'checked':'')+' onchange="lbStylePicked(this)">'
-      +'<span class="fs-name">'+esc(st.name)+'</span>'
-      +'<span class="fs-hint">'+esc(st.hint)+'</span>'
-      +'<span class="fs-prev">'+lbAdminStylePreview(st.id)+'</span>'
-      +'</label>';
-  }).join('');
-  return '<section class="platform-admin-card"><div class="platform-admin-card-head"><div><h2>شكل لوحة المتصدرين</h2><p>اختار الشكل اللي هيظهر للطلاب جوه صفحة الاختبار. المعاينة تحت كل اسم.</p></div><span class="profile-record-count">الشكل الحالي: '+esc(boardStyleName())+'</span></div>'
-    +'<div class="lb-styles">'+opts+'</div>'
-    +'<div class="platform-admin-actions"><button class="primary" type="button" onclick="lbAdminSaveStyle()">حفظ الشكل</button></div>'
-    +'</section>';
-}
-function lbStylePicked(input){
-  const opts=document.querySelectorAll('.lb-style-opt');
-  for(let i=0;i<opts.length;i++)opts[i].classList.toggle('on',!!opts[i].querySelector('input').checked);
-}
-async function lbAdminSaveStyle(){
-  const picked=document.querySelector('input[name="lb-style"]:checked');
-  if(!picked)return;
-  const settings=Object.assign({},platformAdminState.settings||{},{boardStyle:picked.value});
-  try{
-    const res=await platformAdminPost('savePlatformSettings',{settings});
-    platformAdminState.settings=Object.assign({},platformAdminState.settings||{},res&&res.settings?res.settings:settings);
-    try{platformSettings=Object.assign({},PLATFORM_DEFAULTS,platformAdminState.settings);}catch(e){}
-    toast('تم حفظ شكل اللوحة. هيظهر لكل الطلاب.','fin');
-    platformAdminPage('board');
-  }catch(error){toast(error.message||'تعذر حفظ شكل اللوحة.','err');}
-}
-function renderLeaderboardAdminCard(){
-  return renderLeaderboardStyleCard()
-    +'<section class="platform-admin-card"><div class="platform-admin-card-head"><div><h2>لوحة المتصدرين</h2><p>كل نتيجة شاركها الطلاب. تقدر تحذف أي اسم غلط أو مش حقيقي.</p></div><span class="profile-record-count" id="lb-admin-count">—</span></div>'
-    +'<div id="lb-admin-list" class="lb-admin-list"><div class="lb-admin-empty">جارٍ تحميل المشاركات…</div></div>'
-    +'<div class="platform-admin-actions"><button class="g" type="button" onclick="lbAdminLoad()">تحديث القائمة</button></div>'
-    +'</section>';
-}
-function lbAdminDate(ts){
-  if(!ts)return '—';
-  try{
-    const d=new Date(Number(ts));
-    return d.toLocaleDateString('ar-EG',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-  }catch(e){return '—';}
-}
-function lbAdminClock(secs){
-  const s=Math.max(0,Math.round(Number(secs)||0));
-  if(!s)return '—';
-  return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
-}
-function lbAdminRender(){
-  const box=document.getElementById('lb-admin-list');
-  if(!box)return;
-  const cnt=document.getElementById('lb-admin-count');
-  if(cnt)cnt.textContent=lbAdminItems.length?lbAdminItems.length+' مشاركة':'مفيش مشاركات';
-  if(!lbAdminItems.length){box.innerHTML='<div class="lb-admin-empty">مفيش أي نتيجة اتشاركت لحد الآن.</div>';return;}
-  box.innerHTML='<div class="lb-admin-table">'+lbAdminItems.map(function(it,i){
-    const pct=Math.round(Number(it.pct)||0);
-    return '<div class="lb-admin-row">'
-      +'<div class="lb-admin-main"><b>'+esc(String(it.name||'—'))+'</b><small>'+esc(String(it.subject||'بدون مادة'))+' • '+esc(String(it.exam||''))+'</small></div>'
-      +'<div class="lb-admin-score"><b>'+pct+'%</b><small>'+esc(String(it.score||0))+' من '+esc(String(it.total||0))+(it.secs?' • '+esc(lbAdminClock(it.secs)):'')+'</small></div>'
-      +'<div class="lb-admin-when"><small>'+esc(lbAdminDate(it.at))+'</small></div>'
-      +'<button class="g lb-admin-del" type="button" data-i="'+i+'" onclick="lbAdminDelete(this)">حذف</button>'
-      +'</div>';
-  }).join('')+'</div>';
-}
-async function lbAdminLoad(){
-  const box=document.getElementById('lb-admin-list');
-  if(!box||lbAdminBusy)return;
-  lbAdminBusy=true;
-  box.innerHTML='<div class="lb-admin-empty">جارٍ تحميل المشاركات…</div>';
-  try{
-    const hook=String(exam.hook||EXISTING_HOOK),key=String(exam.key||EXISTING_KEY);
-    if(!hook||!key)throw new Error('أدخل رابط Apps Script ومفتاح الإدارة الأول.');
-    const data=await gasGet(hook+'?action=leaderboardAdmin&key='+encodeURIComponent(key)+'&t='+Date.now(),15000);
-    if(!data||!data.ok)throw new Error((data&&data.error)||'تعذر تحميل لوحة المتصدرين.');
-    lbAdminItems=Array.isArray(data.items)?data.items:[];
-    lbAdminRender();
-  }catch(error){
-    box.innerHTML='<div class="lb-admin-empty">'+esc(error.message||'تعذر تحميل لوحة المتصدرين.')+'</div>';
-  }finally{lbAdminBusy=false;}
-}
-async function lbAdminDelete(btn){
-  const i=Number(btn&&btn.getAttribute('data-i'));
-  const it=lbAdminItems[i];
-  if(!it)return;
-  if(!confirm('تحذف نتيجة «'+String(it.name||'')+'» في مادة «'+String(it.subject||'')+'»؟'))return;
-  btn.disabled=true;
-  const old=btn.textContent;
-  btn.textContent='جاري الحذف…';
-  try{
-    const hook=String(exam.hook||EXISTING_HOOK),key=String(exam.key||EXISTING_KEY);
-    await fetch(hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'deleteLeaderboardEntry',adminKey:key,attemptId:it.attemptId,subject:it.subject,name:it.name})});
-    await delayMs(1100);
-    const data=await gasGet(hook+'?action=leaderboardAdmin&key='+encodeURIComponent(key)+'&t='+Date.now(),15000);
-    if(!data||!data.ok)throw new Error((data&&data.error)||'لم يصل تأكيد من الخادم.');
-    const items=Array.isArray(data.items)?data.items:[];
-    if(items.length>=lbAdminItems.length)throw new Error('ما زالت المشاركة موجودة. لم يتم تأكيد الحذف.');
-    lbAdminItems=items;
-    lbAdminRender();
-    toast('تم حذف المشاركة.','fin');
-  }catch(error){
-    btn.disabled=false;
-    btn.textContent=old;
-    toast(error.message||'تعذر حذف المشاركة.','err');
-  }
-}
 function gasGet(url, timeoutMs=18000){
   return new Promise((resolve,reject)=>{
     const callback='__examJsonp_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);
@@ -3422,8 +3128,8 @@ function gasGet(url, timeoutMs=18000){
   });
 }
 
-const EXISTING_KEY='1a806d834a86e30218fde3dbf4b120f83ab9bde512c6012f3af01b05e705aa8e';
-const SPREADSHEET_ID='1yN-Qa2STIXLwduAMU84KpV0R-7Tych6d4Yp1p0ejQ68';
+const EXISTING_KEY='';
+const SPREADSHEET_ID='';
 const DEF={title:'امتحان جديد',description:'',subject:'',total:'',time:0,shufQ:false,shufO:false,retake:true,askId:false,challengeEnabled:true,challengeId:'',libraryId:'',openAt:'',closeAt:'',maxAttempts:0,passScore:50,resultVisibility:'immediate',resultReleaseAt:'',answerVisibility:'afterSubmit',answerReleaseAt:'',showInCatalog:false,hook:EXISTING_HOOK,key:EXISTING_KEY,qs:[]};
 const LIBRARY_KEY='exam-library-v1', ACTIVE_EXAM_KEY='exam-active-id', EXAM_DATA_PREFIX='exam-data:';
 const mem={};
@@ -3465,12 +3171,6 @@ let exam=Object.assign({},DEF,DATA||((bootLibrary&&bootLibrary.exam)||{}));
 if(!String(exam.challengeId||'').trim())exam.challengeId=makeExamChallengeId();
 if(!exam.hook)exam.hook=EXISTING_HOOK;
 if(!String(exam.key||'').trim()&&!DATA)exam.key=EXISTING_KEY;
-// One-time migration: V10's old admin key appeared in a public repository file. Replace it in local exam records.
-if(!PORTAL_MODE){
-  for(const meta of library){const stored=jget(dataKey(meta.id));if(stored&&stored.key==='12345678M'){stored.key=EXISTING_KEY;ls.set(dataKey(meta.id),JSON.stringify(stored));}}
-  if(exam.key==='12345678M')exam.key=EXISTING_KEY;
-  const legacyExam=jget('exam');if(legacyExam&&legacyExam.key==='12345678M'){legacyExam.key=EXISTING_KEY;ls.set('exam',JSON.stringify(legacyExam));}
-}
 let st={name:'',sid:'',ans:[],done:false,started:false,preview:false,reviewMode:false,order:[],perm:[],end:0,t0:0,tick:null,auto:false,att:0,sent:0,attemptId:'',attemptNo:0,challenge:null,currentIndex:0,gradingMode:'end'};
 let startInFlight=false;
 let reviewBackup=null;
@@ -3783,109 +3483,32 @@ async function savePlatformSettingsForm(){
   try{await platformAdminPost('savePlatformSettings',{settings});toast('تم حفظ إعدادات المنصة مركزيًا.','fin');platformAdminState.settings=Object.assign({},PLATFORM_DEFAULTS,settings);renderPlatformAdminPage();}
   catch(error){toast(error.message||'تعذر حفظ الإعدادات.','err');}
 }
-/* ===== Announcements v21: admin ===== */
-const AD_TEMPLATES=[
-  {n:'📢 إعلان عام',d:{title:'إعلان مهم للطلاب',body:'اكتب هنا تفاصيل الإعلان بشكل مختصر وواضح.',displayMode:'card',style:{preset:'soft',accent:'#2457d6',icon:'📢',badge:'جديد',anim:'slide',effect:'none'}}},
-  {n:'🔥 عرض خاص',d:{title:'عرض خاص لفترة محدودة',body:'سجّل الآن واستفد من الخصم قبل انتهاء العرض.',buttonText:'اعرف التفاصيل',displayMode:'hero',style:{preset:'sunset',icon:'🔥',badge:'عرض خاص',anim:'zoom',effect:'shimmer',countdown:true,btnStyle:'pill',align:'center',size:'lg'}}},
-  {n:'⚠️ تنبيه عاجل',d:{title:'تنبيه عاجل',body:'يرجى الانتباه للتغيير التالي قبل بدء الاختبار.',displayMode:'banner',priority:3,style:{preset:'crimson',icon:'⚠️',badge:'عاجل',anim:'bounce',effect:'glow'}}},
-  {n:'🎓 اختبار جديد',d:{title:'تم إضافة اختبار جديد',body:'اختبار جديد متاح الآن. بالتوفيق للجميع.',buttonText:'ابدأ الآن',displayMode:'popup',style:{preset:'violet',icon:'🎓',badge:'جديد',anim:'zoom',effect:'float',align:'center',btnStyle:'pill'}}},
-  {n:'🛠️ صيانة',d:{title:'صيانة مجدولة للمنصة',body:'قد تتوقف المنصة لفترة قصيرة للتحديث. نعتذر عن الإزعاج.',displayMode:'compact',style:{preset:'midnight',icon:'🛠️',anim:'fade',effect:'none'}}},
-  {n:'🎉 تهنئة',d:{title:'مبروك للمتفوقين',body:'نبارك لكل من حقق نتيجة مميزة. استمروا في التقدم.',displayMode:'card',style:{preset:'gold',icon:'🏆',anim:'bounce',effect:'shimmer',align:'center'}}}
-];
-function adSelect(id,opts,val){return `<select id="${id}">${opts.map(o=>`<option value="${esc(o[0])}" ${String(val)===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;}
-function adReadForm(){
-  const startRaw=$('#ad-start')?.value||'',endRaw=$('#ad-end')?.value||'',v=id=>$('#'+id)?.value??'';
-  return {id:v('ad-id')||'',title:v('ad-title').trim(),body:v('ad-body').trim(),subject:v('ad-subject').trim(),imageUrl:v('ad-image').trim(),placement:v('ad-placement')||'home',audience:v('ad-audience')||'all',displayMode:v('ad-display')||'card',buttonText:v('ad-button-text').trim(),buttonUrl:v('ad-button-url').trim(),startAtMs:startRaw?cairoDateTimeToMs(startRaw):0,endAtMs:endRaw?cairoDateTimeToMs(endRaw):0,frequency:v('ad-frequency')||'once',priority:Number(v('ad-priority'))||1,closable:$('#ad-closable')?.checked!==false,active:$('#ad-active')?.checked!==false,
-    style:{preset:v('ad-preset'),accent:v('ad-accent'),icon:v('ad-icon').trim(),badge:v('ad-badge').trim(),anim:v('ad-anim'),effect:v('ad-effect'),size:v('ad-size'),align:v('ad-align'),radius:v('ad-radius'),shadow:v('ad-shadow'),imageLayout:v('ad-imglayout'),delay:Number(v('ad-delay'))||0,autoHide:Number(v('ad-autohide'))||0,countdown:$('#ad-countdown')?.checked===true,btnStyle:v('ad-btnstyle'),popupPos:v('ad-popuppos'),dim:$('#ad-dim')?.checked!==false}};
-}
-let adPreviewState={device:'laptop',dark:false},adPreviewTimer=0;
-function adPreviewRender(){
-  const stage=$('#ad-stage');if(!stage)return;
-  const ad=adReadForm();
-  stage.className='ad-stage '+(adPreviewState.device==='phone'?'phone ':'')+(adPreviewState.dark?'dark':'');
-  const html=adCardHtml(ad,{preview:true});
-  stage.style.minHeight=ad.displayMode==='popup'?'440px':'';
-  stage.innerHTML=`<div class="ad-stage-inner">${ad.title||ad.body?html:'<p class="profile-muted">اكتب عنوان الإعلان ومحتواه لتظهر المعاينة.</p>'}</div>`;
-  const warn=[];
-  if(ad.displayMode==='popup'&&ad.closable===false)warn.push('النافذة المنبثقة تحتوي دائمًا على زر إغلاق.');
-  if(ad.style.imageLayout!=='side'&&!safeUiUrl(ad.imageUrl))warn.push('اختيار تخطيط الصورة يحتاج رابط صورة HTTPS.');
-  if(ad.style.countdown&&!ad.endAtMs)warn.push('العد التنازلي يحتاج تاريخ نهاية للظهور.');
-  if(ad.style.autoHide>0&&ad.displayMode!=='popup')warn.push('الإخفاء التلقائي يعمل مع النافذة المنبثقة فقط.');
-  const w=$('#ad-warn');if(w)w.innerHTML=warn.map(x=>`<div>• ${esc(x)}</div>`).join('');
-  const popOpts=$('#ad-popup-opts');if(popOpts)popOpts.style.display=ad.displayMode==='popup'?'':'none';
-  const acc=$('#ad-accent-wrap');if(acc)acc.style.display=['soft','custom'].includes(ad.style.preset)?'':'none';
-  paStartTicker();
-}
-function adPreviewSoon(){window.clearTimeout(adPreviewTimer);adPreviewTimer=window.setTimeout(adPreviewRender,180);}
-function adPreviewSet(k,v){adPreviewState[k]=v;document.querySelectorAll('[data-ad-dev],[data-ad-bg]').forEach(b=>{const on=b.getAttribute('data-ad-dev')?b.getAttribute('data-ad-dev')===adPreviewState.device:(b.getAttribute('data-ad-bg')==='dark')===adPreviewState.dark;b.classList.toggle('active',on);});adPreviewRender();}
-function adApplyTemplate(i){
-  const t=AD_TEMPLATES[i];if(!t)return;const d=t.d,st=Object.assign({},PA_DEFAULT_STYLE,d.style||{}),set=(id,val)=>{const e=$('#'+id);if(e)e.value=val;},chk=(id,val)=>{const e=$('#'+id);if(e)e.checked=!!val;};
-  if(!$('#ad-title').value.trim()||confirm('سيتم استبدال العنوان والنص والتنسيق بالقالب. هل تريد المتابعة؟')){
-    set('ad-title',d.title||'');set('ad-body',d.body||'');set('ad-button-text',d.buttonText||'');set('ad-display',d.displayMode||'card');set('ad-priority',d.priority||1);
-    set('ad-preset',st.preset);set('ad-accent',st.accent);set('ad-icon',st.icon);set('ad-badge',st.badge);set('ad-anim',st.anim);set('ad-effect',st.effect);set('ad-size',st.size);set('ad-align',st.align);set('ad-radius',st.radius);set('ad-shadow',st.shadow);set('ad-imglayout',st.imageLayout);set('ad-delay',st.delay);set('ad-autohide',st.autoHide);chk('ad-countdown',st.countdown);set('ad-btnstyle',st.btnStyle);set('ad-popuppos',st.popupPos);chk('ad-dim',st.dim);
-    adPreviewRender();
-  }
-}
-function adPreviewFull(){
-  const ad=adReadForm();if(!ad.title&&!ad.body){toast('اكتب عنوان الإعلان ومحتواه أولًا.','err');return;}
-  const old=$('#ad-full');if(old)old.remove();
-  const wrap=document.createElement('div');wrap.id='ad-full';wrap.className='ad-full '+(adPreviewState.dark?'dark':'');
-  const pAd=Object.assign({},ad,{id:'preview'});
-  wrap.innerHTML=`<div class="ad-full-bar"><b>معاينة بملء الشاشة — كما يراها الطالب</b><button class="g s" type="button" onclick="adPreviewFullReplay()">إعادة التشغيل</button><button class="s" type="button" onclick="document.getElementById('ad-full').remove()">إغلاق المعاينة</button></div><div class="ad-full-page"><div class="ad-full-fake"><h2>بوابة دخول الاختبارات</h2><p>هكذا يظهر الإعلان داخل الصفحة.</p><div id="ad-full-slot"></div><div class="ad-fake-line"></div><div class="ad-fake-line s"></div><div class="ad-fake-line"></div></div></div>`;
-  document.body.appendChild(wrap);wrap._ad=pAd;adPreviewFullReplay();
-}
-function adPreviewFullReplay(){const w=$('#ad-full');if(!w)return;const s=$('#ad-full-slot');const ad=w._ad;s.innerHTML=`<div class="platform-announcements">${adCardHtml(ad,{preview:true})}</div>`;const ov=s.querySelector('.pa-overlay');if(ov){ov.style.zIndex=10001;ov.querySelector('.platform-announcement-close')?.setAttribute('onclick',"this.closest('.pa-overlay').remove()");ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});}paStartTicker();}
 function renderAnnouncementAdminForm(){
-  const a=platformEditingAnnouncement||{},st=adStyleOf(a);
+  const a=platformEditingAnnouncement||{};
   const localDate=ms=>{if(!ms)return '';try{const d=new Date(ms),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,16)}catch(e){return ''}};
   const list=(platformAdminState.announcements||[]).slice().sort((x,y)=>(Number(y.priority)||0)-(Number(x.priority)||0));
-  const modeName={card:'بطاقة',banner:'شريط',popup:'نافذة منبثقة',hero:'بانر كبير',compact:'شريط مصغّر'};
-  const o=(arr)=>arr.map(x=>[x[0],x[1]]);
-  const form=`<div class="ad-form" oninput="adPreviewSoon()" onchange="adPreviewSoon()">
-  <input id="ad-id" type="hidden" value="${esc(a.id||'')}">
-  <div class="ad-tpl"><b>قوالب جاهزة</b><div class="ad-tpl-row">${AD_TEMPLATES.map((t,i)=>`<button type="button" class="g s" onclick="adApplyTemplate(${i})">${esc(t.n)}</button>`).join('')}</div></div>
-  <h3 class="ad-sec">١. المحتوى</h3><div class="platform-settings-grid">
+  return `<section class="platform-admin-card"><div class="platform-admin-card-head"><div><span class="eyebrow">ANNOUNCEMENT MANAGER</span><h2>${a.id?'تعديل الإعلان':'إنشاء إعلان جديد'}</h2><p>الإعلانات تظهر كبطاقات أو شرائط بسيطة، ولا تظهر أثناء حل الاختبار.</p></div><span class="profile-record-count">${list.length} إعلان</span></div><input id="ad-id" type="hidden" value="${esc(a.id||'')}"><div class="platform-settings-grid">
     <div><label>عنوان الإعلان</label><input id="ad-title" maxlength="120" value="${esc(a.title||'')}" placeholder="مثال: كورس المحاسبة المتوسطة"></div><div><label>المادة المستهدفة (اختياري)</label><input id="ad-subject" maxlength="100" value="${esc(a.subject||'')}" placeholder="محاسبة"></div>
     <div class="platform-settings-wide"><label>محتوى الإعلان</label><textarea id="ad-body" rows="4" maxlength="2000" placeholder="اكتب تفاصيل الإعلان بشكل مختصر وواضح">${esc(a.body||'')}</textarea></div>
-    <div><label>رابط الصورة (اختياري — HTTPS)</label><input id="ad-image" dir="ltr" value="${esc(a.imageUrl||'')}" placeholder="https://..."></div><div><label>تخطيط الصورة</label>${adSelect('ad-imglayout',[['side','بجانب النص'],['top','أعلى الإعلان'],['cover','خلفية كاملة']],st.imageLayout)}</div>
+    <div><label>رابط الصورة (اختياري — HTTPS)</label><input id="ad-image" dir="ltr" value="${esc(a.imageUrl||'')}" placeholder="https://..."></div><div><label>مكان الظهور</label><select id="ad-placement"><option value="home" ${a.placement==='home'?'selected':''}>الرئيسية فقط</option><option value="beforeExam" ${a.placement==='beforeExam'?'selected':''}>قبل بدء الامتحان</option><option value="both" ${a.placement==='both'?'selected':''}>الرئيسية وقبل الامتحان</option></select></div>
+    <div><label>الجمهور</label><select id="ad-audience"><option value="all" ${!a.audience||a.audience==='all'?'selected':''}>كل الطلاب</option><option value="subject" ${a.audience==='subject'?'selected':''}>طلاب المادة المحددة</option></select></div><div><label>طريقة العرض</label><select id="ad-display"><option value="card" ${a.displayMode!=='banner'?'selected':''}>بطاقة أنيقة</option><option value="banner" ${a.displayMode==='banner'?'selected':''}>شريط أفقي</option></select></div>
     <div><label>نص زر الإجراء</label><input id="ad-button-text" maxlength="60" value="${esc(a.buttonText||'')}" placeholder="اعرف تفاصيل الكورس"></div><div><label>رابط زر الإجراء (HTTPS)</label><input id="ad-button-url" dir="ltr" value="${esc(a.buttonUrl||'')}" placeholder="https://..."></div>
-  </div>
-  <h3 class="ad-sec">٢. طريقة العرض والتصميم</h3><div class="platform-settings-grid">
-    <div><label>نوع العرض</label>${adSelect('ad-display',[['card','بطاقة أنيقة'],['banner','شريط أفقي'],['compact','شريط مصغّر'],['hero','بانر كبير'],['popup','نافذة منبثقة']],['card','banner','popup','hero','compact'].includes(a.displayMode)?a.displayMode:'card')}</div>
-    <div><label>نمط الألوان</label>${adSelect('ad-preset',Object.keys(PA_PRESETS).map(k=>[k,PA_PRESETS[k].n]),st.preset)}</div>
-    <div id="ad-accent-wrap"><label>اللون المخصص</label><input id="ad-accent" type="color" value="${esc(st.accent)}"></div>
-    <div><label>أيقونة (إيموجي)</label><input id="ad-icon" maxlength="4" value="${esc(st.icon)}" placeholder="📢"></div><div><label>شارة قصيرة (مثل: جديد)</label><input id="ad-badge" maxlength="24" value="${esc(st.badge)}" placeholder="جديد"></div>
-    <div><label>الحجم</label>${adSelect('ad-size',[['sm','صغير'],['md','متوسط'],['lg','كبير']],st.size)}</div><div><label>محاذاة النص</label>${adSelect('ad-align',[['start','عادي'],['center','توسيط']],st.align)}</div>
-    <div><label>الحواف</label>${adSelect('ad-radius',[['sharp','حادة'],['round','مستديرة'],['pill','دائرية']],st.radius)}</div><div><label>الظل</label>${adSelect('ad-shadow',[['none','بدون'],['soft','خفيف'],['strong','قوي']],st.shadow)}</div>
-    <div><label>شكل الزر</label>${adSelect('ad-btnstyle',[['solid','ممتلئ'],['outline','بإطار'],['pill','دائري']],st.btnStyle)}</div>
-    <div id="ad-popup-opts" class="platform-settings-wide platform-settings-grid" style="padding:0"><div><label>مكان النافذة</label>${adSelect('ad-popuppos',[['center','المنتصف'],['bottom','أسفل الشاشة'],['top','أعلى الشاشة']],st.popupPos)}</div><div><label>إخفاء تلقائي بعد (ثانية، 0 = لا)</label><input id="ad-autohide" type="number" min="0" max="120" value="${st.autoHide}"></div><label class="ck"><input id="ad-dim" type="checkbox" ${st.dim?'checked':''}> تعتيم الخلفية خلف النافذة</label></div>
-  </div>
-  <h3 class="ad-sec">٣. الحركة والتأثيرات</h3><div class="platform-settings-grid">
-    <div><label>حركة الظهور</label>${adSelect('ad-anim',[['none','بدون'],['fade','تلاشي'],['slide','انزلاق'],['zoom','تكبير'],['bounce','ارتداد'],['flip','قلب']],st.anim)}</div>
-    <div><label>تأثير مستمر</label>${adSelect('ad-effect',[['none','بدون'],['glow','توهج نابض'],['shimmer','لمعان متحرك'],['float','أيقونة عائمة'],['pulse','أيقونة نابضة'],['border','إطار دوّار']],st.effect)}</div>
-    <div><label>تأخير الظهور (ثانية)</label><input id="ad-delay" type="number" min="0" max="30" value="${st.delay}"></div><label class="ck" style="align-self:end"><input id="ad-countdown" type="checkbox" ${st.countdown?'checked':''}> عدّاد تنازلي حتى نهاية الظهور</label>
-  </div>
-  <h3 class="ad-sec">٤. الاستهداف والجدولة</h3><div class="platform-settings-grid">
-    <div><label>مكان الظهور</label><select id="ad-placement"><option value="home" ${a.placement==='home'||!a.placement?'selected':''}>الرئيسية فقط</option><option value="beforeExam" ${a.placement==='beforeExam'?'selected':''}>قبل بدء الامتحان</option><option value="both" ${a.placement==='both'?'selected':''}>الرئيسية وقبل الامتحان</option></select></div>
-    <div><label>الجمهور</label><select id="ad-audience"><option value="all" ${!a.audience||a.audience==='all'?'selected':''}>كل الطلاب</option><option value="subject" ${a.audience==='subject'?'selected':''}>طلاب المادة المحددة</option></select></div>
     <div><label>بداية الظهور</label><input id="ad-start" type="datetime-local" value="${localDate(Number(a.startAtMs)||0)}"></div><div><label>نهاية الظهور</label><input id="ad-end" type="datetime-local" value="${localDate(Number(a.endAtMs)||0)}"></div>
-    <div><label>تكرار الظهور</label><select id="ad-frequency"><option value="once" ${a.frequency==='once'?'selected':''}>مرة واحدة لكل جهاز</option><option value="daily" ${a.frequency==='daily'||!a.frequency?'selected':''}>مرة يوميًا</option><option value="session" ${a.frequency==='session'?'selected':''}>مرة في كل جلسة</option></select></div><div><label>الأولوية</label><select id="ad-priority"><option value="1" ${Number(a.priority||1)===1?'selected':''}>عادية</option><option value="2" ${Number(a.priority)===2?'selected':''}>مرتفعة</option><option value="3" ${Number(a.priority)===3?'selected':''}>عاجلة</option></select></div>
+    <div><label>تكرار الظهور</label><select id="ad-frequency"><option value="once" ${a.frequency==='once'?'selected':''}>مرة واحدة لكل جهاز</option><option value="daily" ${a.frequency==='daily'?'selected':''}>مرة يوميًا</option><option value="session" ${a.frequency==='session'?'selected':''}>مرة في كل جلسة</option></select></div><div><label>الأولوية</label><select id="ad-priority"><option value="1" ${Number(a.priority||1)===1?'selected':''}>عادية</option><option value="2" ${Number(a.priority)===2?'selected':''}>مرتفعة</option><option value="3" ${Number(a.priority)===3?'selected':''}>عاجلة</option></select></div>
     <label class="ck"><input id="ad-closable" type="checkbox" ${a.closable!==false?'checked':''}> السماح للطالب بإغلاق الإعلان</label><label class="ck"><input id="ad-active" type="checkbox" ${a.active!==false?'checked':''}> الإعلان نشط</label>
-  </div></div>`;
-  const preview=`<aside class="ad-side"><div class="ad-side-card"><div class="ad-side-head"><b>معاينة مباشرة</b><div class="ad-seg"><button type="button" data-ad-dev="laptop" class="active" onclick="adPreviewSet('device','laptop')">💻 لابتوب</button><button type="button" data-ad-dev="phone" onclick="adPreviewSet('device','phone')">📱 موبايل</button></div></div><div class="ad-side-head"><div class="ad-seg"><button type="button" data-ad-bg="light" class="active" onclick="adPreviewSet('dark',false)">فاتح</button><button type="button" data-ad-bg="dark" onclick="adPreviewSet('dark',true)">داكن</button></div><div class="ad-seg"><button type="button" onclick="adPreviewRender()">↻ إعادة التشغيل</button><button type="button" onclick="adPreviewFull()">⛶ ملء الشاشة</button></div></div><div id="ad-stage" class="ad-stage"></div><div id="ad-warn" class="ad-warn"></div><small class="ad-note">المعاينة لا تحفظ شيئًا. الإعلان يظهر للطلاب فقط بعد الضغط على «${a.id?'حفظ التعديلات':'نشر الإعلان'}».</small><div class="platform-admin-actions"><button onclick="saveAnnouncementForm()">${a.id?'حفظ التعديلات':'نشر الإعلان'}</button><button class="g" onclick="clearAnnouncementForm()">إعلان جديد</button></div></div></aside>`;
-  return `<section class="platform-admin-card"><div class="platform-admin-card-head"><div><span class="eyebrow">ANNOUNCEMENT STUDIO</span><h2>${a.id?'تعديل الإعلان':'إنشاء إعلان جديد'}</h2><p>صمّم الإعلان وشاهده مباشرة قبل نشره. لا يظهر الإعلان أثناء حل الاختبار.</p></div><span class="profile-record-count">${list.length} إعلان</span></div><div class="ad-editor">${preview}${form}</div><div class="platform-admin-actions"><button class="g" onclick="dashboard()">العودة للوحة الرئيسية</button></div></section>
-  <section class="platform-admin-card"><div class="profile-section-head"><div><h2>الإعلانات المحفوظة</h2><p>يمكنك تعديل الإعلان أو إيقافه أو حذفه. تاريخ الانتهاء يخفيه تلقائيًا.</p></div></div>${list.length?`<div class="platform-ad-list">${list.map(item=>`<article class="platform-ad-row"><div><b>${esc(item.title)}</b><small>${esc(item.subject||'كل المواد')} • ${modeName[item.displayMode]||'بطاقة'} • ${item.active?'نشط':'متوقف'} • ${item.endAtMs?'ينتهي '+formatCairoDate(item.endAtMs):'بدون تاريخ انتهاء'}</small></div><span class="profile-record-count">${item.placement==='both'?'الرئيسية وقبل الامتحان':item.placement==='beforeExam'?'قبل الامتحان':'الرئيسية'}</span><div class="platform-ad-actions"><button class="g s" onclick="editAnnouncement('${esc(item.id)}')">تعديل</button><button class="g s" onclick="toggleAnnouncement('${esc(item.id)}')">${item.active?'إيقاف':'تفعيل'}</button><button class="r s" onclick="removeAnnouncement('${esc(item.id)}')">حذف</button></div></article>`).join('')}</div>`:'<p class="profile-muted">لا توجد إعلانات محفوظة حتى الآن.</p>'}</section>`;
+  </div><div class="platform-admin-actions"><button onclick="saveAnnouncementForm()">${a.id?'حفظ التعديلات':'نشر الإعلان'}</button><button class="g" onclick="clearAnnouncementForm()">إعلان جديد</button><button class="g" onclick="dashboard()">العودة للوحة الرئيسية</button></div></section>
+  <section class="platform-admin-card"><div class="profile-section-head"><div><h2>الإعلانات المحفوظة</h2><p>يمكنك تعديل الإعلان أو إيقافه أو حذفه. تاريخ الانتهاء يخفيه تلقائيًا.</p></div></div>${list.length?`<div class="platform-ad-list">${list.map(item=>`<article class="platform-ad-row"><div><b>${esc(item.title)}</b><small>${esc(item.subject||'كل المواد')} • ${item.active?'نشط':'متوقف'} • ${item.endAtMs?'ينتهي '+formatCairoDate(item.endAtMs):'بدون تاريخ انتهاء'}</small></div><span class="profile-record-count">${item.placement==='both'?'الرئيسية وقبل الامتحان':item.placement==='beforeExam'?'قبل الامتحان':'الرئيسية'}</span><div class="platform-ad-actions"><button class="g s" onclick="editAnnouncement('${esc(item.id)}')">تعديل</button><button class="g s" onclick="toggleAnnouncement('${esc(item.id)}')">${item.active?'إيقاف':'تفعيل'}</button><button class="r s" onclick="removeAnnouncement('${esc(item.id)}')">حذف</button></div></article>`).join('')}</div>`:'<p class="profile-muted">لا توجد إعلانات محفوظة حتى الآن.</p>'}</section>`;
 }
 function clearAnnouncementForm(){platformEditingAnnouncement=null;renderPlatformAdminPage();}
 function editAnnouncement(id){platformEditingAnnouncement=(platformAdminState.announcements||[]).find(a=>String(a.id)===String(id))||null;platformAdminSection='ads';renderPlatformAdminPage();scrollTo(0,0);}
 async function saveAnnouncementForm(){
-  const ad=adReadForm();if(!ad.id)ad.id=randomAttemptId();
+  const startRaw=$('#ad-start')?.value||'',endRaw=$('#ad-end')?.value||'';
+  const ad={id:$('#ad-id')?.value||randomAttemptId(),title:$('#ad-title')?.value.trim()||'',body:$('#ad-body')?.value.trim()||'',subject:$('#ad-subject')?.value.trim()||'',imageUrl:$('#ad-image')?.value.trim()||'',placement:$('#ad-placement')?.value||'home',audience:$('#ad-audience')?.value||'all',displayMode:$('#ad-display')?.value||'card',buttonText:$('#ad-button-text')?.value.trim()||'',buttonUrl:$('#ad-button-url')?.value.trim()||'',startAtMs:startRaw?cairoDateTimeToMs(startRaw):0,endAtMs:endRaw?cairoDateTimeToMs(endRaw):0,frequency:$('#ad-frequency')?.value||'once',priority:Number($('#ad-priority')?.value)||1,closable:$('#ad-closable')?.checked!==false,active:$('#ad-active')?.checked!==false};
   if(!ad.title||!ad.body){toast('اكتب عنوان الإعلان ومحتواه.','err');return;}
   if(ad.audience==='subject'&&!ad.subject){toast('حدد المادة المستهدفة للإعلان.','err');return;}
   if(ad.audience==='subject'&&ad.placement!=='beforeExam'){toast('الإعلان المخصص لمادة محددة يظهر قبل الامتحان فقط. اختر هذا المكان أو غيّر الجمهور إلى كل الطلاب.','err');return;}
   if((ad.imageUrl&&!safeUiUrl(ad.imageUrl))||(ad.buttonUrl&&!safeUiUrl(ad.buttonUrl))){toast('روابط الإعلان والصورة يجب أن تبدأ بـ HTTPS.','err');return;}
   if(ad.startAtMs&&ad.endAtMs&&ad.endAtMs<=ad.startAtMs){toast('تاريخ الانتهاء يجب أن يكون بعد البداية.','err');return;}
-  if(ad.style.imageLayout!=='side'&&!ad.imageUrl){ad.style.imageLayout='side';}
   try{await platformAdminPost('saveAnnouncement',{announcement:ad});platformEditingAnnouncement=null;toast('تم حفظ الإعلان.','fin');renderPlatformAdminPage();}
   catch(error){toast(error.message||'تعذر حفظ الإعلان.','err');}
 }
@@ -3971,7 +3594,7 @@ function renderLibraryCardsHtml(query){
   if(q)list=list.filter(x=>(x.title||'').toLowerCase().includes(q)||(x.description||'').toLowerCase().includes(q));
   list.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
   if(!list.length)return `<div class="empty-library" style="grid-column:1/-1"><div class="empty-mark">＋</div><h3>${library.length?'لا توجد نتائج مطابقة':'ابدأ بإنشاء أول اختبار'}</h3><p>${library.length?'جرّب تغيير كلمة البحث أو تصنيف المكتبة.':'أنشئ اختبارًا جديدًا، أضف الأسئلة وحدد الإعدادات ثم جهّز نسخة للطلاب.'}</p>${library.length?'':`<button onclick="createNewExam()">إنشاء أول اختبار</button>`}</div>`;
-  return list.map(x=>{const exData=jget(dataKey(x.id))||{},vis=exData.showInCatalog===true,isActive=x.id===activeExamId,needsExport=!!(x.publishedAt&&new Date(x.updatedAt)>new Date(x.publishedAt)),status=x.archived?'مؤرشف':needsExport?'تعديلات غير مصدرة':x.publishedAt?'تم تصديره':'مسودة',statusClass=x.archived?'archived':needsExport?'draft':x.publishedAt?'ready':'draft',date=x.updatedAt?new Date(x.updatedAt).toLocaleDateString('ar-EG'):'—';return `<article class="test-card"><div class="test-card-top"><span class="test-status ${statusClass}">${status}</span><span class="tc-when">${isActive?'مفتوح حاليًا':date}</span></div><h3>${esc(x.title||'اختبار بدون عنوان')}</h3><p class="test-card-desc">${esc(x.description||'لا يوجد وصف مضاف لهذا الاختبار.')}</p><div class="test-card-meta"><div><b>${Number(x.questionCount)||0}</b>سؤال</div><div><b>${Number(x.total)||0}</b>درجة</div><div><b>${Number(x.time)>0?Number(x.time)+' د':'مفتوح'}</b>المدة</div></div><label class="tc-vis${vis?' on':''}"><input type="checkbox" ${vis?'checked':''} onchange="toggleExamVisible('${esc(x.id)}',this)"><span class="tc-vis-tx">${vis?'يظهر في صفحة الدخول':'مخفي من صفحة الدخول'}</span></label><div class="test-card-footer"><button class="open-test" onclick="openExam('${esc(x.id)}')">فتح الاختبار</button><button class="g" onclick="duplicateExam('${esc(x.id)}')">نسخ</button><button class="g" onclick="renameExam('${esc(x.id)}')">اسم</button><button class="g" onclick="toggleArchive('${esc(x.id)}')">${x.archived?'استعادة':'أرشفة'}</button><button class="r" onclick="deleteExam('${esc(x.id)}')">حذف</button></div></article>`}).join('');
+  return list.map(x=>{const isActive=x.id===activeExamId,needsExport=!!(x.publishedAt&&new Date(x.updatedAt)>new Date(x.publishedAt)),status=x.archived?'مؤرشف':needsExport?'تعديلات غير مصدرة':x.publishedAt?'تم تصديره':'مسودة',statusClass=x.archived?'archived':needsExport?'draft':x.publishedAt?'ready':'draft',date=x.updatedAt?new Date(x.updatedAt).toLocaleDateString('ar-EG'):'—';return `<article class="test-card"><div class="test-card-top"><span class="test-status ${statusClass}">${status}</span><span class="mu" style="font-size:.72rem">${isActive?'مفتوح حاليًا':date}</span></div><h3>${esc(x.title||'اختبار بدون عنوان')}</h3><p class="test-card-desc">${esc(x.description||'لا يوجد وصف مضاف لهذا الاختبار.')}</p><div class="test-card-meta"><div><b>${Number(x.questionCount)||0}</b>سؤال</div><div><b>${Number(x.total)||0}</b>درجة</div><div><b>${Number(x.time)>0?Number(x.time)+' د':'مفتوح'}</b>المدة</div></div><div class="test-card-footer"><button class="open-test" onclick="openExam('${esc(x.id)}')">فتح الاختبار</button><button class="g" onclick="duplicateExam('${esc(x.id)}')">نسخ</button><button class="g" onclick="renameExam('${esc(x.id)}')">اسم</button><button class="g" onclick="toggleArchive('${esc(x.id)}')">${x.archived?'استعادة':'أرشفة'}</button><button class="g" onclick="deleteExam('${esc(x.id)}')">حذف</button></div></article>`}).join('');
 }
 function renderLibraryCards(){const host=$('#library-grid');if(host)host.innerHTML=renderLibraryCardsHtml($('#test-search')?.value||'')}
 function createNewExam(){const id=makeExamChallengeId();exam=Object.assign({},DEF,{title:'امتحان جديد',description:'',libraryId:id,challengeId:id,hook:EXISTING_HOOK,key:EXISTING_KEY,qs:[]});activeExamId=id;library.unshift(makeMeta(exam,id));save();tab='q';editor();toast('تم إنشاء اختبار جديد. ابدأ بإضافة الأسئلة.')}
@@ -4050,850 +3673,7 @@ function setImg(i,f){
   r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);exam.qs[i].img=c.toDataURL('image/jpeg',.75);save();editor()};im.onerror=()=>dlg('تعذر قراءة الصورة.');im.src=r.result};
   r.readAsDataURL(f);
 }
-const GS=`const KEY='1a806d834a86e30218fde3dbf4b120f83ab9bde512c6012f3af01b05e705aa8e';
-const SPREADSHEET_ID='1yN-Qa2STIXLwduAMU84KpV0R-7Tych6d4Yp1p0ejQ68';
-const SN='النتائج';
-const ROOM_SHEET='غرف التحدي';
-const PLAYER_SHEET='مشاركو التحدي';
-const ROOM_SETTINGS_SHEET='إعدادات الغرف';
-const ATTEMPT_SHEET='سجل محاولات الامتحان';
-const QUESTION_SHEET='تحليل الأسئلة';
-const PLATFORM_SETTINGS_SHEET='إعدادات المنصة';
-const ANNOUNCEMENTS_SHEET='إعلانات المنصة';
-const STUDENT_ACCOUNT_PEPPER='b862ac7201684fe6e0372d27b45642c3cd173bd5b739594a84fbf747cba61694';
-const STUDENT_ACCOUNTS_SHEET='ملفات الطلاب';
-const STUDENT_ACCOUNT_HEADERS=['معرّف الحساب','اسم المستخدم','اسم الطالب','الرقم الجامعي','ملح كود الدخول','بصمة كود الدخول','بصمة ملف الطالب','تاريخ إنشاء الحساب','آخر تسجيل دخول','حالة الحساب'];
-const START_FAILURE_SHEET='طلبات بدء فاشلة';
-const START_FAILURE_HEADERS=['معرّف الطلب','معرّف الاختبار','اسم الاختبار','اسم الطالب','الرقم الجامعي','مفتاح الطالب','سبب الرفض','وقت الطلب'];
-const PUBLISHED_EXAM_SHEET='الاختبارات المنشورة';
-const PUBLISHED_EXAM_HEADERS=['معرّف الاختبار','كود الدخول','عنوان الاختبار','المادة','حالة النشر','موعد الفتح (ms)','موعد الإغلاق (ms)','أقصى المحاولات','وقت النشر','آخر تحديث','رقم الجزء','عدد الأجزاء','جزء بيانات الاختبار','إظهار في قائمة المواد'];
-const ATTEMPT_HEADERS=['معرّف المحاولة','معرّف الاختبار','الامتحان','مفتاح الطالب','اسم الطالب','الرقم الجامعي','الحالة','وقت البدء','وقت التسليم','الدرجة','من','النسبة','رقم المحاولة','نمط التصحيح','درجة النجاح المطلوبة','المادة / المقرر','بصمة رمز الملف الدراسي'];
-const QUESTION_HEADERS=['معرّف الاختبار','الامتحان','رقم السؤال','نص السؤال','عدد المحاولات','صحيحة','خاطئة','بدون إجابة','دقة الإجابة %'];
-const H=['التاريخ والوقت','الامتحان','اسم الطالب','الرقم الجامعي','الدرجة','من','النسبة %','صحيحة','خاطئة','بدون إجابة','الزمن (ثانية)','رقم المحاولة'];
-const K=['t','exam','name','sid','score','total','pct','ok','bad','blank','secs','att'];
-const ROOM_HEADERS=['كود الغرفة','الامتحان','النظام','الحالة','عدد اللاعبين','معرّف المضيف','تاريخ الإنشاء','وقت البدء','تاريخ الانتهاء','الدرجة الكلية','معرّف نسخة الامتحان','عدد أعضاء كل فريق','موعد فتح الاختبار','موعد غلق الاختبار'];
-const PLAYER_HEADERS=['كود الغرفة','معرّف اللاعب','اسم اللاعب','الفريق','وقت الانضمام','الحالة','الدرجة','من','النسبة','الزمن بالثواني','وقت التسليم'];
-
-function json_(value){
-  return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
-}
-
-function jsonp_(value, callback){
-  const cb=String(callback||'');
-  if(!cb)return json_(value);
-  if(!/^__examJsonp_[A-Za-z0-9_]{1,100}$/.test(cb))return json_({ok:false,error:'Invalid JSONP callback.'});
-  return ContentService.createTextOutput(cb+'('+JSON.stringify(value)+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
-}
-
-function getSpreadsheet_(){ return SpreadsheetApp.openById(SPREADSHEET_ID); }
-function getRes(){
-  const sheet=getSpreadsheet_().getSheetByName(SN);
-  if(!sheet) throw new Error('لم يتم العثور على تبويب النتائج. لم يتم تعديل أي ورقة.');
-  const headers=sheet.getRange(1,1,1,H.length).getDisplayValues()[0];
-  if(headers.some((value,i)=>String(value).trim()!==H[i]))
-    throw new Error('عناوين أعمدة تبويب النتائج غير مطابقة. لم يتم تسجيل أي بيانات.');
-  return sheet;
-}
-function getChallengeSheets_(){
-  const ss=getSpreadsheet_();
-  let rooms=ss.getSheetByName(ROOM_SHEET);
-  if(!rooms){ rooms=ss.insertSheet(ROOM_SHEET); rooms.getRange(1,1,1,ROOM_HEADERS.length).setValues([ROOM_HEADERS]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff'); rooms.setFrozenRows(1); }
-  else {
-    // ترقية آمنة: إضافة عمود معرّف نسخة الامتحان دون مسح الغرف القديمة أو تعديل بياناتها.
-    const firstTen=rooms.getRange(1,1,1,10).getDisplayValues()[0];
-    const expected=ROOM_HEADERS.slice(0,10);
-    if(firstTen.some((v,i)=>String(v).trim()!==expected[i])) throw new Error('عناوين تبويب غرف التحدي غير مطابقة. لم يتم تعديل البيانات.');
-    if(String(rooms.getRange(1,11).getDisplayValues()[0][0]).trim()!==ROOM_HEADERS[10]) {
-      rooms.getRange(1,11).setValue(ROOM_HEADERS[10]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-    }
-    if(String(rooms.getRange(1,12).getDisplayValues()[0][0]).trim()!==ROOM_HEADERS[11]) {
-      rooms.getRange(1,12).setValue(ROOM_HEADERS[11]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-    }
-    if(String(rooms.getRange(1,13).getDisplayValues()[0][0]).trim()!==ROOM_HEADERS[12]) {
-      rooms.getRange(1,13).setValue(ROOM_HEADERS[12]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-    }
-    if(String(rooms.getRange(1,14).getDisplayValues()[0][0]).trim()!==ROOM_HEADERS[13]) {
-      rooms.getRange(1,14).setValue(ROOM_HEADERS[13]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-    }
-  }
-  let players=ss.getSheetByName(PLAYER_SHEET);
-  if(!players){ players=ss.insertSheet(PLAYER_SHEET); players.getRange(1,1,1,PLAYER_HEADERS.length).setValues([PLAYER_HEADERS]).setFontWeight('bold').setBackground('#0f766e').setFontColor('#ffffff'); players.setFrozenRows(1); }
-  return {rooms,players};
-}
-function clean_(v,max){ return String(v==null?'':v).trim().slice(0,max||120); }
-function normalizePassScore_(value){ if(value===null||value===undefined||value==='') return 50; const n=Number(value); return Number.isFinite(n)?Math.max(0,Math.min(100,n)):50; }
-function normalizeExam_(v){ return clean_(String(v==null?'':v),160).normalize('NFC').replace(/[\\u200B-\\u200D\\uFEFF]/g,'').replace(/\\s+/g,' ').trim(); }
-function findRoomRow_(sheet,code){
-  const last=sheet.getLastRow(); if(last<2) return 0;
-  const found=sheet.getRange(2,1,last-1,1).createTextFinder(code).matchEntireCell(true).findNext();
-  return found?found.getRow():0;
-}
-function readRoom_(sheets,code){
-  const row=findRoomRow_(sheets.rooms,code); if(!row) return null;
-  const v=sheets.rooms.getRange(row,1,1,ROOM_HEADERS.length).getValues()[0];
-  const mode=String(v[2]);
-  return {row,code:String(v[0]),exam:String(v[1]),mode,status:String(v[3]),maxPlayers:Number(v[4]),hostId:String(v[5]),createdAt:v[6],startedAt:v[7],expiresAt:v[8],total:Number(v[9]),examId:String(v[10]||''),teamSize:Number(v[11])||(mode==='teams'?2:1),openAtMs:Number(v[12])||0,closeAtMs:Number(v[13])||0};
-}
-function readPlayers_(sheet,code){
-  const last=sheet.getLastRow(); if(last<2) return [];
-  return sheet.getRange(2,1,last-1,PLAYER_HEADERS.length).getValues()
-    .filter(r=>String(r[0])===code)
-    .map((r)=>({row:0,code:String(r[0]),playerId:String(r[1]),name:String(r[2]),team:String(r[3]),joinedAt:r[4],status:String(r[5]),score:r[6],total:r[7],pct:r[8],seconds:r[9],submittedAt:r[10]}));
-}
-function findPlayerRow_(sheet,code,playerId){
-  const last=sheet.getLastRow(); if(last<2) return 0;
-  const values=sheet.getRange(2,1,last-1,2).getValues();
-  for(let i=0;i<values.length;i++) if(String(values[i][0])===code && String(values[i][1])===playerId) return i+2;
-  return 0;
-}
-function getKeyValueSheet_(name, headers){
-  const ss=getSpreadsheet_(); let sheet=ss.getSheetByName(name);
-  if(!sheet){sheet=ss.insertSheet(name);sheet.getRange(1,1,1,headers.length).setValues([headers]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');sheet.setFrozenRows(1);}
-  return sheet;
-}
-function getStudentAccountsSheet_(){
-  const sheet=getKeyValueSheet_(STUDENT_ACCOUNTS_SHEET,STUDENT_ACCOUNT_HEADERS);
-  const headers=sheet.getRange(1,1,1,STUDENT_ACCOUNT_HEADERS.length).getDisplayValues()[0];
-  if(headers.some((value,i)=>String(value).trim()!==STUDENT_ACCOUNT_HEADERS[i]))
-    throw new Error('عناوين تبويب ملفات الطلاب غير مطابقة. لم يتم تعديل أي بيانات.');
-  return sheet;
-}
-function studentUsername_(value){return clean_(value,32).toLowerCase().replace(/\\s+/g,'');}
-function studentSha256Hex_(value){
-  const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(value),Utilities.Charset.UTF_8);
-  return digest.map(b=>(b<0?b+256:b).toString(16).padStart(2,'0')).join('');
-}
-function studentCodeHash_(username,salt,code){return studentSha256Hex_(STUDENT_ACCOUNT_PEPPER+'|STUDENT-ACCOUNT-V18|'+username+'|'+salt+'|'+String(code));}
-function studentProfileToken_(accountId,codeHash,salt){return studentSha256Hex_('STUDENT-PROFILE-TOKEN-V18|'+accountId+'|'+codeHash+'|'+salt);}
-function studentAuthRequestKey_(requestId){
-  const id=clean_(requestId,100);
-  if(!/^[A-Za-z0-9_-]{16,100}$/.test(id))throw new Error('معرّف طلب الحساب غير صالح.');
-  return 'student-auth-result-v18:'+id;
-}
-function saveStudentAuthResult_(requestId,result){
-  try{CacheService.getScriptCache().put(studentAuthRequestKey_(requestId),JSON.stringify(result),300);}catch(error){console.error('Student auth result cache error: '+error);}
-}
-function readStudentAuthResult_(requestId){
-  const cache=CacheService.getScriptCache(),key=studentAuthRequestKey_(requestId),raw=cache.get(key);
-  if(!raw)return {ok:true,pending:true};
-  cache.remove(key);
-  try{return JSON.parse(raw);}catch(error){return {ok:false,error:'تعذر قراءة نتيجة تسجيل الدخول. أعد المحاولة.'};}
-}
-function studentAccountAuth_(d){
-  const action=clean_(d.action,40),username=studentUsername_(d.username),code=String(d.code||'');
-  if(!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(username))throw new Error('اسم المستخدم يجب أن يكون من 3 إلى 32 حرفًا إنجليزيًا أو رقمًا، ويمكن استخدام النقطة والشرطة.');
-  if(code.length<8||code.length>64)throw new Error('كود الدخول يجب ألا يقل عن 8 أحرف وألا يزيد على 64 حرفًا.');
-  const sheet=getStudentAccountsSheet_(),last=sheet.getLastRow();
-  const rows=last>1?sheet.getRange(2,1,last-1,STUDENT_ACCOUNT_HEADERS.length).getValues():[];
-  if(action==='studentAccountRegister'){
-    const name=safeSheetText_(d.name,120),sid=safeSheetText_(d.sid,80);
-    if(name.replace(/\\s/g,'').length<3)throw new Error('اكتب اسم الطالب كاملًا.');
-    if(rows.some(row=>String(row[1]||'').toLowerCase()===username))throw new Error('اسم المستخدم مستخدم بالفعل. اختر اسمًا آخر.');
-    const accountId=Utilities.getUuid(),salt=Utilities.getUuid().replace(/-/g,'')+Utilities.getUuid().replace(/-/g,'');
-    const codeHash=studentCodeHash_(username,salt,code),token=studentProfileToken_(accountId,codeHash,salt),now=new Date();
-    sheet.appendRow([accountId,username,name,sid,salt,codeHash,profileTokenHash_(token),now,now,'نشط']);
-    SpreadsheetApp.flush();
-    return {ok:true,profileToken:token,account:{username,name,studentId:sid},created:true};
-  }
-  if(action==='studentAccountLogin'){
-    const found=rows.findIndex(row=>String(row[1]||'').toLowerCase()===username);
-    if(found<0)throw new Error('اسم المستخدم أو كود الدخول غير صحيح.');
-    const rowNo=found+2,row=rows[found];
-    if(String(row[9]||'نشط')!=='نشط')throw new Error('هذا الحساب موقوف. تواصل مع مسؤول المنصة.');
-    const expected=String(row[5]||''),actual=studentCodeHash_(username,String(row[4]||''),code);
-    if(!expected||actual!==expected)throw new Error('اسم المستخدم أو كود الدخول غير صحيح.');
-    const token=studentProfileToken_(String(row[0]),actual,String(row[4]||'')),tokenHash=profileTokenHash_(token);
-    if(String(row[6]||'')!==tokenHash)throw new Error('تعذر التحقق من ملف الطالب. تواصل مع مسؤول المنصة.');
-    sheet.getRange(rowNo,9).setValue(new Date());SpreadsheetApp.flush();
-    return {ok:true,profileToken:token,account:{username,name:String(row[2]||''),studentId:String(row[3]||'')},created:false};
-  }
-  throw new Error('طلب حساب غير معروف.');
-}
-function studentAccountForToken_(tokenHash){
-  if(!tokenHash)return null;
-  const sheet=getStudentAccountsSheet_(),last=sheet.getLastRow();if(last<2)return null;
-  const rows=sheet.getRange(2,1,last-1,STUDENT_ACCOUNT_HEADERS.length).getValues();
-  const row=rows.find(r=>String(r[6]||'')===tokenHash);
-  return row?{username:String(row[1]||''),name:String(row[2]||''),studentId:String(row[3]||'')}:null;
-}
-function validateStudentProfileIdentity_(token,name,sid){
-  const tokenHash=profileTokenHash_(token);if(!tokenHash)return;
-  const account=studentAccountForToken_(tokenHash);if(!account)return; // Backward compatibility for V17 legacy profile tokens.
-  if(normalizeExam_(account.name)!==normalizeExam_(name))throw new Error('الاسم لا يطابق اسم الحساب الدراسي الذي سجلت الدخول به.');
-  if(account.studentId&&sid&&String(account.studentId).replace(/\\s+/g,'')!==String(sid).replace(/\\s+/g,''))throw new Error('الرقم الجامعي لا يطابق الحساب الدراسي.');
-}
-function getRoomSettings_(create){
-  const ss=getSpreadsheet_(); let sheet=ss.getSheetByName(ROOM_SETTINGS_SHEET);
-  if(!sheet && create) sheet=getKeyValueSheet_(ROOM_SETTINGS_SHEET,['الإعداد','القيمة','آخر تحديث']);
-  const defaults={enabled:true,mode:'everyone',passwordHash:'',updatedAt:''};
-  if(!sheet) return defaults;
-  const values=sheet.getLastRow()>1?sheet.getRange(2,1,sheet.getLastRow()-1,2).getValues():[];
-  values.forEach(row=>{
-    const k=String(row[0]||'').trim(),v=row[1];
-    if(k==='enabled') defaults.enabled=String(v).toLowerCase()!=='false';
-    if(k==='mode' && ['everyone','admin','password'].includes(String(v))) defaults.mode=String(v);
-    if(k==='passwordHash') defaults.passwordHash=String(v||'');
-    if(k==='updatedAt') defaults.updatedAt=v;
-  });
-  return defaults;
-}
-function writeRoomSettings_(d){
-  if(clean_(d.adminKey,120)!==KEY) throw new Error('غير مصرح لك بتعديل إعدادات الغرف.');
-  const sheet=getKeyValueSheet_(ROOM_SETTINGS_SHEET,['الإعداد','القيمة','آخر تحديث']);
-  const old=getRoomSettings_(true), enabled=d.enabled===true || String(d.enabled)==='true';
-  const mode=['everyone','admin','password'].includes(String(d.mode))?String(d.mode):'everyone';
-  let passwordHash=old.passwordHash;
-  const password=String(d.password||'').trim();
-  if(mode==='password' && password){
-    if(password.length<6) throw new Error('كلمة مرور إنشاء الغرف يجب ألا تقل عن 6 أحرف.');
-    const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,'ROOM-V8:'+password,Utilities.Charset.UTF_8);
-    passwordHash=Utilities.base64Encode(digest);
-  }
-  if(mode==='password' && !passwordHash) throw new Error('أدخل كلمة مرور قبل تفعيل وضع كلمة المرور.');
-  const map={enabled:String(enabled),mode,passwordHash,updatedAt:new Date()};
-  const rows=sheet.getLastRow()>1?sheet.getRange(2,1,sheet.getLastRow()-1,3).getValues():[];
-  const existing={}; rows.forEach((r,i)=>existing[String(r[0])]=i+2);
-  Object.keys(map).forEach(k=>{
-    const row=[k,map[k],new Date()];
-    if(existing[k]) sheet.getRange(existing[k],1,1,3).setValues([row]); else sheet.appendRow(row);
-  });
-  SpreadsheetApp.flush();
-  const result=getRoomSettings_(false);
-  return {ok:true,enabled:result.enabled,mode:result.mode,passwordSet:!!result.passwordHash,updatedAt:result.updatedAt};
-}
-const PLATFORM_SETTINGS_HEADERS=['الإعداد','القيمة','آخر تحديث'];
-const ANNOUNCEMENT_HEADERS=['معرّف الإعلان','العنوان','المحتوى','رابط الصورة','مكان الظهور','الجمهور','المادة','نوع العرض','نص الزر','رابط الزر','بداية الظهور (ms)','نهاية الظهور (ms)','التكرار','الأولوية','قابل للإغلاق','نشط','تاريخ الإنشاء','آخر تحديث','خيارات العرض (JSON)'];
-const ANNOUNCEMENT_BASE_COLS=18;
-function getPlatformSettingsSheet_(){
-  const ss=getSpreadsheet_();let sheet=ss.getSheetByName(PLATFORM_SETTINGS_SHEET);
-  if(!sheet){sheet=ss.insertSheet(PLATFORM_SETTINGS_SHEET);sheet.getRange(1,1,1,PLATFORM_SETTINGS_HEADERS.length).setValues([PLATFORM_SETTINGS_HEADERS]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');sheet.setFrozenRows(1);}
-  else {const h=sheet.getRange(1,1,1,PLATFORM_SETTINGS_HEADERS.length).getDisplayValues()[0];if(h.some((v,i)=>String(v).trim()!==PLATFORM_SETTINGS_HEADERS[i]))throw new Error('عناوين تبويب إعدادات المنصة غير مطابقة. لم يتم تعديل البيانات.');}
-  return sheet;
-}
-function getAnnouncementsSheet_(){
-  const ss=getSpreadsheet_();let sheet=ss.getSheetByName(ANNOUNCEMENTS_SHEET);
-  if(!sheet){sheet=ss.insertSheet(ANNOUNCEMENTS_SHEET);sheet.getRange(1,1,1,ANNOUNCEMENT_HEADERS.length).setValues([ANNOUNCEMENT_HEADERS]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');sheet.setFrozenRows(1);}
-  else {
-    const h=sheet.getRange(1,1,1,ANNOUNCEMENT_BASE_COLS).getDisplayValues()[0];if(h.some((v,i)=>String(v).trim()!==ANNOUNCEMENT_HEADERS[i]))throw new Error('عناوين تبويب إعلانات المنصة غير مطابقة. لم يتم تعديل البيانات.');
-    if(sheet.getMaxColumns()<ANNOUNCEMENT_HEADERS.length)sheet.insertColumnsAfter(sheet.getMaxColumns(),ANNOUNCEMENT_HEADERS.length-sheet.getMaxColumns());
-    const extra=ANNOUNCEMENT_HEADERS.length-ANNOUNCEMENT_BASE_COLS,cur=sheet.getRange(1,ANNOUNCEMENT_BASE_COLS+1,1,extra).getDisplayValues()[0];
-    if(cur.some(v=>!String(v).trim()))sheet.getRange(1,ANNOUNCEMENT_BASE_COLS+1,1,extra).setValues([ANNOUNCEMENT_HEADERS.slice(ANNOUNCEMENT_BASE_COLS)]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-  }
-  return sheet;
-}
-function defaultPlatformSettings_(){return {platformName:'منصة الاختبارات الإلكترونية',logoUrl:'',primaryColor:'#2457d6',accentColor:'#17a7a0',fontSize:15,fontFamily:'Segoe UI',defaultTheme:'system',welcomeMessage:''};}
-function safeHttpsUrl_(value,max){const s=clean_(value,max||500);return !s||/^https:\\/\\/[a-z0-9.-]+(?::\\d+)?(?:[/?#][^\\s]*)?$/i.test(s)?s:'';}
-function validHexColor_(value,fallback){const s=String(value||'').trim();return /^#[0-9a-f]{6}$/i.test(s)?s.toLowerCase():fallback;}
-function normalizePlatformSettings_(input){
-  const d=Object.assign(defaultPlatformSettings_(),input&&typeof input==='object'?input:{});
-  const families=['Segoe UI','Tahoma','Arial','Inter','system-ui'];
-  const themes=['system','light','dark'];
-  return {platformName:clean_(d.platformName,80)||'منصة الاختبارات الإلكترونية',logoUrl:safeHttpsUrl_(d.logoUrl,500),primaryColor:validHexColor_(d.primaryColor,'#2457d6'),accentColor:validHexColor_(d.accentColor,'#17a7a0'),fontSize:Math.max(13,Math.min(20,Number(d.fontSize)||15)),fontFamily:families.includes(String(d.fontFamily))?String(d.fontFamily):'Segoe UI',defaultTheme:themes.includes(String(d.defaultTheme))?String(d.defaultTheme):'system',welcomeMessage:clean_(d.welcomeMessage,240)};
-}
-function getPlatformSettings_(){
-  const sheet=getPlatformSettingsSheet_(),out=defaultPlatformSettings_();
-  if(sheet.getLastRow()>1){const rows=sheet.getRange(2,1,sheet.getLastRow()-1,2).getValues();rows.forEach(r=>{const k=String(r[0]||'');if(Object.prototype.hasOwnProperty.call(out,k))out[k]=r[1];});}
-  return normalizePlatformSettings_(out);
-}
-function savePlatformSettings_(d){
-  if(clean_(d.adminKey,120)!==KEY)throw new Error('غير مصرح بتعديل إعدادات المنصة.');
-  const sheet=getPlatformSettingsSheet_(),settings=normalizePlatformSettings_(d.settings||{}),last=sheet.getLastRow();
-  const rows=last>1?sheet.getRange(2,1,last-1,3).getValues():[],index={};rows.forEach((r,i)=>index[String(r[0])]=i+2);
-  Object.keys(settings).forEach(k=>{const row=[k,String(settings[k]),new Date()];if(index[k])sheet.getRange(index[k],1,1,3).setValues([row]);else sheet.appendRow(row);});
-  SpreadsheetApp.flush();return {ok:true,settings:getPlatformSettings_()};
-}
-function safeSheetText_(value,max){let s=clean_(value,max);if(/^[=+@]/.test(s))s="'"+s;return s;}
-const AD_STYLE_OPTIONS_={preset:['auto','soft','ocean','emerald','violet','sunset','crimson','gold','midnight','custom'],anim:['none','fade','slide','zoom','bounce','flip'],effect:['none','glow','shimmer','float','pulse','border'],size:['sm','md','lg'],align:['start','center'],radius:['sharp','round','pill'],shadow:['none','soft','strong'],imageLayout:['side','top','cover'],btnStyle:['solid','outline','pill'],popupPos:['center','bottom','top']};
-function normalizeAdStyle_(input){
-  let raw=input;if(typeof raw==='string'){try{raw=JSON.parse(raw);}catch(e){raw={};}}if(!raw||typeof raw!=='object')raw={};
-  const out={preset:'auto',accent:'#2457d6',icon:'',badge:'',anim:'fade',effect:'none',size:'md',align:'start',radius:'round',shadow:'soft',imageLayout:'side',delay:0,autoHide:0,countdown:false,btnStyle:'solid',popupPos:'center',dim:true};
-  Object.keys(AD_STYLE_OPTIONS_).forEach(k=>{if(AD_STYLE_OPTIONS_[k].indexOf(String(raw[k]))>=0)out[k]=String(raw[k]);});
-  out.accent=validHexColor_(raw.accent,'#2457d6');out.icon=clean_(raw.icon,8);out.badge=clean_(raw.badge,24);
-  out.delay=Math.max(0,Math.min(30,Number(raw.delay)||0));out.autoHide=Math.max(0,Math.min(120,Number(raw.autoHide)||0));
-  out.countdown=raw.countdown===true||raw.countdown==='true';out.dim=!(raw.dim===false||raw.dim==='false');
-  return out;
-}
-function announcementRowToObject_(r){return {id:String(r[0]||''),title:String(r[1]||''),body:String(r[2]||''),imageUrl:String(r[3]||''),placement:String(r[4]||'home'),audience:String(r[5]||'all'),subject:String(r[6]||''),displayMode:String(r[7]||'card'),buttonText:String(r[8]||''),buttonUrl:String(r[9]||''),startAtMs:Number(r[10])||0,endAtMs:Number(r[11])||0,frequency:String(r[12]||'once'),priority:Math.max(1,Math.min(3,Number(r[13])||1)),closable:r[14]===true||String(r[14]).toLowerCase()==='true',active:r[15]===true||String(r[15]).toLowerCase()==='true',createdAt:r[16]||'',updatedAt:r[17]||'',style:normalizeAdStyle_(r[18])};}
-function getAnnouncements_(publicOnly){
-  const sheet=getAnnouncementsSheet_(),last=sheet.getLastRow();if(last<2)return [];
-  const now=Date.now(),items=sheet.getRange(2,1,last-1,ANNOUNCEMENT_HEADERS.length).getValues().map(announcementRowToObject_);
-  return items.filter(a=>!publicOnly||(a.active&&(!a.endAtMs||a.endAtMs>now)))
-    .sort((a,b)=>b.priority-a.priority||(b.startAtMs||0)-(a.startAtMs||0)).slice(0,100);
-}
-function saveAnnouncement_(d){
-  if(clean_(d.adminKey,120)!==KEY)throw new Error('غير مصرح بإدارة الإعلانات.');
-  const a=d.announcement&&typeof d.announcement==='object'?d.announcement:{};
-  const requestedId=clean_(a.id,100),id=/^[A-Za-z0-9_-]{1,100}$/.test(requestedId)?requestedId:Utilities.getUuid(),title=safeSheetText_(a.title,120),body=safeSheetText_(a.body,2000);
-  if(!title||!body)throw new Error('عنوان الإعلان ومحتواه مطلوبان.');
-  const placement=['home','beforeExam','both'].includes(String(a.placement))?String(a.placement):'home';
-  const audience=['all','subject'].includes(String(a.audience))?String(a.audience):'all';
-  if(audience==='subject'&&!clean_(a.subject,100))throw new Error('حدد المادة المستهدفة لهذا الإعلان.');
-  if(audience==='subject'&&placement!=='beforeExam')throw new Error('الإعلان المخصص لمادة محددة يظهر قبل الامتحان فقط. اختر هذا المكان أو غيّر الجمهور إلى كل الطلاب.');
-  const displayMode=['card','banner','popup','hero','compact'].includes(String(a.displayMode))?String(a.displayMode):'card';
-  const frequency=['once','daily','session'].includes(String(a.frequency))?String(a.frequency):'once';
-  const startAtMs=Math.max(0,Number(a.startAtMs)||0),endAtMs=Math.max(0,Number(a.endAtMs)||0);
-  if(startAtMs&&endAtMs&&endAtMs<=startAtMs)throw new Error('تاريخ انتهاء الإعلان يجب أن يكون بعد تاريخ البداية.');
-  const sheet=getAnnouncementsSheet_(),last=sheet.getLastRow();let row=0,createdAt=new Date();
-  if(last>1){const ids=sheet.getRange(2,1,last-1,1).getDisplayValues().flat();const at=ids.indexOf(id);if(at>=0){row=at+2;createdAt=sheet.getRange(row,17).getValue()||createdAt;}}
-  const record=[id,title,body,safeHttpsUrl_(a.imageUrl,500),placement,audience,safeSheetText_(a.subject,100),displayMode,safeSheetText_(a.buttonText,60),safeHttpsUrl_(a.buttonUrl,500),startAtMs,endAtMs,frequency,Math.max(1,Math.min(3,Number(a.priority)||1)),a.closable!==false,a.active!==false,createdAt,new Date(),JSON.stringify(normalizeAdStyle_(a.style))];
-  if(row)sheet.getRange(row,1,1,ANNOUNCEMENT_HEADERS.length).setValues([record]);else sheet.appendRow(record);
-  SpreadsheetApp.flush();return {ok:true,announcement:announcementRowToObject_(record)};
-}
-function deleteAnnouncement_(d){
-  if(clean_(d.adminKey,120)!==KEY)throw new Error('غير مصرح بإدارة الإعلانات.');
-  const id=clean_(d.id,100),sheet=getAnnouncementsSheet_(),last=sheet.getLastRow();if(!id||last<2)return {ok:true,deleted:false};
-  const ids=sheet.getRange(2,1,last-1,1).getDisplayValues().flat(),at=ids.indexOf(id);if(at<0)return {ok:true,deleted:false};
-  sheet.deleteRow(at+2);SpreadsheetApp.flush();return {ok:true,deleted:true};
-}
-function platformPublicData_(){return {ok:true,apiVersion:19,settings:getPlatformSettings_(),announcements:getAnnouncements_(true),serverNow:Date.now()};}
-function profileTokenHash_(token){const raw=String(token||'').trim().toLowerCase();if(!/^[a-f0-9]{64}$/.test(raw))return '';const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,raw,Utilities.Charset.UTF_8);return Utilities.base64Encode(digest);}
-function studentProfile_(token){
-  const tokenHash=profileTokenHash_(token);if(!tokenHash)throw new Error('ملف الطالب غير صالح. سجّل الدخول باسم المستخدم وكود الدخول.');
-  const account=studentAccountForToken_(tokenHash);
-  const sheet=getAttemptSheet_(),last=sheet.getLastRow();
-  const rows=last>1?sheet.getRange(2,1,last-1,ATTEMPT_HEADERS.length).getValues():[];
-  const records=rows.filter(r=>String(r[16]||'')===tokenHash&&String(r[6])==='submitted').map(r=>({exam:String(r[2]||''),subject:String(r[15]||'غير مصنف'),score:Number(r[9])||0,total:Number(r[10])||0,pct:Number(r[11])||0,attemptNo:Number(r[12])||1,submittedAt:r[8]||'',passScore:normalizePassScore_(r[14])}));
-  records.sort((a,b)=>new Date(b.submittedAt||0).getTime()-new Date(a.submittedAt||0).getTime());
-  const n=records.length,average=n?Math.round(records.reduce((s,r)=>s+r.pct,0)/n*10)/10:0,best=n?records.reduce((m,r)=>Math.max(m,r.pct),0):0,passRate=n?Math.round(records.filter(r=>r.pct>=r.passScore).length/n*100):0;
-  const grouped={};records.forEach(r=>{const k=r.subject||'غير مصنف';if(!grouped[k])grouped[k]={subject:k,attempts:0,sum:0,best:0,pass:0};const g=grouped[k];g.attempts++;g.sum+=r.pct;g.best=Math.max(g.best,r.pct);if(r.pct>=r.passScore)g.pass++;});
-  const subjects=Object.values(grouped).map(g=>({subject:g.subject,attempts:g.attempts,average:Math.round(g.sum/g.attempts*10)/10,best:g.best,passRate:Math.round(g.pass/g.attempts*100)})).sort((a,b)=>b.average-a.average);
-  return {ok:true,account,records:records.slice(0,100),stats:{attempts:n,average,best,passRate},subjects};
-}
-function roomPasswordMatches_(plain, expectedHash){
-  if(!expectedHash) return false;
-  const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,'ROOM-V8:'+String(plain||''),Utilities.Charset.UTF_8);
-  return Utilities.base64Encode(digest)===expectedHash;
-}
-function getAttemptSheet_(){
-  const sheet=getKeyValueSheet_(ATTEMPT_SHEET,ATTEMPT_HEADERS);
-  // إضافة عمود المادة للنسخ السابقة من V8 دون لمس السجلات الموجودة.
-  if(!String(sheet.getRange(1,16).getDisplayValue()||'').trim()){
-    sheet.getRange(1,16).setValue('المادة / المقرر').setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-  }
-  const profileHeader=String(sheet.getRange(1,17).getDisplayValue()||'').trim();
-  if(!profileHeader){
-    const last=sheet.getLastRow();
-    if(last>1&&sheet.getRange(2,17,last-1,1).getDisplayValues().some(r=>String(r[0]||'').trim()!==''))throw new Error('العمود 17 يحتوي على بيانات قديمة دون عنوان. لم يتم تعديله حفاظًا على البيانات.');
-    sheet.getRange(1,17).setValue('بصمة رمز الملف الدراسي').setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-  }else if(profileHeader!=='بصمة رمز الملف الدراسي')throw new Error('عنوان عمود الملف الدراسي غير مطابق. لم يتم تعديل البيانات.');
-  return sheet;
-}
-function getQuestionSheet_(){
-  return getKeyValueSheet_(QUESTION_SHEET,QUESTION_HEADERS);
-}
-function getStartFailureSheet_(create){
-  const ss=getSpreadsheet_();let sheet=ss.getSheetByName(START_FAILURE_SHEET);
-  if(!sheet && create){
-    sheet=ss.insertSheet(START_FAILURE_SHEET);
-    sheet.getRange(1,1,1,START_FAILURE_HEADERS.length).setValues([START_FAILURE_HEADERS]).setFontWeight('bold').setBackground('#7f1d1d').setFontColor('#ffffff');
-    sheet.setFrozenRows(1);
-  }
-  if(sheet){
-    const headers=sheet.getRange(1,1,1,START_FAILURE_HEADERS.length).getDisplayValues()[0];
-    if(headers.some((value,i)=>String(value).trim()!==START_FAILURE_HEADERS[i])) throw new Error('عناوين سجل طلبات البدء الفاشلة غير مطابقة. لم يتم تعديل البيانات.');
-  }
-  return sheet;
-}
-function findStartFailureRow_(sheet,requestId){
-  if(!sheet||sheet.getLastRow()<2)return 0;
-  const found=sheet.getRange(2,1,sheet.getLastRow()-1,1).createTextFinder(String(requestId)).matchEntireCell(true).findNext();
-  return found?found.getRow():0;
-}
-function logStartFailure_(d,reason){
-  const requestId=clean_(d&&d.attemptId,120);if(!requestId)return false;
-  const sheet=getStartFailureSheet_(true);
-  // Retries with the same stable request ID are one rejected request, not many.
-  if(findStartFailureRow_(sheet,requestId))return false;
-  const name=clean_(d.name,100),sid=clean_(d.sid,100);
-  sheet.appendRow([requestId,clean_(d.examId,120),clean_(d.exam,160),name,sid,studentIdentityKey_(name,sid),clean_(reason,500),new Date()]);
-  SpreadsheetApp.flush();
-  return true;
-}
-function getStartFailures_(){
-  const sheet=getStartFailureSheet_(false);if(!sheet||sheet.getLastRow()<2)return [];
-  return sheet.getRange(2,1,sheet.getLastRow()-1,START_FAILURE_HEADERS.length).getValues().map(r=>({requestId:String(r[0]||''),examId:String(r[1]||''),exam:String(r[2]||''),name:String(r[3]||''),sid:String(r[4]||''),identity:String(r[5]||''),reason:String(r[6]||''),requestedAt:r[7]}));
-}
-function findAttemptRow_(sheet,attemptId){
-  const last=sheet.getLastRow(); if(last<2)return 0;
-  const found=sheet.getRange(2,1,last-1,1).createTextFinder(String(attemptId)).matchEntireCell(true).findNext();
-  return found?found.getRow():0;
-}
-function getPublishedExamSheet_(){
-  const ss=getSpreadsheet_();let sheet=ss.getSheetByName(PUBLISHED_EXAM_SHEET);
-  if(!sheet){sheet=ss.insertSheet(PUBLISHED_EXAM_SHEET);sheet.getRange(1,1,1,PUBLISHED_EXAM_HEADERS.length).setValues([PUBLISHED_EXAM_HEADERS]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');sheet.setFrozenRows(1);}
-  else {
-    // V10 adds one optional catalog flag without changing any published exam rows.
-    const legacyHeaders=sheet.getRange(1,1,1,13).getDisplayValues()[0];
-    const expectedLegacy=PUBLISHED_EXAM_HEADERS.slice(0,13);
-    if(legacyHeaders.some((v,i)=>String(v).trim()!==expectedLegacy[i])) throw new Error('عناوين تبويب الاختبارات المنشورة غير مطابقة. لم يتم تعديل البيانات.');
-    const catalogHeader=String(sheet.getRange(1,14).getDisplayValue()||'').trim();
-    if(!catalogHeader) sheet.getRange(1,14).setValue(PUBLISHED_EXAM_HEADERS[13]).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-    else if(catalogHeader!==PUBLISHED_EXAM_HEADERS[13]) throw new Error('عنوان عمود قائمة المواد غير مطابق. لم يتم تعديل البيانات.');
-  }
-  return sheet;
-}
-function publishedRows_(){
-  const sheet=getPublishedExamSheet_(),last=sheet.getLastRow();
-  return {sheet,rows:last>1?sheet.getRange(2,1,last-1,PUBLISHED_EXAM_HEADERS.length).getValues():[]};
-}
-function getPublishedExamMetaById_(examId){
-  const id=clean_(examId,120);if(!id)return null;
-  const data=publishedRows_();
-  for(let i=0;i<data.rows.length;i++)if(String(data.rows[i][0])===id){
-    const r=data.rows[i];return {examId:String(r[0]),code:String(r[1]),title:String(r[2]),subject:String(r[3]||''),status:String(r[4]),openAtMs:Number(r[5])||0,closeAtMs:Number(r[6])||0,maxAttempts:Math.max(0,Number(r[7])||0),publishedAt:r[8],updatedAt:r[9],parts:Number(r[11])||1,showInCatalog:r[13]===true||String(r[13]).toLowerCase()==='true'};
-  }
-  return null;
-}
-function publishExam_(d){
-  if(clean_(d.adminKey,120)!==KEY)throw new Error('غير مصرح بنشر الاختبار.');
-  const exam=d.exam&&typeof d.exam==='object'?JSON.parse(JSON.stringify(d.exam)):null;
-  if(!exam||!Array.isArray(exam.qs)||!exam.qs.length)throw new Error('بيانات الاختبار غير مكتملة أو لا تحتوي على أسئلة.');
-  const examId=clean_(exam.challengeId||exam.libraryId||d.examId,120);
-  if(!examId)throw new Error('معرّف الاختبار غير موجود. احفظ الاختبار ثم أعد النشر.');
-  const code=clean_(d.accessCode,12).toUpperCase();
-  if(!/^[A-Z0-9]{6,10}$/.test(code))throw new Error('كود الدخول يجب أن يكون من 6 إلى 10 أحرف أو أرقام.');
-  const openAtMs=Math.max(0,Number(d.openAtMs)||0),closeAtMs=Math.max(0,Number(d.closeAtMs)||0);
-  if(openAtMs&&closeAtMs&&closeAtMs<=openAtMs)throw new Error('موعد الإغلاق يجب أن يكون بعد موعد الفتح.');
-  const data=publishedRows_(),existingCode=data.rows.find(r=>String(r[1]).toUpperCase()===code&&String(r[0])!==examId);
-  if(existingCode)throw new Error('كود الدخول مستخدم لاختبار آخر. أعد المحاولة لإنشاء كود جديد.');
-  const previous=data.rows.filter(r=>String(r[0])===examId);
-  const previousRows=[];data.rows.forEach((r,i)=>{if(String(r[0])===examId)previousRows.push(i+2);});
-  // The whole exam JSON is stored in safe-size chunks to stay below Google Sheets cell limits.
-  exam.key='';
-  exam._publishedOpenAtMs=openAtMs;exam._publishedCloseAtMs=closeAtMs;
-  const scriptUrl=ScriptApp.getService().getUrl();if(scriptUrl)exam.hook=scriptUrl;
-  const payload=JSON.stringify(exam),chunkSize=40000,parts=[];
-  // Keep UTF-16 surrogate pairs together so emoji and uncommon characters survive chunking.
-  for(let i=0;i<payload.length;){
-    let end=Math.min(i+chunkSize,payload.length);
-    if(end<payload.length){const last=payload.charCodeAt(end-1);if(last>=0xD800&&last<=0xDBFF)end--;}
-    parts.push(payload.slice(i,end));i=end;
-  }
-  if(!parts.length)parts.push('{}');
-  // Remove only the previous publication for this exam; all other exams and sheets remain intact.
-  previousRows.sort((a,b)=>b-a).forEach(row=>data.sheet.deleteRow(row));
-  const now=new Date(),title=clean_(exam.title,160),subject=clean_(exam.subject,120),maxAttempts=Math.max(0,Number(exam.maxAttempts)||0);
-  const showInCatalog=exam.showInCatalog===true||String(exam.showInCatalog).toLowerCase()==='true';
-  const values=parts.map((part,i)=>[examId,code,title,subject,'published',openAtMs,closeAtMs,maxAttempts,now,now,i+1,parts.length,part,showInCatalog]);
-  data.sheet.getRange(data.sheet.getLastRow()+1,1,values.length,PUBLISHED_EXAM_HEADERS.length).setValues(values);
-  SpreadsheetApp.flush();
-  return {ok:true,examId,code,title,parts:parts.length,serverNow:Date.now(),openAtMs,closeAtMs};
-}
-function getPublishedExamByCode_(code){
-  const accessCode=clean_(code,12).toUpperCase();if(!/^[A-Z0-9]{6,10}$/.test(accessCode))return {ok:false,error:'كود الدخول غير صالح. تأكد من كتابته بشكل صحيح.'};
-  const data=publishedRows_(),matched=data.rows.filter(r=>String(r[1]).toUpperCase()===accessCode&&String(r[4])==='published');
-  if(!matched.length)return {ok:false,error:'لم يتم العثور على اختبار منشور بهذا الكود. راجع الكود مع المدرّس.'};
-  const meta=matched[0],examId=String(meta[0]),openAtMs=Number(meta[5])||0,closeAtMs=Number(meta[6])||0,serverNow=Date.now();
-  const publicMeta={examId,code:accessCode,title:String(meta[2]),subject:String(meta[3]||''),openAtMs,closeAtMs,maxAttempts:Number(meta[7])||0,serverNow,updatedAt:meta[9]};
-  if(openAtMs&&serverNow<openAtMs)return Object.assign({ok:true,available:false,status:'waiting',message:'الاختبار لم يُفتح بعد. ستظهر الأسئلة تلقائيًا عند موعد الفتح.'},publicMeta);
-  const isClosed=!!(closeAtMs&&serverNow>=closeAtMs);
-  const parts=matched.slice().sort((a,b)=>(Number(a[10])||0)-(Number(b[10])||0));
-  const expected=Number(meta[11])||1;if(parts.length!==expected)return {ok:false,error:'بيانات الاختبار المنشور غير مكتملة. أبلغ مسؤول المنصة.'};
-  let exam;try{exam=JSON.parse(parts.map(r=>String(r[12]||'')).join(''));}catch(e){return {ok:false,error:'تعذر قراءة بيانات الاختبار المنشور.'};}
-  exam.key='';exam.hook=ScriptApp.getService().getUrl()||exam.hook||'';exam._accessCode=accessCode;exam._portalClosed=isClosed;
-  exam._publishedExamId=examId;exam._publishedOpenAtMs=openAtMs;exam._publishedCloseAtMs=closeAtMs;
-  return Object.assign({ok:true,available:true,status:isClosed?'closed':'open',message:isClosed?'انتهى موعد الاختبار وتم إغلاق استقبال المحاولات.':'',exam},publicMeta);
-}
-function publishedCatalog_(){
-  const data=publishedRows_(),now=Date.now(),seen={};
-  const items=[];
-  data.rows.forEach(r=>{
-    const examId=String(r[0]||''),code=String(r[1]||'').toUpperCase();
-    if(!examId||!code||seen[examId]||String(r[4])!=='published')return;
-    seen[examId]=true;
-    const visible=r[13]===true||String(r[13]).toLowerCase()==='true';
-    if(!visible)return;
-    const openAtMs=Number(r[5])||0,closeAtMs=Number(r[6])||0;
-    if(closeAtMs&&now>=closeAtMs)return;
-    items.push({examId,code,title:String(r[2]||'اختبار'),subject:String(r[3]||'مواد أخرى'),openAtMs,closeAtMs,status:openAtMs&&now<openAtMs?'waiting':'open',maxAttempts:Math.max(0,Number(r[7])||0)});
-  });
-  items.sort((a,b)=>a.subject.localeCompare(b.subject,'ar')||a.title.localeCompare(b.title,'ar'));
-  return {ok:true,items,serverNow:now};
-}
-function publishedExamInfo_(examId){
-  const meta=getPublishedExamMetaById_(examId);if(!meta)return {ok:false,error:'لم يتم نشر هذا الاختبار بعد.'};
-  return {ok:true,examId:meta.examId,code:meta.code,title:meta.title,subject:meta.subject,status:meta.status,openAtMs:meta.openAtMs,closeAtMs:meta.closeAtMs,maxAttempts:meta.maxAttempts,updatedAt:meta.updatedAt,serverNow:Date.now()};
-}
-function studentIdentityKey_(name,sid){
-  const id=clean_(sid,100).normalize('NFC').replace(/\\s+/g,'').toLowerCase();
-  if(id)return 'sid:'+id;
-  return 'name:'+normalizeExam_(name).toLowerCase();
-}
-function checkAttemptEligibility_(d){
-  const examId=clean_(d.examId,120),name=clean_(d.name,100),sid=clean_(d.sid,100);
-  if(!examId||!name) throw new Error('بيانات الطالب أو الاختبار غير مكتملة.');
-  const published=getPublishedExamMetaById_(examId);
-  if(published&&clean_(d.accessCode,12).toUpperCase()!==published.code)return {allowed:false,message:'كود الدخول لم يعد صالحًا لهذا الاختبار. استخدم أحدث كود أرسله المدرّس.',attemptsUsed:0};
-  const now=Date.now(),open=published?published.openAtMs:(Number(d.openAtMs)||0),close=published?published.closeAtMs:(Number(d.closeAtMs)||0);
-  if(open && now<open) return {allowed:false,message:'لم يحن موعد فتح الاختبار بعد. يبدأ الاختبار في الموعد المحدد بتوقيت القاهرة.',attemptsUsed:0,openAtMs:open,serverNow:now};
-  if(close && now>=close) return {allowed:false,message:'انتهى موعد إغلاق الاختبار. لم يعد استقبال محاولات جديدة متاحًا.',attemptsUsed:0,closeAtMs:close,serverNow:now};
-  const max=published?published.maxAttempts:Math.max(0,Number(d.maxAttempts)||0),identity=studentIdentityKey_(name,sid),sheet=getAttemptSheet_();
-  const data=sheet.getLastRow()>1?sheet.getRange(2,1,sheet.getLastRow()-1,ATTEMPT_HEADERS.length).getValues():[];
-  const matching=data.filter(r=>String(r[1])===examId && String(r[3])===identity && ['started','submitted'].includes(String(r[6])));
-  // Include historical V7 submissions that have no unique attempt ID yet, without double-counting V8 records.
-  const results=getRes(), last=results.getLastRow();
-  let legacyCount=0;
-  if(last>1){
-    const oldRows=results.getRange(2,1,last-1,14).getValues();
-    legacyCount=oldRows.filter(r=>!String(r[12]||'') && normalizeExam_(r[1])===normalizeExam_(published?published.title:d.exam) && studentIdentityKey_(r[2],r[3])===identity).length;
-  }
-  const used=matching.length+legacyCount;
-  return {allowed:!max||used<max,message:max&&used>=max?'وصلت إلى الحد الأقصى لعدد المحاولات لهذا الاختبار.':'مسموح ببدء المحاولة.',attemptsUsed:used,maxAttempts:max,remaining:max?Math.max(0,max-used):null,serverNow:now,openAtMs:open,closeAtMs:close};
-}
-function startAttempt_(d){
-  const attemptId=clean_(d.attemptId,120);if(!attemptId)throw new Error('معرّف المحاولة غير موجود.');
-  const examId=clean_(d.examId,120),name=clean_(d.name,100),sid=clean_(d.sid,100);
-  if(!examId||!name)throw new Error('بيانات الطالب أو الاختبار غير مكتملة.');
-  const identity=studentIdentityKey_(name,sid);
-  validateStudentProfileIdentity_(d.profileToken,name,sid);
-  const sheet=getAttemptSheet_(),existing=findAttemptRow_(sheet,attemptId);
-  if(existing){
-    const row=sheet.getRange(existing,1,1,ATTEMPT_HEADERS.length).getValues()[0];
-    // The same request ID is idempotent only for the same exam and student.
-    if(String(row[1])!==examId||String(row[3])!==identity)throw new Error('معرّف المحاولة مرتبط بطالب أو اختبار آخر. أعد تحميل صفحة الاختبار.');
-    return {ok:true,attemptId,attemptNo:Number(row[12])||1,existing:true,status:String(row[6]),startedAtMs:row[7]?new Date(row[7]).getTime():0};
-  }
-  // Eligibility is checked inside the same ScriptLock as insertion, preventing concurrent duplicate starts.
-  const eligibility=checkAttemptEligibility_(d);
-  if(!eligibility.allowed)throw new Error(eligibility.message||'لا يمكنك بدء محاولة جديدة.');
-  const published=getPublishedExamMetaById_(examId);
-  const attemptNo=(eligibility.attemptsUsed||0)+1,startedAt=new Date();
-  sheet.appendRow([attemptId,examId,clean_(published?published.title:d.exam,160),identity,name,sid,'started',startedAt,'','','','',attemptNo,clean_(d.gradingMode,20)||'end',normalizePassScore_(d.passScore),clean_(published?published.subject:d.subject,120),profileTokenHash_(d.profileToken)]);
-  SpreadsheetApp.flush();
-  return {ok:true,attemptId,attemptNo,status:'started',startedAtMs:startedAt.getTime()};
-}
-function ensureResultMetaHeaders_(sheet){
-  if(!sheet.getRange(1,13).getDisplayValue()) sheet.getRange(1,13).setValue('معرّف المحاولة');
-  if(!sheet.getRange(1,14).getDisplayValue()) sheet.getRange(1,14).setValue('معرّف الاختبار');
-  sheet.getRange(1,13,1,2).setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
-}
-function updateQuestionAnalytics_(d){
-  const stats=Array.isArray(d.questionStats)?d.questionStats:[]; if(!stats.length)return;
-  const sheet=getQuestionSheet_(), examId=clean_(d.examId,120), exam=clean_(d.exam,160);
-  const last=sheet.getLastRow();
-  const data=last>1?sheet.getRange(2,1,last-1,QUESTION_HEADERS.length).getValues():[];
-  stats.forEach(item=>{
-    const qNo=Math.max(1,Number(item.index)||1);let target=0;
-    for(let i=0;i<data.length;i++)if(String(data[i][0])===examId&&Number(data[i][2])===qNo){target=i+2;break;}
-    const correct=Number(item.correct)?1:0,wrong=Number(item.wrong)?1:0,blank=Number(item.blank)?1:0;
-    if(target){
-      const old=sheet.getRange(target,1,1,QUESTION_HEADERS.length).getValues()[0];
-      const attempts=(Number(old[4])||0)+1,c=(Number(old[5])||0)+correct,w=(Number(old[6])||0)+wrong,b=(Number(old[7])||0)+blank;
-      const accuracy=attempts?Math.round(c/attempts*1000)/10:0;
-      sheet.getRange(target,1,1,QUESTION_HEADERS.length).setValues([[examId,exam,qNo,clean_(item.text,500),attempts,c,w,b,accuracy]]);
-    }else{
-      sheet.appendRow([examId,exam,qNo,clean_(item.text,500),1,correct,wrong,blank,correct*100]);
-    }
-  });
-}
-function submitAttempt_(d){
-  const attemptId=clean_(d.attemptId,120); if(!attemptId) throw new Error('معرّف المحاولة غير موجود.');
-  const attempts=getAttemptSheet_(), attemptRow=findAttemptRow_(attempts,attemptId);
-  if(!attemptRow) throw new Error('لم يتم العثور على محاولة بدأت من خلال النظام. أعد فتح الاختبار وحاول مرة أخرى.');
-  const attempt=attempts.getRange(attemptRow,1,1,ATTEMPT_HEADERS.length).getValues()[0];
-  if(String(attempt[6])==='submitted') return {ok:true,attemptId,alreadySubmitted:true};
-  const sheet=getRes(); ensureResultMetaHeaders_(sheet);
-  const last=sheet.getLastRow();
-  if(last>1){
-    const ids=sheet.getRange(2,13,last-1,1).getDisplayValues().flat();
-    if(ids.includes(attemptId)){
-      attempts.getRange(attemptRow,7,1,9).setValues([['submitted',attempt[7]||new Date(),new Date(),d.score,d.total,d.pct,attempt[12],attempt[13],normalizePassScore_(attempt[14])]]);
-      return {ok:true,attemptId,alreadySubmitted:true};
-    }
-  }
-  const row=[new Date(),d.exam||attempt[2],d.name||attempt[4],d.sid||attempt[5],d.score,d.total,d.pct,d.ok,d.bad,d.blank,d.secs,d.att,attemptId,attempt[1]];
-  sheet.appendRow(row);
-  attempts.getRange(attemptRow,7,1,9).setValues([['submitted',attempt[7]||new Date(),new Date(),d.score,d.total,d.pct,attempt[12],attempt[13],attempt[14]||50]]);
-  updateQuestionAnalytics_(d);
-  SpreadsheetApp.flush();
-  return {ok:true,attemptId};
-}
-function attemptStatus_(attemptId){
-  const id=clean_(attemptId,120),sheet=getAttemptSheet_(),row=findAttemptRow_(sheet,id);
-  if(row){
-    const v=sheet.getRange(row,1,1,ATTEMPT_HEADERS.length).getValues()[0];
-    return {ok:true,found:true,status:String(v[6]),attemptNo:Number(v[12])||1,startedAtMs:v[7]?new Date(v[7]).getTime():0,submittedAtMs:v[8]?new Date(v[8]).getTime():0};
-  }
-  const failedSheet=getStartFailureSheet_(false),failedRow=findStartFailureRow_(failedSheet,id);
-  if(failedRow){
-    const f=failedSheet.getRange(failedRow,1,1,START_FAILURE_HEADERS.length).getValues()[0];
-    return {ok:true,found:false,status:'rejected',message:String(f[6]||'تم رفض طلب بدء المحاولة.'),requestedAtMs:f[7]?new Date(f[7]).getTime():0};
-  }
-  return {ok:true,found:false,status:'missing'};
-}
-function getAdminAnalytics_(){
-  const attemptsSheet=getAttemptSheet_(),qSheet=getQuestionSheet_();
-  const attempts=attemptsSheet.getLastRow()>1?attemptsSheet.getRange(2,1,attemptsSheet.getLastRow()-1,ATTEMPT_HEADERS.length).getValues().map(r=>({attemptId:r[0],examId:r[1],exam:r[2],identity:r[3],name:r[4],sid:r[5],status:r[6],startedAt:r[7],submittedAt:r[8],score:r[9],total:r[10],pct:r[11],attemptNo:r[12],gradingMode:r[13],passScore:normalizePassScore_(r[14]),subject:String(r[15]||'')})):[];
-  // Backfill legacy submissions for admin analytics only; never add them again if an attempt ID exists.
-  const resultSheet=getRes(),lastResult=resultSheet.getLastRow();
-  if(lastResult>1){
-    const oldRows=resultSheet.getRange(2,1,lastResult-1,14).getValues();
-    oldRows.forEach((r,i)=>{
-      if(String(r[12]||'')||(!r[1]&&!r[2]))return;
-      attempts.push({attemptId:'legacy-'+(i+2),examId:String(r[13]||''),exam:String(r[1]||''),identity:studentIdentityKey_(r[2],r[3]),name:String(r[2]||''),sid:String(r[3]||''),status:'submitted',startedAt:r[0],submittedAt:r[0],score:r[4],total:r[5],pct:r[6],attemptNo:r[11]||1,gradingMode:'legacy',passScore:50,subject:''});
-    });
-  }
-  const questionAnalytics=qSheet.getLastRow()>1?qSheet.getRange(2,1,qSheet.getLastRow()-1,QUESTION_HEADERS.length).getValues().map(r=>({examId:r[0],exam:r[1],index:r[2],text:r[3],attempts:r[4],correct:r[5],wrong:r[6],blank:r[7],accuracy:r[8]})):[];
-  const groups={};attempts.forEach(a=>{const id=String(a.examId||a.exam);if(!groups[id])groups[id]={examId:a.examId,exam:a.exam,subject:a.subject||'',attempts:0,submitted:0,started:0,sumPct:0,pass:0};const g=groups[id];g.attempts++;if(a.status==='submitted'){g.submitted++;g.sumPct+=Number(a.pct)||0;if(Number(a.pct)>=(normalizePassScore_(a.passScore)))g.pass++;}else if(a.status==='started')g.started++;});
-  const comparison=Object.values(groups).map(g=>({examId:g.examId,exam:g.exam,subject:g.subject,attempts:g.attempts,submitted:g.submitted,incomplete:g.started,average:g.submitted?Math.round(g.sumPct/g.submitted*10)/10:0,passRate:g.submitted?Math.round(g.pass/g.submitted*100):0}));
-  const subjectGroups={};
-  attempts.filter(a=>a.status==='submitted' && clean_(a.subject,120)).forEach(a=>{
-    const subject=clean_(a.subject,120),key=String(a.identity||studentIdentityKey_(a.name,a.sid));
-    if(!subjectGroups[subject]) subjectGroups[subject]={};
-    const old=subjectGroups[subject][key];
-    if(!old) subjectGroups[subject][key]={name:a.name,sid:a.sid,bestPct:Number(a.pct)||0,attempts:1};
-    else { old.attempts++; if(Number(a.pct)>old.bestPct) old.bestPct=Number(a.pct)||0; }
-  });
-  const subjectRanking=Object.keys(subjectGroups).sort().map(subject=>({subject,students:Object.values(subjectGroups[subject]).sort((a,b)=>b.bestPct-a.bestPct||a.name.localeCompare(b.name))}));
-  return {attempts,questionAnalytics,comparison,subjectRanking};
-}
-function challengePost_(d){
-  const {rooms,players}=getChallengeSheets_();
-  const action=clean_(d.action,40), code=clean_(d.code,12).toUpperCase();
-
-  if(action==='createRoom'){
-    const policy=getRoomSettings_(false);
-    if(!policy.enabled) throw new Error('تم إيقاف إنشاء غرف التحدي من إدارة المنصة.');
-    if(policy.mode==='admin' && clean_(d.adminKey,120)!==KEY) throw new Error('إنشاء الغرف متاح لمسؤول المنصة فقط.');
-    if(policy.mode==='password' && !roomPasswordMatches_(d.roomPassword,policy.passwordHash)) throw new Error('كلمة مرور إنشاء الغرف غير صحيحة.');
-    if(!/^[A-Z0-9]{6,10}$/.test(code)) throw new Error('كود الغرفة غير صالح.');
-    if(findRoomRow_(rooms,code)) throw new Error('الكود مستخدم بالفعل. أنشئ غرفة جديدة.');
-    const published=getPublishedExamMetaById_(d.examId);
-    if(published&&clean_(d.adminKey,120)!==KEY&&clean_(d.accessCode,12).toUpperCase()!==published.code)throw new Error('كود الاختبار لم يعد صالحًا. افتح بوابة الطالب باستخدام أحدث كود.');
-    const openAtMs=published?published.openAtMs:(Number(d.openAtMs)||0),closeAtMs=published?published.closeAtMs:(Number(d.closeAtMs)||0);
-    if(openAtMs && Date.now()<openAtMs) throw new Error('لم يحن موعد فتح الاختبار بعد.');
-    if(closeAtMs && Date.now()>=closeAtMs) throw new Error('انتهى موعد إغلاق الاختبار.');
-    const mode=d.mode==='teams'?'teams':'duel';
-    const teamSize=mode==='teams'?[2,4,5].includes(Number(d.teamSize))?Number(d.teamSize):2:1;
-    const maxPlayers=mode==='teams'?teamSize*2:2;
-    const hostId=clean_(d.playerId,80), name=clean_(d.name,100), exam=normalizeExam_(d.exam), examId=clean_(d.examId,120);
-    if(!hostId||!name||!exam) throw new Error('بيانات إنشاء الغرفة غير مكتملة.');
-    const now=new Date(), expires=new Date(now.getTime()+6*60*60*1000);
-    rooms.appendRow([code,exam,mode,'waiting',maxPlayers,hostId,now,'',expires,Number(d.total)||0,examId,teamSize,openAtMs,closeAtMs]);
-    players.appendRow([code,hostId,name,'A',now,'joined','','','','','']);
-    SpreadsheetApp.flush();
-    return {ok:true,code,teamSize,maxPlayers};
-  }
-
-  if(action==='joinRoom'){
-    const room=readRoom_({rooms,players},code); if(!room) throw new Error('الغرفة غير موجودة. راجع الكود.');
-    if(room.status!=='waiting') throw new Error('الغرفة بدأت بالفعل أو انتهت.');
-    const incomingExamId=clean_(d.examId,120);
-    if(room.examId ? room.examId!==incomingExamId : normalizeExam_(d.exam)!==normalizeExam_(room.exam)) throw new Error('هذه الغرفة مرتبطة بنسخة امتحان مختلفة. افتح نفس ملف الامتحان الذي أنشأ الغرفة.');
-    if(room.expiresAt && new Date(room.expiresAt).getTime()<Date.now()) throw new Error('انتهت صلاحية الغرفة.');
-    const playerId=clean_(d.playerId,80), name=clean_(d.name,100), team=d.team==='B'?'B':'A';
-    if(!playerId||!name) throw new Error('اكتب اسم اللاعب أولًا.');
-    const existingRow=findPlayerRow_(players,code,playerId);
-    const current=readPlayers_(players,code);
-    if(existingRow){
-      const existing=current.find(p=>p.playerId===playerId);
-      if(existing && existing.status!=='withdrawn') return {ok:true,code};
-    }
-    const active=current.filter(p=>p.status!=='withdrawn' && p.status!=='left');
-    if(active.length>=room.maxPlayers) throw new Error('الغرفة مكتملة.');
-    const teamCap=room.mode==='teams'?room.teamSize:1;
-    let chosen=team;
-    const teamCount=active.filter(p=>p.team===chosen).length;
-    if(teamCount>=teamCap){
-      const other=chosen==='A'?'B':'A';
-      if(active.filter(p=>p.team===other).length<teamCap) chosen=other;
-      else throw new Error('الفريقان مكتملان.');
-    }
-    const newRow=[code,playerId,name,chosen,new Date(),'joined','','','','',''];
-    if(existingRow) players.getRange(existingRow,1,1,PLAYER_HEADERS.length).setValues([newRow]);
-    else players.appendRow(newRow);
-    SpreadsheetApp.flush();
-    return {ok:true,code,team:chosen};
-  }
-
-  if(action==='startRoom'){
-    const room=readRoom_({rooms,players},code); if(!room) throw new Error('الغرفة غير موجودة.');
-    if(room.hostId!==clean_(d.playerId,80)) throw new Error('بدء التحدي متاح لمنشئ الغرفة فقط.');
-    if(room.openAtMs && Date.now()<room.openAtMs) throw new Error('لم يحن موعد فتح الاختبار بعد.');
-    if(room.closeAtMs && Date.now()>=room.closeAtMs) throw new Error('انتهى موعد إغلاق الاختبار.');
-    if(room.status!=='waiting') return {ok:true,code};
-    const current=readPlayers_(players,code).filter(p=>p.status!=='withdrawn' && p.status!=='left');
-    if(current.length!==room.maxPlayers) throw new Error('لا يمكن البدء قبل اكتمال عدد اللاعبين.');
-    const counts={A:current.filter(p=>p.team==='A').length,B:current.filter(p=>p.team==='B').length};
-    const cap=room.mode==='teams'?room.teamSize:1;
-    if(counts.A!==cap||counts.B!==cap) throw new Error('تأكد من اكتمال الفريقين.');
-    rooms.getRange(room.row,4).setValue('countdown');
-    rooms.getRange(room.row,8).setValue(new Date(Date.now()+10000));
-    SpreadsheetApp.flush();
-    return {ok:true,code};
-  }
-
-  if(action==='submitChallenge'){
-    const room=readRoom_({rooms,players},code); if(!room) throw new Error('الغرفة غير موجودة.');
-    if(room.status==='countdown' && room.startedAt && new Date(room.startedAt).getTime()<=Date.now()){
-      rooms.getRange(room.row,4).setValue('active'); room.status='active';
-    }
-    if(room.status!=='active') throw new Error('التحدي لم يبدأ أو انتهى.');
-    const playerId=clean_(d.playerId,80), row=findPlayerRow_(players,code,playerId);
-    if(!row) throw new Error('اللاعب غير مسجل في هذه الغرفة.');
-    const currentStatus=String(players.getRange(row,6).getValue()||'');
-    if(currentStatus==='withdrawn') throw new Error('تم تسجيل انسحابك من التحدي ولا يمكن إرسال نتيجة بعد الانسحاب.');
-    if(currentStatus==='submitted') return {ok:true,code,alreadySubmitted:true};
-    const score=Math.max(0,Number(d.score)||0), total=Math.max(0,Number(d.total)||0);
-    const pct=Math.max(0,Math.min(100,Number(d.pct)||0)), seconds=Math.max(0,Number(d.seconds)||0);
-    players.getRange(row,6,1,6).setValues([['submitted',score,total,pct,seconds,new Date()]]);
-    SpreadsheetApp.flush();
-    return {ok:true,code};
-  }
-
-  if(action==='leaveRoom'){
-    const room=readRoom_({rooms,players},code); if(!room) throw new Error('الغرفة غير موجودة.');
-    const playerId=clean_(d.playerId,80), row=findPlayerRow_(players,code,playerId);
-    if(!row) throw new Error('لم يتم العثور على تسجيلك في هذه الغرفة.');
-    const currentStatus=String(players.getRange(row,6).getValue()||'');
-    if(currentStatus==='submitted') throw new Error('لقد سلّمت التحدي بالفعل، وتم تثبيت نتيجتك.');
-    if(currentStatus==='withdrawn') return {ok:true,code,withdrawn:true};
-    players.getRange(row,6,1,6).setValues([['withdrawn','','','','',new Date()]]);
-
-    // During countdown, cancel the start so the vacant seat can be filled again.
-    const wasWaiting=room.status==='waiting'||room.status==='countdown';
-    if(room.status==='countdown'){
-      rooms.getRange(room.row,4).setValue('waiting');
-      rooms.getRange(room.row,8).clearContent();
-    }
-    // If the host leaves while waiting/countdown, transfer host privileges.
-    if(wasWaiting && room.hostId===playerId){
-      const next=readPlayers_(players,code).find(p=>p.status!=='withdrawn' && p.status!=='left');
-      if(next) rooms.getRange(room.row,6).setValue(next.playerId);
-    }
-    SpreadsheetApp.flush();
-    return {ok:true,code,withdrawn:true};
-  }
-
-  throw new Error('عملية تحدي غير معروفة.');
-}
-function challengeRoom_(code){
-  const sheets=getChallengeSheets_(), room=readRoom_(sheets,code);
-  if(!room) return {ok:false,error:'الغرفة غير موجودة.'};
-  const players=readPlayers_(sheets.players,code);
-  const expired=room.expiresAt && new Date(room.expiresAt).getTime()<Date.now();
-  let status=expired?'expired':room.status;
-  if(status==='countdown' && room.startedAt && new Date(room.startedAt).getTime()<=Date.now()) status='active';
-  const terminal=players.length>0 && players.every(p=>p.status==='submitted'||p.status==='withdrawn'||p.status==='left');
-  if(status==='active' && terminal) status='finished';
-  return {ok:true,room:{code:room.code,exam:room.exam,examId:room.examId,mode:room.mode,teamSize:room.teamSize,hostId:room.hostId,status,maxPlayers:room.maxPlayers,total:room.total,createdAt:room.createdAt,startedAt:room.startedAt},players};
-}
-function doPost(e){
-  let d=null;
-  const lock=LockService.getScriptLock(); let locked=false;
-  try{
-    lock.waitLock(25000); locked=true;
-    if(!e||!e.postData||!e.postData.contents) throw new Error('بيانات الطلب غير موجودة.');
-    d=JSON.parse(e.postData.contents);
-    if(d.action==='saveRoomSettings') return json_(writeRoomSettings_(d));
-    if(d.action==='savePlatformSettings') return json_(savePlatformSettings_(d));
-    if(d.action==='saveAnnouncement') return json_(saveAnnouncement_(d));
-    if(d.action==='deleteAnnouncement') return json_(deleteAnnouncement_(d));
-    if(d.action==='publishExam') return json_(publishExam_(d));
-    if(d.action==='studentAccountRegister'||d.action==='studentAccountLogin'){
-      const result=studentAccountAuth_(d);saveStudentAuthResult_(d.requestId,result);return json_({ok:true,queued:true});
-    }
-    if(d.action==='startAttempt') return json_(startAttempt_(d));
-    if(d.action==='submitAttempt') return json_(submitAttempt_(d));
-    if(d.action && ['createRoom','joinRoom','startRoom','submitChallenge','leaveRoom'].includes(String(d.action))){
-      return json_(challengePost_(d));
-    }
-    // Backward compatibility for already-exported V7 student files.
-    if(!d.exam||!d.name) throw new Error('اسم الامتحان أو الطالب غير موجود.');
-    if(d.attemptId) return json_(submitAttempt_(d));
-    const sheet=getRes();
-    sheet.appendRow([new Date(),d.exam,d.name,d.sid||'',d.score,d.total,d.pct,d.ok,d.bad,d.blank,d.secs,d.att]);
-    SpreadsheetApp.flush();
-    return ContentService.createTextOutput('ok');
-  }catch(error){
-    console.error(error.stack||error);
-    if(d&&['studentAccountRegister','studentAccountLogin'].includes(String(d.action))&&d.requestId){saveStudentAuthResult_(d.requestId,{ok:false,error:error.message||'تعذر تنفيذ طلب الحساب.'});return json_({ok:true,queued:true});}
-    if(d&&d.action==='startAttempt'&&d.attemptId){
-      try{
-        const existing=findAttemptRow_(getAttemptSheet_(),clean_(d.attemptId,120));
-        if(!existing)logStartFailure_(d,error.message||'تعذر بدء المحاولة.');
-      }catch(logError){console.error('Failed to log rejected start request: '+(logError.stack||logError));}
-    }
-    return json_({ok:false,error:error.message});
-  }finally{ if(locked) lock.releaseLock(); }
-}
-function doGet(e){
-  const p=e&&e.parameter?e.parameter:{};
-  const respond=value=>jsonp_(value,p.callback);
-  if(p.page==='portal'){
-    try{
-      const template=HtmlService.createTemplateFromFile('StudentPortal');
-      const hook=ScriptApp.getService().getUrl()||'';
-      template.portalBootstrap=JSON.stringify({hook,code:clean_(p.code,12).toUpperCase().replace(/[^A-Z0-9]/g,''),room:clean_(p.room,12).toUpperCase().replace(/[^A-Z0-9]/g,'')});
-      return template.evaluate().setTitle('بوابة دخول الطلاب — منصة الاختبارات');
-    }catch(error){
-      console.error(error.stack||error);
-      return HtmlService.createHtmlOutput('<meta charset="utf-8"><div dir="rtl" style="font:16px Tahoma;padding:30px"><h2>بوابة الطلاب غير مضافة بعد</h2><p>أضف ملف HTML باسم <b>StudentPortal</b> إلى مشروع Apps Script ثم أعد نشر إصدار جديد.</p></div>');
-    }
-  }
-  if(p.action==='platformData'){
-    try{return respond(platformPublicData_());}
-    catch(error){console.error(error.stack||error);return respond({ok:false,error:error.message,settings:defaultPlatformSettings_(),announcements:[]});}
-  }
-  if(p.action==='studentProfile'){
-    try{return respond(studentProfile_(p.token));}
-    catch(error){return respond({ok:false,error:error.message,records:[],subjects:[],stats:{attempts:0,average:0,best:0,passRate:0}});}
-  }
-  if(p.action==='studentAuthResult'){
-    try{return respond(readStudentAuthResult_(p.requestId));}
-    catch(error){return respond({ok:false,error:error.message||'تعذر التحقق من تسجيل الدخول.'});}
-  }
-  if(p.action==='platformAdminData'){
-    if(p.key!==KEY)return respond({ok:false,error:'غير مصرح بقراءة إعدادات المنصة.'});
-    try{return respond({ok:true,settings:getPlatformSettings_(),announcements:getAnnouncements_(false)});}
-    catch(error){return respond({ok:false,error:error.message});}
-  }
-  if(p.action==='publishedCatalog'){
-    try{return respond(publishedCatalog_());}
-    catch(error){console.error(error.stack||error);return respond({ok:false,error:error.message,items:[]});}
-  }
-  if(p.action==='publishedExam'){
-    try{return respond(getPublishedExamByCode_(p.code));}
-    catch(error){console.error(error.stack||error);return respond({ok:false,error:error.message});}
-  }
-  if(p.action==='publishedExamInfo'){
-    if(p.key!==KEY)return respond({ok:false,error:'غير مصرح بقراءة بيانات النشر.'});
-    try{return respond(publishedExamInfo_(p.examId));}
-    catch(error){return respond({ok:false,error:error.message});}
-  }
-  if(p.action==='room'){
-    try{ return respond(challengeRoom_(clean_(p.code,12).toUpperCase())); }
-    catch(error){ console.error(error.stack||error); return respond({ok:false,error:error.message}); }
-  }
-  if(p.action==='challengeHealth') return respond({ok:true,service:'exam-platform-v11',time:new Date().toISOString()});
-  if(p.action==='roomPolicy'){
-    const policy=getRoomSettings_(false);
-    return respond({ok:true,enabled:policy.enabled,mode:policy.mode});
-  }
-  if(p.action==='roomSettings'){
-    if(p.key!==KEY) return respond({error:'key'});
-    const policy=getRoomSettings_(false);
-    return respond({ok:true,enabled:policy.enabled,mode:policy.mode,passwordSet:!!policy.passwordHash,updatedAt:policy.updatedAt});
-  }
-  if(p.action==='attemptEligibility'){
-    try{return respond(checkAttemptEligibility_({examId:p.examId,exam:p.exam,name:p.name,sid:p.sid,maxAttempts:p.maxAttempts,openAtMs:p.openAtMs,closeAtMs:p.closeAtMs,accessCode:p.accessCode}));}
-    catch(error){return respond({allowed:false,message:error.message});}
-  }
-  if(p.action==='attemptStatus') return respond(attemptStatus_(clean_(p.attemptId,120)));
-  if(p.key!==KEY) return respond({error:'key'});
-  try{
-    const values=getRes().getDataRange().getValues(); values.shift();
-    const rows=values.filter(row=>row[1]!==''||row[2]!=='').map(row=>{const item={};K.forEach((key,index)=>item[key]=row[index]);item.attemptId=row[12]||'';item.examId=row[13]||'';return item;});
-    const analytics=getAdminAnalytics_();
-    return respond({rows,attempts:analytics.attempts,questionAnalytics:analytics.questionAnalytics,comparison:analytics.comparison,subjectRanking:analytics.subjectRanking,startFailures:getStartFailures_()});
-  }catch(error){ console.error(error.stack||error); return respond({error:error.message}); }
-}
-function testConnection(){
-  const sheet=getRes();
-  Logger.log('Connected to spreadsheet: '+SPREADSHEET_ID);
-  Logger.log('Results tab: '+sheet.getName()+' / last row: '+sheet.getLastRow());
-  return 'الاتصال ناجح: تبويب النتائج جاهز.';
-}`
+const GS='';
 function tabC(){
   return `<div class="challenge-panel">
     <div class="challenge-top"><div><span class="hero-kicker" style="color:#168b8b">LIVE CHALLENGE ROOMS</span><h2>التحديات بين الطلاب</h2><p class="mu">إدارة إنشاء الغرف وصلاحياتها على مستوى المنصة بالكامل، مع استمرار السماح بالانضمام إلى الغرف القائمة.</p></div><span class="room-status">إعدادات المنصة</span></div>
@@ -4970,7 +3750,6 @@ function tabS(){
    <div><label>عنوان الاختبار</label><input type="text" value="${esc(exam.title)}" oninput="exam.title=this.value;save()"></div>
    <div><label>وصف مختصر للطلاب</label><input type="text" value="${esc(exam.description||'')}" placeholder="مثال: اختبار المراجعة النهائية" oninput="exam.description=this.value;save()"></div>
    <div><label>المادة / المقرر</label><input type="text" value="${esc(exam.subject||'')}" placeholder="مثال: محاسبة متوسطة" oninput="exam.subject=this.value;save()"><small class="mu">يُستخدم لتجميع ترتيب الطلاب وتحليلات الأداء حسب المادة.</small></div>
-   <div class="settings-note" style="grid-column:1/-1"><label class="ck"><input type="checkbox" ${exam.showInCatalog?'checked':''} onchange="exam.showInCatalog=this.checked;save()"> إظهار هذا الاختبار في قائمة المواد داخل بوابة الطالب</label><small>عند التفعيل، سيظهر الاختبار للطلاب ضمن المواد المتاحة. عند إيقافه، يظل الدخول إليه ممكنًا بالكود فقط. هذا الاختيار خاص بالاختبار الحالي.</small></div>
    <div><label>الدرجة الكلية (فارغ = عدد الأسئلة)</label><input type="number" min="1" value="${esc(exam.total)}" oninput="exam.total=this.value;save()"></div>
    <div><label>مدة الامتحان بالدقائق (0 = بدون وقت)</label><input type="number" min="0" value="${exam.time}" oninput="exam.time=Math.max(0,+this.value||0);save()"></div>
    <div><label>موعد فتح الاختبار</label><input type="datetime-local" value="${esc(exam.openAt||'')}" oninput="exam.openAt=this.value;save()"><small class="mu">اتركه فارغًا لفتح الاختبار فورًا. التوقيت المعتمد: القاهرة.</small></div>
@@ -5042,15 +3821,12 @@ async function publishExam(){
   try{
     toast('جارٍ نشر الاختبار وحفظه مركزيًا…');
     await fetch(exam.hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'publishExam',adminKey:exam.key,accessCode:code,exam:payload,openAtMs,closeAtMs})});
-    let info=null;for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,750));try{info=await gasGet(exam.hook+'?action=publishedExamInfo&examId='+encodeURIComponent(exam.challengeId)+'&key='+encodeURIComponent(exam.key)+'&t='+Date.now());if(info&&info.ok&&info.code===code)break;}catch(e){}}
+    let info=null;for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,500));try{info=await gasGet(exam.hook+'?action=publishedExamInfo&examId='+encodeURIComponent(exam.challengeId)+'&key='+encodeURIComponent(exam.key)+'&t='+Date.now());if(info&&info.ok&&info.code===code)break;}catch(e){}}
     if(!info||!info.ok||info.code!==code)throw new Error(info?.error||'لم يصل تأكيد النشر من الخادم. راجع اتصال Apps Script وإصداره.');
     exam._accessCode=code;exam._publishedOpenAtMs=openAtMs;exam._publishedCloseAtMs=closeAtMs;exam._portalVerified=true;save();
-    const portalUrl=exam.hook.split('?')[0]+'?page=portal';
-    const directUrl=portalUrl+'&code='+encodeURIComponent(code);
-    window.prompt('رابط بوابة الطلاب الموحدة — شاركه مرة واحدة مع الطلاب:',portalUrl);
-    window.prompt('رابط مباشر لهذا الاختبار:',directUrl);
-    window.prompt('كود دخول الاختبار، لاستخدامه في البوابة أو كبديل للرابط:',code);
-    toast('تم النشر المركزي بنجاح. كود المادة مستقل عن بقية الاختبارات.','fin');
+    dl('بوابة-دخول-الطلاب.html',buildPortalSource(),'text/html');
+    window.prompt('تم نشر الاختبار بنجاح. انسخ كود دخول الطلاب وشاركه معهم:',code);
+    toast('تم النشر المركزي بنجاح. كود الدخول صالح من أي جهاز.','fin');
   }catch(error){toast(error.message||'فشل نشر الاختبار.','err');}
 }
 /* ==== V21.2 entry helpers ==== */
@@ -5180,13 +3956,14 @@ function activatePortalExam(examData){
   $('#hd').textContent=exam.title;document.title=exam.title;loadPublicRoomPolicy();student();
   if(st.challenge?.withdrawn){st.withdrawn=true;st.done=true;renderChallengeWithdrawal();startChallengeResultPolling();}
   else if(st.challenge&&!st.started){challengeGet(st.challenge.code).then(data=>{if(data&&data.ok){renderChallengeLobby(data);if(data.room.status==='waiting')startChallengeLobbyPolling();}}).catch(()=>toast('تعذر استعادة غرفة التحدي. استخدم كود الغرفة للانضمام مجددًا.','err'));}
+  else if(!st.challenge&&AUTO_JOIN_ROOM_CODE){const inviteCode=AUTO_JOIN_ROOM_CODE;challengeGet(inviteCode).then(data=>{if(data&&data.ok&&['finished','expired'].includes(String(data.room?.status||'')))renderFinishedChallengeRoom(data);}).catch(()=>{});}
   if(st.started&&!st.done&&exam.time>0&&Date.now()>=st.end)finish(true);flush();if(st.challenge)setTimeout(verifyChallengeReconnect,900);
 }
 function studentPortal(){
   document.body.classList.add('student-screen');$('#hd').textContent='بوابة دخول الطلاب';document.title='بوابة دخول الطلاب — منصة الاختبارات';
   renderPortalGate(null,'');
   loadPublicPlatformData();
-  if(PORTAL_ACCESS_CODE){const f=$('#portal-code');if(f)f.value=PORTAL_ACCESS_CODE;enterPublishedExam(true);}
+  if(/^[A-Z0-9]{6,10}$/.test(PORTAL_ACCESS_CODE)){const f=$('#portal-code');if(f)f.value=PORTAL_ACCESS_CODE;enterPublishedExam(true);}
 }
 async function refreshPortalExam(){
   if(!PORTAL_MODE||!DATA||!exam._accessCode)return;
@@ -5203,7 +3980,7 @@ async function exportExam(){
   const pub=Object.assign({},exam,{retake:true});delete pub.key;
   const j=JSON.stringify(pub).replace(/</g,'\\u003c');
   // إخفاء مفتاح النتائج من ملف الطالب ومن كود Apps Script المضمّن للشرح.
-  const studentSource=SRC.replace(/const EXISTING_KEY='[^']*';/g,"const EXISTING_KEY='';").replace(/const KEY='[^']*';/g,"const KEY='';").replace(/const SPREADSHEET_ID='[^']*';/,"const SPREADSHEET_ID='';").replace(/const GS=`[\s\S]*?\n}`;/,"const GS='';");
+  const studentSource=SRC.replace(/const EXISTING_KEY='[^']*';/g,"const EXISTING_KEY='';").replace(/const KEY='[^']*';/g,"const KEY='';");
   dl('exam-students.html',studentSource.replace(/(<script id="d" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+j+b),'text/html');
   const publishedMeta=library.find(x=>x.id===activeExamId);if(publishedMeta){publishedMeta.publishedAt=new Date().toISOString();publishedMeta.updatedAt=new Date().toISOString();ls.set(LIBRARY_KEY,JSON.stringify(library));}
   toast('تم تصدير نسخة الطلاب');
@@ -5214,10 +3991,10 @@ async function loadRes(){
   const box=$('#rs');
   if(!exam.hook||!exam.key){box.innerHTML='<div class="c">لعرض النتائج اربط الموقع بجدول Google Sheets وأدخل كلمة السر من تبويب «الإعدادات».</div>';return}
   box.innerHTML='<div class="c">جارٍ تحميل النتائج…</div>';
-  try{const j=await gasGet(exam.hook+(exam.hook.includes('?')?'&':'?')+'key='+encodeURIComponent(exam.key)+'&t='+Date.now());if(j.error)throw 0;showRes(j.rows||[],j.attempts||[],j.questionAnalytics||[],j.comparison||[],j.subjectRanking||[],j.startFailures||[])}
+  try{const j=await gasGet(exam.hook+(exam.hook.includes('?')?'&':'?')+'key='+encodeURIComponent(exam.key)+'&t='+Date.now());if(j.error)throw 0;showRes(j.rows||[],j.attempts||[],j.questionAnalytics||[],j.comparison||[],j.subjectRanking||[])}
   catch(e){box.innerHTML='<div class="c">تعذر تحميل النتائج. تأكد من الرابط وكلمة السر ومن أن خيار الوصول Anyone. <br><br><button onclick="loadRes()">إعادة المحاولة</button></div>'}
 }
-function showRes(rows,attempts=[],questionAnalytics=[],comparison=[],subjectRanking=[],startFailures=[]){
+function showRes(rows,attempts=[],questionAnalytics=[],comparison=[],subjectRanking=[]){
   const g={};rows.filter(r=>r.exam===exam.title).forEach(r=>{const k=String(r.sid||r.name).trim().toLowerCase();const x=g[k];if(!x){g[k]=Object.assign({},r,{n:1})}else{const n=x.n+1;if(Number(r.pct)>Number(x.pct))g[k]=Object.assign({},r);g[k].n=n}});
   const L=Object.values(g).sort((a,b)=>b.pct-a.pct),N=L.length;
   const p=L.map(x=>Number(x.pct)),avg=N?Math.round(p.reduce((a,b)=>a+b,0)/N):0,pass=N?Math.round(p.filter(v=>v>=Number(exam.passScore??50)).length/N*100):0;
@@ -5232,14 +4009,12 @@ function showRes(rows,attempts=[],questionAnalytics=[],comparison=[],subjectRank
   const examId=String(exam.challengeId||exam.libraryId||'');
   const currentAttempts=attempts.filter(a=>String(a.examId)===examId || (!a.examId&&a.exam===exam.title));
   const incomplete=currentAttempts.filter(a=>a.status==='started');
-  const currentFailures=startFailures.filter(a=>String(a.examId)===examId || (!a.examId&&a.exam===exam.title)).sort((a,b)=>new Date(b.requestedAt||0)-new Date(a.requestedAt||0));
   const qStats=questionAnalytics.filter(q=>String(q.examId)===examId).sort((a,b)=>Number(a.accuracy)-Number(b.accuracy));
   const hardest=qStats.slice(0,5),easiest=qStats.slice(-5).reverse();
   const comparisons=comparison.slice().sort((a,b)=>Number(b.average)-Number(a.average));
-  const analyticsHtml=`<div class="v8-analytics-grid"><div class="v8-analytics-card"><span>محاولات بدأت فعليًا</span><b>${currentAttempts.length}</b></div><div class="v8-analytics-card"><span>محاولات مكتملة</span><b>${currentAttempts.filter(a=>a.status==='submitted').length}</b></div><div class="v8-analytics-card"><span>محاولات غير مكتملة</span><b>${incomplete.length}</b></div><div class="v8-analytics-card"><span>طلبات بدء رفضها الخادم</span><b>${currentFailures.length}</b></div><div class="v8-analytics-card"><span>درجة النجاح المطلوبة</span><b>${Number(exam.passScore??50)}%</b></div></div>
+  const analyticsHtml=`<div class="v8-analytics-grid"><div class="v8-analytics-card"><span>محاولات بدأت</span><b>${currentAttempts.length}</b></div><div class="v8-analytics-card"><span>لم تكمل الاختبار</span><b>${incomplete.length}</b></div><div class="v8-analytics-card"><span>محاولات مكتملة</span><b>${currentAttempts.filter(a=>a.status==='submitted').length}</b></div><div class="v8-analytics-card"><span>درجة النجاح المطلوبة</span><b>${Number(exam.passScore??50)}%</b></div></div>
   ${qStats.length?`<div class="c"><h3>تحليل مستوى الأسئلة</h3><p class="mu">نسبة صحة الإجابات عبر المحاولات المكتملة.</p><div class="v8-analysis-columns"><div><h4>الأسئلة الأصعب</h4>${hardest.map(q=>`<div class="v8-question-stat"><span>س${q.index}. ${esc(q.text||'')}</span><b>${Number(q.accuracy||0)}%</b></div>`).join('')}</div><div><h4>الأسئلة الأسهل</h4>${easiest.map(q=>`<div class="v8-question-stat"><span>س${q.index}. ${esc(q.text||'')}</span><b>${Number(q.accuracy||0)}%</b></div>`).join('')}</div></div></div>`:'<div class="c"><h3>تحليل الأسئلة</h3><p class="mu">سيظهر تحليل الأسئلة بعد تسجيل محاولات من الإصدار V8.</p></div>'}
   <div class="c"><h3>الطلاب الذين بدأوا ولم يكملوا</h3>${incomplete.length?`<div class="tbl"><table><tr><th>الطالب</th><th>الرقم الجامعي</th><th>وقت البدء</th><th>المحاولة</th></tr>${incomplete.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.sid)}</td><td>${a.startedAt?new Date(a.startedAt).toLocaleString('ar-EG'):'—'}</td><td>${a.attemptNo||1}</td></tr>`).join('')}</table></div>`:'<p class="mu">لا توجد محاولات غير مكتملة مسجلة حاليًا.</p>'}</div>
-  <div class=\"c\"><h3>طلبات دخول فشلت قبل بدء المحاولة</h3><p class=\"mu\">هذه الطلبات وصلت إلى الخادم ورُفضت قبل إنشاء سجل محاولة. إعادة إرسال نفس معرّف الطلب لا تضيف سجلًا مكررًا.</p>${currentFailures.length?`<div class=\"tbl\"><table><tr><th>الطالب</th><th>الرقم الجامعي</th><th>وقت الطلب</th><th>سبب الرفض</th></tr>${currentFailures.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.sid||'—')}</td><td>${x.requestedAt?new Date(x.requestedAt).toLocaleString('ar-EG'):'—'}</td><td>${esc(x.reason)}</td></tr>`).join('')}</table></div>`:'<p class=\"mu\">لا توجد طلبات بدء مرفوضة لهذا الاختبار.</p>'}</div>
   <div class="c"><h3>مقارنة الاختبارات على المنصة</h3>${comparisons.length?`<div class="tbl"><table><tr><th>الاختبار</th><th>المادة</th><th>محاولات</th><th>مكتملة</th><th>غير مكتملة</th><th>متوسط النتيجة</th><th>نسبة النجاح</th></tr>${comparisons.map(x=>`<tr><td>${esc(x.exam)}</td><td>${esc(x.subject||'—')}</td><td>${x.attempts}</td><td>${x.submitted}</td><td>${x.incomplete}</td><td>${x.average}%</td><td>${x.passRate}%</td></tr>`).join('')}</table></div>`:'<p class="mu">ستظهر المقارنة بعد تسجيل محاولات جديدة على المنصة.</p>'}</div>
   <div class="c"><h3>ترتيب الطلاب حسب المادة</h3>${subjectRanking.length?subjectRanking.map(group=>`<section style="margin:12px 0"><h4>${esc(group.subject)}</h4><div class="tbl"><table><tr><th>الترتيب</th><th>الطالب</th><th>الرقم الجامعي</th><th>أفضل نسبة</th><th>المحاولات المسلّمة</th></tr>${group.students.map((student,index)=>`<tr><td>${index+1}</td><td>${esc(student.name)}</td><td>${esc(student.sid||'—')}</td><td>${Number(student.bestPct)||0}%</td><td>${student.attempts}</td></tr>`).join('')}</table></div></section>`).join(''):'<p class="mu">أضف اسم المادة في إعدادات الاختبارات، وستظهر هنا قوائم الترتيب بعد تسجيل النتائج الجديدة.</p>'}</div>`;
   const table=$('#rs');if(table)table.insertAdjacentHTML('beforeend',analyticsHtml);
@@ -5504,6 +4279,7 @@ async function refreshChallengeLobby(){
 function startChallengeLobbyPolling(){clearInterval(challengePollTimer);challengePollTimer=setInterval(refreshChallengeLobby,3200)}
 function renderChallengeLobby(data){
   if(!data||!data.ok)return;
+  if(data.room&&['finished','expired'].includes(String(data.room.status||''))){renderFinishedChallengeRoom(data);return;}
   const room=data.room,players=data.players||[],teamA=players.filter(p=>p.team==='A'),teamB=players.filter(p=>p.team==='B');
   if(st.challenge)st.challenge.host=String(room.hostId||'')===String(st.challenge.playerId||'');
   const teams=room.mode==='teams',cap=teams?(Number(room.teamSize)||2):1;
@@ -5531,6 +4307,19 @@ function renderChallengeLobby(data){
     challengeStartTimer=setTimeout(()=>startChallengeExam(),delay);
   }
 }
+function renderFinishedChallengeRoom(data){
+  if(!data||!data.ok||!data.room)return;
+  clearInterval(challengePollTimer);clearInterval(challengeResultTimer);clearTimeout(challengeStartTimer);
+  const room=data.room,players=data.players||[];
+  const me=st.challenge?(players.find(p=>String(p.playerId)===String(st.challenge.playerId))||null):null;
+  const headline=room.status==='expired'?'انتهت صلاحية غرفة التحدي':'اكتمل التحدي';
+  const personal=me&&me.status==='submitted'
+    ? `<b>${esc(me.score)} / ${esc(me.total)} (${esc(me.pct)}%)</b>`
+    : me&&(me.status==='withdrawn'||me.status==='left')?'انسحبت من التحدي':'لا توجد نتيجة مسجلة لك في هذه الغرفة';
+  app.innerHTML=`<div class="exam-frame"><section class="result-hero"><div><div class="eyebrow">CHALLENGE COMPLETED</div><h1>${headline}</h1><p>انتهت هذه الجولة. يمكنك مراجعة الترتيب أو الرجوع لاختيار اختبار آخر.</p><p style="margin-top:12px">كود الغرفة: <b class="mono">${esc(room.code||'')}</b></p><p style="margin-top:8px">نتيجتك في التحدي: ${personal}</p></div><div class="result-score-ring"><div><b>${room.status==='expired'?'انتهى':'اكتمل'}</b><small>CHALLENGE</small></div></div></section><div id="challenge-board"></div><div class="result-actions challenge-exit-actions"><button onclick="leaveChallengeToExam()">العودة إلى بيانات الاختبار</button><button class="g" onclick="returnToPortalCatalogue()">العودة إلى قائمة الاختبارات</button></div></div>`;
+  renderChallengeBoard(data);
+}
+
 function getRoomInviteUrl(roomCode){
   const examCode=String(exam._accessCode||'').trim().toUpperCase();
   const hook=String(exam.hook||EXISTING_HOOK||'').split('?')[0];
@@ -5545,7 +4334,36 @@ async function copyRoomInviteLink(){
 }
 function copyChallengeCode(){if(st.challenge?.code){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(st.challenge.code).then(()=>toast('تم نسخ كود الغرفة')).catch(()=>toast('انسخ الكود يدويًا'));else toast('كود الغرفة: '+st.challenge.code)}}
 function leaveChallengeLobby(){withdrawFromChallenge()}
-function exitWithdrawnChallenge(){clearInterval(challengePollTimer);clearInterval(challengeResultTimer);clearTimeout(challengeStartTimer);st.challenge=null;st.withdrawn=false;st.started=false;st.done=false;st.ans=[];st.sent=0;ls.set(ROOM_STATE_KEY,'');window.onbeforeunload=null;student();scrollTo(0,0)}
+function clearChallengeClientState_(){
+  const roomCode=String(st.challenge?.code||AUTO_JOIN_ROOM_CODE||'').trim().toUpperCase();
+  const saved=AK?jget(AK):null;
+  clearInterval(st.tick);clearInterval(challengePollTimer);clearInterval(challengeResultTimer);clearTimeout(challengeStartTimer);clearInterval(resultReleaseTimer);clearInterval(examScheduleTimer);
+  window.onbeforeunload=null;
+  if(saved&&saved.challenge&&String(saved.challenge.code||'').toUpperCase()===roomCode&&AK)ls.remove(AK);
+  if(ROOM_STATE_KEY)ls.remove(ROOM_STATE_KEY);
+  const name=String(st.name||saved?.name||'');
+  const sid=String(st.sid||saved?.sid||'');
+  st={name,sid,ans:[],done:false,started:false,preview:false,reviewMode:false,order:[],perm:[],end:0,t0:0,tick:null,auto:false,att:0,sent:0,attemptId:'',attemptNo:0,challenge:null,currentIndex:0,gradingMode:'end'};
+  AUTO_JOIN_ROOM_CODE='';
+  return roomCode;
+}
+function cleanInviteUrl_(removeExamCode){
+  try{const url=new URL(location.href);url.searchParams.delete('room');if(removeExamCode)url.searchParams.delete('code');history.replaceState(null,'',url.toString());}catch(e){}
+}
+function leaveChallengeToExam(){
+  clearChallengeClientState_();
+  cleanInviteUrl_(false);
+  student();scrollTo(0,0);
+}
+function returnToPortalCatalogue(){
+  clearChallengeClientState_();
+  PORTAL_ACCESS_CODE='';
+  ls.remove('portal-pending-code');ls.remove('portal-last-code');
+  cleanInviteUrl_(true);
+  if(PORTAL_MODE){studentPortal();scrollTo(0,0);}
+  else{currentView='home';returnHome();}
+}
+function exitWithdrawnChallenge(){leaveChallengeToExam()}
 async function withdrawFromChallenge(){
   if(!st.challenge)return;
   if(st.challenge.submitted){toast('لقد سلّمت التحدي بالفعل، وتم تثبيت نتيجتك.');return;}
@@ -5566,7 +4384,7 @@ async function withdrawFromChallenge(){
   ls.set(ROOM_STATE_KEY,JSON.stringify(st.challenge));persist();renderChallengeWithdrawal();startChallengeResultPolling();
 }
 function renderChallengeWithdrawal(){
-  app.innerHTML=`<div class="exam-frame"><section class="result-hero withdrawal-hero"><div><div class="eyebrow">CHALLENGE STATUS</div><h1>تم تسجيل انسحابك من التحدي</h1><p>سيظهر لباقي المشاركين أنك انسحبت. لن تُحتسب لك درجة في ترتيب هذه الجولة.</p><p><b>كود الغرفة: ${esc(st.challenge?.code||'')}</b></p></div><div class="result-score-ring"><div><b>انسحاب</b><small>WITHDRAWN</small></div></div></section><div class="c"><p class="mu">يمكنك متابعة ترتيب الغرفة أدناه، أو العودة إلى صفحة الامتحان الفردي.</p><button class="g" onclick="exitWithdrawnChallenge()">العودة إلى صفحة الامتحان</button></div><div id="challenge-board"></div></div>`;
+  app.innerHTML=`<div class="exam-frame"><section class="result-hero withdrawal-hero"><div><div class="eyebrow">CHALLENGE STATUS</div><h1>تم تسجيل انسحابك من التحدي</h1><p>سيظهر لباقي المشاركين أنك انسحبت. لن تُحتسب لك درجة في ترتيب هذه الجولة.</p><p><b>كود الغرفة: ${esc(st.challenge?.code||'')}</b></p></div><div class="result-score-ring"><div><b>انسحاب</b><small>WITHDRAWN</small></div></div></section><div class="c"><p class="mu">يمكنك متابعة ترتيب الغرفة أدناه، أو العودة إلى صفحة الامتحان الفردي.</p><div class="result-actions challenge-exit-actions"><button onclick="exitWithdrawnChallenge()">العودة إلى بيانات الاختبار</button><button class="g" onclick="returnToPortalCatalogue()">العودة إلى قائمة الاختبارات</button></div></div><div id="challenge-board"></div></div>`;
   pollChallengeResult();
 }
 async function startChallengeRoom(){
@@ -5618,7 +4436,7 @@ async function submitChallengeScore(){
 }
 function renderChallengeBoard(data){
   const host=$('#challenge-board');if(!host||!data?.ok)return;
-  const room=data.room,players=data.players||[],finished=room.status==='finished';
+  const room=data.room,players=data.players||[],finished=['finished','expired'].includes(String(room.status||''));
   if(room.mode==='teams'){
     const teamSize=Number(room.teamSize)||2;
     const teams=['A','B'].map((key)=>{
@@ -5644,7 +4462,7 @@ function renderChallengeBoard(data){
 }
 async function pollChallengeResult(){
   if(!st.challenge)return;
-  try{const data=await challengeGet(st.challenge.code);renderChallengeBoard(data);if(data.room?.status==='finished'){clearInterval(challengeResultTimer)} }catch(e){}
+  try{const data=await challengeGet(st.challenge.code);renderChallengeBoard(data);if(['finished','expired'].includes(String(data.room?.status||''))){clearInterval(challengeResultTimer)} }catch(e){}
 }
 function startChallengeResultPolling(){
   if(!st.challenge)return;
@@ -6015,7 +4833,7 @@ function result(){
   ${answersVisible?`<div class="review-heading"><h2>مراجعة الإجابات</h2><span class="mu">${exam.qs.length} سؤال</span></div>
   ${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi],correct=chosen===q.ans;return `<section class="review-card"><div class="review-card-head"><span class="q-num" style="display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#2857bd">${k+1}</span><span>${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="review-state ${chosen==null?'blank':correct?'':'bad'}">${chosen==null?'بدون إجابة':correct?'إجابة صحيحة':'إجابة خاطئة'}</span></div><div class="exam-question-text" style="font-size:.98rem;margin-bottom:10px">${rich(q.text)}</div>${q.img?`<img class="exam-question-image" src="${q.img}" alt="صورة السؤال">`:''}${opts(q).map((o,j)=>`<div class="review-answer ${j===q.ans?'correct':chosen===j?'selected-wrong':''}">${j===q.ans?'✓ الإجابة الصحيحة: ':chosen===j?'إجابتك: ':''}${rich(o)}</div>`).join('')}</section>`}).join('')}`:
   `<div class="c"><h3>مراجعة إجاباتك</h3><p class="mu">${esc(answersText)}</p>${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi];return `<section class="review-card"><div class="review-card-head"><span class="q-num">${k+1}</span><span>السؤال ${k+1}</span></div><div class="exam-question-text">${rich(q.text)}</div><div class="review-answer selected-wrong">${chosen==null?'لم يتم اختيار إجابة.':'إجابتك: '+rich(opts(q)[chosen])}</div></section>`}).join('')}</div>`}
-  ${st.challenge?'<div id="challenge-board"></div>':''}</div>`;
+  ${st.challenge?'<div id="challenge-board"></div><div class="result-actions challenge-exit-actions"><button onclick="leaveChallengeToExam()">العودة إلى بيانات الاختبار</button><button class="g" onclick="returnToPortalCatalogue()">العودة إلى قائمة الاختبارات</button></div>':''}</div>`;
   if(!st.preview&&!st.reviewMode&&exam.hook)ss(0);if(st.challenge)startChallengeResultPolling();scheduleResultRefresh();try{boardMountResultCard();}catch(boardError){}
 }
 /* ---------- تشغيل V16 ---------- */
