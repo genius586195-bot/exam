@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#162b4a">
+<meta name="theme-color" content="#2358D7">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الاختبارات">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>منصة الامتحانات</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f172a'/%3E%3Cpath d='M14 23l18-9 18 9-18 9-18-9z' fill='%232dd4bf'/%3E%3Cpath d='M14 32l18 9 18-9' stroke='%232dd4bf' stroke-width='3.4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M14 41l18 9 18-9' stroke='%23ffffff' stroke-opacity='.75' stroke-width='3.4' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -1375,8 +1379,8 @@ table.rt th{color:var(--tx);font-weight:700}
 .exam-question-text p:last-child{margin-bottom:0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
-</head>
-<body>
+<style id="boot-css">#boot-splash{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 32%,#162b4a 0%,#0b1220 72%);color:#eaf1ff;pointer-events:none;opacity:1;transition:opacity .35s ease}#boot-splash.on{display:flex}#boot-splash.hide{opacity:0}#boot-splash img{width:92px;height:92px;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.5)}#boot-splash b{font-size:.95rem;font-weight:800;letter-spacing:.2px}#boot-splash small{font-size:.72rem;color:#9fb3d4}</style></head>
+<body><div id="boot-splash" aria-hidden="true"><img src="icons/icon-192.png" alt=""><b>منصة الاختبارات الإلكترونية</b><small>جارٍ التحميل…</small></div>
 <header class="top"><div class="top-bar"><span class="top-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2l8.5-4.2 8.5 4.2-8.5 4.2-8.5-4.2z"/><path d="M3.5 12.6l8.5 4.2 8.5-4.2"/><path d="M3.5 17l8.5 4.2 8.5-4.2"/></svg></span><div id="hd">منصة الامتحانات الإلكترونية</div><button id="theme-toggle" class="theme-toggle" type="button" onclick="cycleTheme()" aria-label="تغيير المظهر" title="تغيير المظهر"></button></div></header>
 <div class="w" id="app"></div>
 <div id="ts"></div><div id="md"></div>
@@ -3359,7 +3363,7 @@ function profileEmptyState(message='',mode=profileAuthMode){
     <button type="button" class="ex-bt ex-bt-p ex-bt-wide" onclick="submitStudentProfileAuth('${reg?'studentAccountRegister':'studentAccountLogin'}')" id="profile-auth-submit">${reg?'اعمل الحساب':'دخول'}</button>
     <p class="ex-err" id="profile-auth-error" hidden></p>
   </div>
-  <button type="button" class="ex-bt ex-bt-o ex-bt-wide" onclick="studentPortal()">رجوع للاختبارات</button>
+  <button type="button" class="ex-bt ex-bt-o ex-bt-wide" onclick="backToPortalExams()">رجوع للاختبارات</button>
   </section>`;
   focusFirst(reg?'#profile-display-name':'#profile-username');
 }
@@ -3370,7 +3374,7 @@ function profileSessionStuck(message){
   <p class="ex-lede">${esc(message||'الملف الدراسي مش راضي يفتح دلوقتي.')}</p>
   <div class="ex-panel">
     <button type="button" class="ex-bt ex-bt-p ex-bt-wide" onclick="openStudentProfile()">جرب تاني</button>
-    <button type="button" class="ex-bt ex-bt-o ex-bt-wide" onclick="studentPortal()">رجوع للاختبارات</button>
+    <button type="button" class="ex-bt ex-bt-o ex-bt-wide" onclick="backToPortalExams()">رجوع للاختبارات</button>
   </div>
   <button type="button" class="ex-bt ex-bt-o ex-bt-wide" onclick="switchStudentAccount()">دخول بحساب تاني</button>
   </section>`;
@@ -3450,7 +3454,7 @@ async function openStudentProfile(token=''){
 }
 function renderStudentProfile(data){
   const stats=data.stats||{},records=Array.isArray(data.records)?data.records:[],subjects=Array.isArray(data.subjects)?data.subjects:[],account=data.account||activeStudentProfileAccount||{};
-  app.innerHTML=`<section class="student-profile-page"><div class="profile-page-head"><div><span class="eyebrow">MY LEARNING PROFILE</span><h1>ملفي الدراسي</h1><p>أهلًا ${esc(account.name||'بالطالب')} — ${account.studentId?'الرقم الجامعي: '+esc(account.studentId)+' • ':''}تابع درجاتك وتطورك في المواد المختلفة.</p></div><div class="profile-head-actions"><span class="profile-account-badge">@${esc(account.username||'ملف قديم')}</span><button class="g" onclick="studentPortal()">العودة للاختبارات</button><button class="g" onclick="logoutStudentProfile()">تسجيل الخروج</button></div></div>
+  app.innerHTML=`<section class="student-profile-page"><div class="profile-page-head"><div><span class="eyebrow">MY LEARNING PROFILE</span><h1>ملفي الدراسي</h1><p>أهلًا ${esc(account.name||'بالطالب')} — ${account.studentId?'الرقم الجامعي: '+esc(account.studentId)+' • ':''}تابع درجاتك وتطورك في المواد المختلفة.</p></div><div class="profile-head-actions"><span class="profile-account-badge">@${esc(account.username||'ملف قديم')}</span><button class="g" onclick="backToPortalExams()">العودة للاختبارات</button><button class="g" onclick="logoutStudentProfile()">تسجيل الخروج</button></div></div>
     <div class="profile-stat-grid"><article><span>الاختبارات المكتملة</span><b>${Number(stats.attempts)||0}</b></article><article><span>متوسط الأداء</span><b>${Number(stats.average)||0}%</b></article><article><span>أفضل نتيجة</span><b>${Number(stats.best)||0}%</b></article><article><span>نسبة النجاح</span><b>${Number(stats.passRate)||0}%</b></article></div>
     <section class="profile-section"><div class="profile-section-head"><div><h2>الأداء حسب المادة</h2><p>متوسط درجاتك في كل مادة منذ إنشاء الملف.</p></div></div>${subjects.length?`<div class="profile-subject-grid">${subjects.map(s=>`<article class="profile-subject-card"><div><b>${esc(s.subject)}</b><strong>${Number(s.average)||0}%</strong></div><div class="profile-subject-track"><i style="width:${Math.max(0,Math.min(100,Number(s.average)||0))}%"></i></div><small>${Number(s.attempts)||0} محاولة • أفضل نتيجة ${Number(s.best)||0}% • نجاح ${Number(s.passRate)||0}%</small></article>`).join('')}</div>`:'<p class="profile-muted">ستظهر تحليلات المواد بعد تسليم أول اختبار مرتبط بهذا الملف.</p>'}</section>
     <section class="profile-section"><div class="profile-section-head"><div><h2>سجل الاختبارات</h2><p>أحدث النتائج المسجلة في ملفك الدراسي.</p></div><span class="profile-record-count">${records.length} نتيجة</span></div>${records.length?`<div class="profile-record-list">${records.map(r=>`<article class="profile-record"><div class="profile-record-main"><b>${esc(r.exam)}</b><small>${esc(r.subject||'غير مصنف')} • ${formatProfileDate(r.submittedAt)}</small></div><div class="profile-record-score"><strong>${Number(r.pct)||0}%</strong><small>${Number(r.score)||0} / ${Number(r.total)||0}</small></div></article>`).join('')}</div>`:'<div class="profile-muted">لا توجد نتائج مكتملة في هذا الملف حتى الآن. ستظهر هنا الاختبارات التي تسلمها بعد تسجيل الدخول.</div>'}</section></section>`;
@@ -4363,6 +4367,18 @@ function returnToPortalCatalogue(){
   if(PORTAL_MODE){studentPortal();scrollTo(0,0);}
   else{currentView='home';returnHome();}
 }
+function leaveExamToPortal(goHome){
+  PORTAL_ACCESS_CODE='';
+  ls.remove('portal-pending-code');ls.remove('portal-last-code');
+  cleanInviteUrl_(true);
+  clearInterval(st.tick);window.onbeforeunload=null;
+  if(!PORTAL_MODE){currentView='home';returnHome();return;}
+  studentPortal();
+  if(goHome){scrollTo(0,0);return;}
+  setTimeout(function(){const list=document.getElementById('portal-catalog-list');if(!list)return;try{list.scrollIntoView({block:'start'});}catch(e){scrollTo(0,0);}},350);
+}
+function backToPortalExams(){leaveExamToPortal(false);}
+function returnToPortalHome(){leaveExamToPortal(true);}
 function exitWithdrawnChallenge(){leaveChallengeToExam()}
 async function withdrawFromChallenge(){
   if(!st.challenge)return;
@@ -4829,7 +4845,7 @@ function result(){
   ${!st.preview&&!st.reviewMode&&exam.hook?'<div class="c" style="margin:0"><p class="mu" id="ss">جارٍ تأكيد حفظ النتيجة...</p></div><div id="board-share-slot"></div>':''}
   ${st.reviewMode?`<div class="result-actions"><button onclick="retryMistakesReview()">إعادة مراجعة الأخطاء</button><button class="g" onclick="restoreOriginalResult()">العودة إلى نتيجة الاختبار الأصلي</button></div><div class="settings-note">هذه المحاولة مؤقتة على جهازك فقط، ولا تُرسل إلى Google Sheets ولا تؤثر في عدد المحاولات الرسمي.</div>`:''}
   ${st.challenge?'<div class="c" style="margin:0"><p class="mu">تم إرسال نتيجتك إلى غرفة التحدي. سيظهر ترتيب المشاركين أدناه.</p></div>':''}
-  ${!st.challenge&&!st.reviewMode?`<div class="result-actions"><button class="g" onclick="openStudentProfile(getStudentProfileToken(st.name,st.sid))">ملفي الدراسي</button>${canRetake?'<button onclick="retry()">إعادة الاختبار الأصلي</button>':'<span class="mu">استهلكت جميع المحاولات المسموح بها لهذا الاختبار.</span>'}${scoreVisible&&answersVisible&&wrongCount?`<button class="g" onclick="startMistakesReview()">تدرب على الأسئلة التي أخطأت فيها (${wrongCount})</button>`:''}</div>`:''}
+  ${!st.challenge&&!st.reviewMode?`<div class="result-actions"><button class="g" onclick="openStudentProfile(getStudentProfileToken(st.name,st.sid))">ملفي الدراسي</button><button class="g" onclick="returnToPortalHome()">العودة إلى الصفحة الرئيسية</button>${canRetake?'<button onclick="retry()">إعادة الاختبار الأصلي</button>':'<span class="mu">استهلكت جميع المحاولات المسموح بها لهذا الاختبار.</span>'}${scoreVisible&&answersVisible&&wrongCount?`<button class="g" onclick="startMistakesReview()">تدرب على الأسئلة التي أخطأت فيها (${wrongCount})</button>`:''}</div>`:''}
   ${answersVisible?`<div class="review-heading"><h2>مراجعة الإجابات</h2><span class="mu">${exam.qs.length} سؤال</span></div>
   ${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi],correct=chosen===q.ans;return `<section class="review-card"><div class="review-card-head"><span class="q-num" style="display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#2857bd">${k+1}</span><span>${q.t==='tf'?'صح أو غلط':'اختيار من متعدد'}</span><span class="review-state ${chosen==null?'blank':correct?'':'bad'}">${chosen==null?'بدون إجابة':correct?'إجابة صحيحة':'إجابة خاطئة'}</span></div><div class="exam-question-text" style="font-size:.98rem;margin-bottom:10px">${rich(q.text)}</div>${q.img?`<img class="exam-question-image" src="${q.img}" alt="صورة السؤال">`:''}${opts(q).map((o,j)=>`<div class="review-answer ${j===q.ans?'correct':chosen===j?'selected-wrong':''}">${j===q.ans?'✓ الإجابة الصحيحة: ':chosen===j?'إجابتك: ':''}${rich(o)}</div>`).join('')}</section>`}).join('')}`:
   `<div class="c"><h3>مراجعة إجاباتك</h3><p class="mu">${esc(answersText)}</p>${st.order.map((qi,k)=>{const q=exam.qs[qi],chosen=st.ans[qi];return `<section class="review-card"><div class="review-card-head"><span class="q-num">${k+1}</span><span>السؤال ${k+1}</span></div><div class="exam-question-text">${rich(q.text)}</div><div class="review-answer selected-wrong">${chosen==null?'لم يتم اختيار إجابة.':'إجابتك: '+rich(opts(q)[chosen])}</div></section>`}).join('')}</div>`}
@@ -4911,5 +4927,5 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
 window.rtFixContrast=run;
 })();
 </script>
-</body>
+<script>(function(){try{var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(!standalone)return;var el=document.getElementById("boot-splash");if(!el)return;el.classList.add("on");var done=false;function hide(){if(done)return;done=true;el.classList.add("hide");setTimeout(function(){el.classList.remove("on");},420);}window.addEventListener("load",function(){setTimeout(hide,420);});setTimeout(hide,2600);}catch(e){}})();</script></body>
 </html>
