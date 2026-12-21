@@ -832,6 +832,9 @@ body[data-theme="dark"] .board-drop{color:#9fc0ff;border-color:rgba(159,192,255,
 .board-foot{margin-top:12px;display:flex;flex-direction:column;gap:4px}
 .board-updated{font-size:.66rem;color:var(--ex-tx2);font-variant-numeric:tabular-nums}
 .board-note{margin:0;color:var(--ex-tx2);font-size:.68rem;line-height:1.7}
+.board-sync-line{height:2px;margin:0 0 10px;border-radius:2px;background:linear-gradient(90deg,rgba(240,194,87,0),rgba(240,194,87,.85),rgba(240,194,87,0));background-size:200% 100%;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.board-sync-line.on{opacity:1;animation:boardSyncSlide 1.1s linear infinite}
+@keyframes boardSyncSlide{from{background-position:200% 0}to{background-position:-100% 0}}
 /* share control */
 .board-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin:0 0 12px;border:1px solid var(--ex-line);border-radius:14px;background:var(--card)}
 .board-opt.on{border-color:color-mix(in srgb,var(--pr) 45%,var(--ex-line));background:color-mix(in srgb,var(--pr) 5%,var(--card))}
@@ -1091,6 +1094,8 @@ body{font-feature-settings:"kern" 1,"liga" 1;text-rendering:optimizeLegibility}
 .bd-dark .board-drop{color:#f5d98a;border-color:rgba(240,194,87,.42);background:transparent;white-space:nowrap}
 .bd-dark .board-drop:hover{background:rgba(240,194,87,.12)}
 .bd-dark .board-empty{color:#eaf0fb}
+.bd-dark .board-empty b{color:#eaf0fb}
+.board-first{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:rgba(240,194,87,.12);border:1px solid rgba(240,194,87,.35);color:#f5d98a;font-size:.74rem;font-weight:700;text-align:center}
 .bd-dark .board-empty .be-icon{background:rgba(240,194,87,.15);color:#f0c257}
 .bd-dark .board-empty small{color:rgba(226,236,255,.55)}
 .bd-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,233,171,.5);
@@ -2557,6 +2562,7 @@ function boardTruthSet(data){
   try{if(st){st.boardShared=boardTruth.current?1:0;st.boardRank=boardTruth.rank;}}catch(e){}
 }
 function boardOptStateText(){
+  if(!boardTruth.known)return 'جارٍ التحقق من ظهورك على اللوحة…';
   if(boardResultOpen()){
     if(boardTruth.current)return 'نتيجتك دي على اللوحة'+(boardTruth.rank?' — مركز '+arNum(boardTruth.rank):'')+'. تقدر تشيلها في أي وقت.';
     return 'نتيجتك دي مش على اللوحة.';
@@ -2597,12 +2603,55 @@ function boardErr(msg){
   if(!msg){el.hidden=true;el.textContent='';return;}
   el.hidden=false;el.textContent=msg;
 }
-async function boardSync(){
+/* --- board cache: paint the last good board, then refresh behind it --- */
+const BOARD_CACHE_PREFIX='board-cache-v1:';
+let boardRequests={},boardFetchedAt={};
+function boardCacheKey(subject){return BOARD_CACHE_PREFIX+String(subject||'');}
+function boardCacheGet(subject){
   try{
-    const data=await gasGet(boardHook()+'?action=leaderboard&subject='+encodeURIComponent(boardSubject())+'&name='+encodeURIComponent(boardName())+'&device='+encodeURIComponent(boardDeviceId())+'&attemptId='+encodeURIComponent(boardAttemptId())+'&t='+Date.now(),9000);
-    boardTruthSet(data);
-    boardRefreshOpt();
+    const raw=ls.get(boardCacheKey(subject));
+    if(!raw)return null;
+    const data=JSON.parse(raw);
+    if(!data||!Array.isArray(data.items))return null;
+    return data;
+  }catch(e){return null;}
+}
+function boardCachePut(subject,data){
+  try{
+    if(!data||!data.ok)return;
+    ls.set(boardCacheKey(subject),JSON.stringify({ok:true,at:Date.now(),items:Array.isArray(data.items)?data.items.slice(0,20):[],
+      total:Number(data.total)||0,onBoard:!!data.onBoard,mine:Number(data.mine)||0,mineRank:Number(data.mineRank)||0,
+      myCount:Number(data.myCount)||0,bestRank:Number(data.bestRank)||0,latest:String(data.latest||'')}));
   }catch(e){}
+}
+function boardFetch(subject,force){
+  const key=String(subject||'');
+  if(boardRequests[key])return boardRequests[key];
+  if(!force&&boardFetchedAt[key]&&Date.now()-boardFetchedAt[key]<12000)return Promise.resolve(null);
+  const url=boardHook()+'?action=leaderboard&subject='+encodeURIComponent(subject)+'&name='+encodeURIComponent(boardName())+'&device='+encodeURIComponent(boardDeviceId())+'&attemptId='+encodeURIComponent(boardAttemptId())+'&t='+Date.now();
+  const pending=gasGet(url,9000).then(function(data){
+    if(data&&data.ok){boardFetchedAt[key]=Date.now();boardCachePut(subject,data);}
+    return data||null;
+  }).catch(function(){return null;});
+  boardRequests[key]=pending.then(function(data){delete boardRequests[key];return data;});
+  return boardRequests[key];
+}
+function boardSyncLine(on){
+  const el=document.getElementById('board-sync-line');
+  if(el)el.classList.toggle('on',!!on);
+}
+async function boardSync(){
+  const subject=boardSubject();
+  const cached=boardCacheGet(subject);
+  if(cached){boardTruthSet(cached);boardRefreshOpt();}
+  const data=await boardFetch(subject);
+  if(!data||!data.ok){
+    if(!boardTruth.known)boardErr('تعذر تحميل اللوحة دلوقتي. اتأكد من النت وجرب تاني.');
+    return;
+  }
+  boardErr('');
+  boardTruthSet(data);
+  boardRefreshOpt();
 }
 async function boardToggle(button){
   if(boardBusy)return;
@@ -2722,13 +2771,13 @@ function boardDropBtn(it,short){
   return '<button type="button" class="board-drop" title="شيل نتيجتي من اللوحة" onclick="boardDropRow(this,\''+esc(String(it.attemptId||''))+'\')">'+label+'</button>';
 }
 function boardEmptyHtml(){
-  return '<div class="board-empty"><span class="be-icon">'+BOARD_CROWN_SVG+'</span><b>لسه محدش على اللوحة</b><small>كن أول واحد ينشر نتيجته في المادة دي.</small></div>';
+  return '<div class="board-empty"><span class="be-icon">'+BOARD_CROWN_SVG+'</span><b>مفيش حد سجّل نتيجة في المادة دي لسه</b><small>'+(boardTruth&&boardTruth.current?'نتيجتك متسجلة على اللوحة وهتظهر هنا مع أول تحديث.':'كن أول واحد ينشر نتيجته — فعّل «ظهورك في لوحة المتصدرين» من صفحة النتيجة.')+'</small></div>';
 }
 function boardPct(it){return Math.max(0,Math.min(100,Math.round(Number(it.pct)||0)));}
 function boardMeta(it){
   return [esc(it.exam||''),it.secs?BOARD_CLOCK_SVG+boardClock(it.secs):''].filter(Boolean).join('<i class="board-sep">•</i>');
 }
-function boardScore(it){return String(Number(it.score)||0)+' / '+String(Number(it.total)||0);}
+function boardScore(it){if(!Number(it.total))return '';return String(Number(it.score)||0)+' / '+String(Number(it.total));}
 function boardYou(mine){return mine?' <i class="board-you">أنت</i>':'';}
 /* --- شارات الإيموجي (بيانات حقيقية، مش زينة) --- */
 const BDG_DEF={
@@ -2805,7 +2854,7 @@ function boardPodiumHtml(list,ctx){
   const pod=order.map(function(idx){
     const it=top[idx];
     if(!it)return '';
-    const place=idx+1,mine=!!it.me;
+    const place=it.own&&Number(it.rank)?Number(it.rank):idx+1,mine=!!it.me;
     return '<div class="bd-pod p'+place+(mine?' me':'')+'" style="--d:'+(idx*90)+'ms">'
       +(place===1?'<span class="bd-pod-crown" aria-hidden="true">'+BOARD_CROWN_SVG+'</span>':'')
       +'<span class="bd-ring"><span class="bd-av-w">'+bdAvatar()+'</span><b>'+place+'</b></span>'
@@ -2823,7 +2872,7 @@ function boardTableHtml(list,ctx,offset,compact){
   const off=Number(offset)||0;
   const head='<div class="bd-tr bd-th"><span class="bd-c-rk">#</span><span class="bd-c-nm">اسم الطالب</span><span class="bd-c-pc">الدرجة</span><span class="bd-c-tm">'+BOARD_CLOCK_SVG+'<i>الزمن</i></span><span class="bd-c-dt">'+BOARD_CAL_SVG+'<i>تاريخ المشاركة</i></span><span class="bd-c-drop"></span></div>';
   const rows=list.map(function(it,i){
-    const place=off+i+1,mine=!!it.me;
+    const place=it.own&&Number(it.rank)?Number(it.rank):off+i+1,mine=!!it.me;
     return '<div class="bd-tr'+(mine?' me':'')+(place<=3?' m'+place:'')+'" style="--d:'+(i*45)+'ms">'
       +'<span class="bd-c-rk"><i class="bd-rk'+(place<=3?' r'+place:'')+'">'+place+'</i></span>'
       +'<span class="bd-c-nm"><b>'+esc(it.name||'طالب')+boardYou(mine)+boardBadges(it,ctx)+'</b><small>'+esc(it.exam||'')+'</small></span>'
@@ -2838,20 +2887,20 @@ function boardTableHtml(list,ctx,offset,compact){
 /* --- style 3: bars --- */
 function boardBarsHtml(list,ctx){
   return '<div class="bd-bars">'+list.map(function(it,i){
-    const pct=boardPct(it),mine=!!it.me,place=i+1;
+    const pct=boardPct(it),mine=!!it.me,place=it.own&&Number(it.rank)?Number(it.rank):i+1;
     return '<div class="bd-bar'+(mine?' me':'')+(place<=3?' m'+place:'')+'" style="--d:'+(i*60)+'ms;--w:'+pct+'%">'
       +'<div class="bd-bar-top"><i class="bd-rk'+(place<=3?' r'+place:'')+'">'+place+'</i>'
       +'<b class="bd-bar-nm">'+esc(it.name||'طالب')+boardYou(mine)+boardBadges(it,ctx)+'</b>'
       +bdPill(it)+'</div>'
       +'<div class="bd-bar-track"><i></i></div>'
-      +'<div class="bd-bar-meta"><span class="bd-tm">'+BOARD_CLOCK_SVG+'<i class="bd-mono">'+bdClock(it.secs)+'</i></span><span class="bd-ex">'+esc(it.exam||'')+'</span><span class="bd-sc bd-mono">'+boardScore(it)+'</span></div>'
+      +'<div class="bd-bar-meta"><span class="bd-tm">'+BOARD_CLOCK_SVG+'<i class="bd-mono">'+bdClock(it.secs)+'</i></span><span class="bd-ex">'+esc(it.exam||'')+'</span><span class="bd-sc bd-mono">'+(boardScore(it)||'')+'</span></div>'
       +(mine?'<div class="bd-bar-drop">'+boardDropBtn(it)+'</div>':'')
       +'</div>';
   }).join('')+'</div>';
 }
 /* --- style 4 (current): tiles --- */
 function boardRowHtml(it,i,ctx){
-  const pct=boardPct(it),mine=!!it.me,place=i+1;
+  const pct=boardPct(it),mine=!!it.me,place=it.own&&Number(it.rank)?Number(it.rank):i+1;
   return '<li class="bd-tile'+(mine?' me':'')+(place<=3?' m'+place:'')+'" style="--d:'+(i*55)+'ms">'
     +'<i class="bd-rk'+(place<=3?' r'+place:'')+'">'+place+'</i>'
     +'<span class="bd-tile-who"><b>'+esc(it.name||'طالب')+boardYou(mine)+boardBadges(it,ctx)+'</b>'
@@ -2862,14 +2911,30 @@ function boardRowHtml(it,i,ctx){
     +bdPill(it)
     +'</li>';
 }
+function boardViewRows(data){
+  const list=Array.isArray(data&&data.items)?data.items.slice():[];
+  const minePct=Number(data&&data.mine)||0,rank=Number(data&&data.mineRank)||0;
+  if(data&&data.onBoard&&minePct>0&&!list.some(function(it){return it.me;})){
+    let score=null,totalPts=null;
+    try{const c=calc();score=c.sc;totalPts=total();}catch(e){}
+    list.push({name:boardName()||'أنت',pct:minePct,secs:Number(data.mineSecs)||0,rank:rank,me:true,own:true,
+      attemptId:boardAttemptId(),exam:String((exam&&exam.title)||''),at:0,score:score,total:totalPts});
+    list.sort(function(a,b){return (Number(a.rank)||1e6)-(Number(b.rank)||1e6);});
+  }
+  return list;
+}
 function boardRowsHtml(items,limit){
-  const list=(items||[]).slice(0,limit||20);
+  const all=(items||[]).slice(),max=limit||20;
+  let list=all.slice(0,max);
+  const own=all.filter(function(it){return it.own;})[0];
+  if(own&&list.indexOf(own)<0)list=list.concat([own]);
   if(!list.length)return boardEmptyHtml();
+  const solo=(list.length===1&&list[0].me)?'<p class="board-first">أنت أول واحد على اللوحة — نتيجتك ظاهرة لزمايلك.</p>':'';
   const style=boardStyle(),ctx=boardBadgeCtx(list);
-  if(style==='podium')return boardPodiumHtml(list,ctx);
-  if(style==='table')return boardTableHtml(list,ctx);
-  if(style==='bars')return boardBarsHtml(list,ctx);
-  return '<ol class="bd-tiles">'+list.map(function(it,i){return boardRowHtml(it,i,ctx);}).join('')+'</ol>';
+  if(style==='podium')return solo+boardPodiumHtml(list,ctx);
+  if(style==='table')return solo+boardTableHtml(list,ctx);
+  if(style==='bars')return solo+boardBarsHtml(list,ctx);
+  return solo+'<ol class="bd-tiles">'+list.map(function(it,i){return boardRowHtml(it,i,ctx);}).join('')+'</ol>';
 }
 function boardCountUp(scope){
   if(!scope)return;
@@ -2905,10 +2970,13 @@ function boardEntryHtml(){
     +'</button>';
 }
 function boardSectionHtml(){
+  const cached=boardCacheGet(boardSubject());
+  const start=cached?boardInlineHtml(boardViewRows(cached)):'<p class="ex-cat-loading">جارٍ تحميل اللوحة…</p>';
   return '<section class="board-sec bd-dark" id="exam-board"><span class="bd-glow" aria-hidden="true"></span>'
     +bdHeadHtml('مادة '+esc(boardSubject())+' — أفضل النتايج والوقت')
     +'<div class="bd-live-row"><span class="board-live"><i class="dot"></i>مباشر</span><span id="exam-board-count" class="bd-count"></span></div>'
-    +'<div id="exam-board-list"><p class="ex-cat-loading">جارٍ تحميل اللوحة…</p></div>'
+    +'<div class="board-sync-line" id="board-sync-line" aria-hidden="true"></div>'
+    +'<div id="exam-board-list">'+start+'</div>'
     +'<div class="board-foot"><span id="board-updated" class="board-updated"></span><span class="board-note">'+boardNote()+'</span></div>'
     +'</section>';
 }
@@ -2916,21 +2984,34 @@ async function loadBoardSection(){
   const box=document.getElementById('exam-board-list');if(!box)return;
   const count=document.getElementById('exam-board-count');
   const subject=boardSubject();
-  try{
-    const data=await gasGet(boardHook()+'?action=leaderboard&subject='+encodeURIComponent(subject)+'&name='+encodeURIComponent(boardName())+'&device='+encodeURIComponent(boardDeviceId())+'&attemptId='+encodeURIComponent(boardAttemptId())+'&t='+Date.now(),9000);
-    if(!data||!data.ok)throw new Error('board');
-    const items=Array.isArray(data.items)?data.items:[];
-    box.innerHTML=boardInlineHtml(items);
+  const cached=boardCacheGet(subject);
+  if(cached){
+    box.innerHTML=boardInlineHtml(boardViewRows(cached));
     boardCountUp(box);
-    boardTruthSet(data);
+    if(count)count.textContent=cached.items.length?arNum(Number(cached.total)||cached.items.length)+' مشارك':'';
+    boardLast=Number(cached.at)||boardLast;
+    boardTruthSet(cached);
     boardRefreshOpt();
-    boardLast=Date.now();
-    if(count)count.textContent=items.length?arNum(Number(data.total)||items.length)+' مشارك':'';
     boardTickStart();
-  }catch(e){
-    box.innerHTML='<p class="ex-empty">تعذر تحميل اللوحة دلوقتي.</p>';
-    if(count)count.textContent='';
   }
+  boardSyncLine(true);
+  const data=await boardFetch(subject);
+  boardSyncLine(false);
+  if(!data||!data.ok){
+    if(!cached){
+      box.innerHTML='<p class="ex-empty">تعذر تحميل اللوحة دلوقتي.</p>';
+      if(count)count.textContent='';
+    }
+    return;
+  }
+  const items=Array.isArray(data.items)?data.items:[];
+  const next=boardInlineHtml(boardViewRows(data));
+  if(next!==box.innerHTML){box.innerHTML=next;boardCountUp(box);}
+  boardTruthSet(data);
+  boardRefreshOpt();
+  boardLast=Date.now();
+  if(count)count.textContent=items.length?arNum(Number(data.total)||items.length)+' مشارك':'';
+  boardTickStart();
 }
 function boardTickStart(){
   boardTickStop();
@@ -2954,9 +3035,9 @@ function boardLiveStart(){
     const box=document.getElementById('exam-board-list');
     if(!box){boardLiveStop();return;}
     try{
-      const data=await gasGet(boardHook()+'?action=leaderboard&subject='+encodeURIComponent(boardSubject())+'&name='+encodeURIComponent(boardName())+'&device='+encodeURIComponent(boardDeviceId())+'&attemptId='+encodeURIComponent(boardAttemptId())+'&t='+Date.now(),9000);
+      const data=await boardFetch(boardSubject(),true);
       if(!data||!data.ok)return;
-      const next=boardInlineHtml(data.items);
+      const next=boardInlineHtml(boardViewRows(data));
       if(next!==box.innerHTML){box.innerHTML=next;boardCountUp(box);}
       boardTruthSet(data);
       boardRefreshOpt();
@@ -2968,26 +3049,37 @@ function boardLiveStop(){if(boardTimer){clearInterval(boardTimer);boardTimer=nul
 async function openBoardPage(){
   document.body.classList.add('student-screen');
   const subject=boardSubject();
+  const cached=boardCacheGet(subject);
+  const start=cached?boardRowsHtml(boardViewRows(cached),20):'<p class="ex-cat-loading">جارٍ تحميل اللوحة…</p>';
   app.innerHTML='<section class="ex-page ex-page-narrow"><button type="button" class="ex-back" onclick="studentPortal()" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>رجوع للاختبار</span></button>'
     +'<section class="board-sec bd-dark bd-page"><span class="bd-glow" aria-hidden="true"></span>'
     +bdHeadHtml('مادة '+esc(subject)+' — أفضل النتايج والوقت')
     +'<div class="bd-live-row"><span class="board-live"><i class="dot"></i>مباشر</span><span class="bd-count"></span></div>'
-    +'<div id="board-page-list"><p class="ex-cat-loading">جارٍ تحميل اللوحة…</p></div>'
+    +'<div class="board-sync-line" id="board-sync-line" aria-hidden="true"></div>'
+    +'<div id="board-page-list">'+start+'</div>'
     +'<div class="board-foot"><span id="board-updated" class="board-updated"></span><span class="board-note">'+boardNote()+'</span></div>'
     +'</section></section>';
-  try{
-    const data=await gasGet(boardHook()+'?action=leaderboard&subject='+encodeURIComponent(subject)+'&name='+encodeURIComponent(boardName())+'&device='+encodeURIComponent(boardDeviceId())+'&attemptId='+encodeURIComponent(boardAttemptId())+'&t='+Date.now(),12000);
-    const box=document.getElementById('board-page-list');
-    if(box){box.innerHTML=(data&&data.ok)?boardRowsHtml(data.items,20):'<p class="ex-empty">تعذر تحميل اللوحة دلوقتي.</p>';boardCountUp(box);}
-    const cnt=document.querySelector('.bd-page .bd-count');
-    if(cnt&&data&&data.items)cnt.textContent=arNum(data.items.length)+' مشارك';
-    boardTruthSet(data);
-    boardLast=Date.now();
+  const cnt=document.querySelector('.bd-page .bd-count');
+  if(cached){
+    boardCountUp(document.getElementById('board-page-list'));
+    if(cnt)cnt.textContent=arNum(cached.items.length)+' مشارك';
+    boardTruthSet(cached);
+    boardLast=Number(cached.at)||boardLast;
     boardTickStart();
-  }catch(e){
-    const box=document.getElementById('board-page-list');
-    if(box)box.innerHTML='<p class="ex-empty">تعذر تحميل اللوحة دلوقتي. اتأكد من النت وجرب تاني.</p>';
   }
+  boardSyncLine(true);
+  const data=await boardFetch(subject);
+  boardSyncLine(false);
+  const box=document.getElementById('board-page-list');
+  if(!data||!data.ok){
+    if(box&&!cached)box.innerHTML='<p class="ex-empty">تعذر تحميل اللوحة دلوقتي. اتأكد من النت وجرب تاني.</p>';
+    return;
+  }
+  if(box){box.innerHTML=boardRowsHtml(boardViewRows(data),20);boardCountUp(box);}
+  if(cnt&&data.items)cnt.textContent=arNum(data.items.length)+' مشارك';
+  boardTruthSet(data);
+  boardLast=Date.now();
+  boardTickStart();
 }
 /* --- result screen --- */
 /* --- إيموجي صفحة النتيجة (من البيانات: نسبة، وقت، نجاح) --- */
