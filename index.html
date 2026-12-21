@@ -4046,8 +4046,9 @@ function activatePortalExam(examData){
   DATA=examData;exam=Object.assign({},DEF,examData);if(!exam.hook)exam.hook=EXISTING_HOOK;exam.key='';try{evLog('exam_open',{examId:String(examData.examId||examData.libraryId||''),code:String(examData._accessCode||''),examTitle:String(examData.title||'')});}catch(e){}
   AK=studentAttemptKey(DATA);ROOM_STATE_KEY='active-challenge:'+AK;
   const saved=jget(AK);
-  if(saved&&saved.started){st=Object.assign(st,saved,{tick:null});if(!st.done){if(exam.time>0){if(Date.now()>=st.end)st.auto=true;else st.tick=setInterval(tickF,500);}window.onbeforeunload=e=>{e.preventDefault();e.returnValue='';};}}
-  else{st={name:'',sid:'',ans:[],done:false,started:false,preview:false,reviewMode:false,order:[],perm:[],end:0,t0:0,tick:null,auto:false,att:0,sent:0,attemptId:'',attemptNo:0,challenge:null,currentIndex:0,gradingMode:'end'};}
+  const finishedAttempt=!!(saved&&saved.started&&saved.done);
+  if(saved&&saved.started&&!saved.done){st=Object.assign(st,saved,{tick:null});if(!st.done){if(exam.time>0){if(Date.now()>=st.end)st.auto=true;else st.tick=setInterval(tickF,500);}window.onbeforeunload=e=>{e.preventDefault();e.returnValue='';};}}
+  else{st={name:finishedAttempt?String(saved.name||''):'',sid:finishedAttempt?String(saved.sid||''):'',ans:[],done:false,started:false,preview:false,reviewMode:false,order:[],perm:[],end:0,t0:0,tick:null,auto:false,att:0,sent:0,attemptId:'',attemptNo:0,challenge:null,currentIndex:0,gradingMode:finishedAttempt?String(saved.gradingMode||'end'):'end'};if(finishedAttempt)ls.remove(AK);}
   const savedChallenge=jget(ROOM_STATE_KEY);if(savedChallenge&&savedChallenge.code&&!st.started){st.challenge=savedChallenge;st.name=savedChallenge.playerName||'';}
   $('#hd').textContent=exam.title;document.title=exam.title;loadPublicRoomPolicy();student();
   if(st.challenge?.withdrawn){st.withdrawn=true;st.done=true;renderChallengeWithdrawal();startChallengeResultPolling();}
